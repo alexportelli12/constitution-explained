@@ -6,14 +6,17 @@ interface BannerProps {
   alt: string;
   /** At the top of the page: it goes under the header and loads at once. */
   top?: boolean;
-  /** The picture travels from the card that led here. */
-  travels?: boolean;
+  /** The chapter whose picture travels here from the card that led here. */
+  travels?: string;
   class?: string;
 }
 
 /** A wide sky with a picture on its right and words on its left. */
 export const Banner = component$<BannerProps>((props) => (
-  <div class={["banner", props.top && "banner-top", props.class]}>
+  <div
+    id={props.top ? "banner" : undefined}
+    class={["banner", props.top && "banner-top", props.class]}
+  >
     <div class="banner-text wrap pt-6 pb-8 lg:pt-10 lg:pb-[max(7rem,8vw)]">
       <Slot />
     </div>
@@ -42,7 +45,9 @@ export const Banner = component$<BannerProps>((props) => (
         alt=""
         width={600}
         height={400}
-        class={`banner-plate [view-transition-name:${props.name}]`}
+        class="banner-plate travels"
+        data-travels={props.travels}
+        decoding="sync"
       />
     )}
   </div>

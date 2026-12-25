@@ -4,7 +4,7 @@ import {
   RouterOutlet,
   useQwikRouter,
 } from "@qwik.dev/router";
-import { SPECULATION_RULES, THEME_SCRIPT } from "~/lib";
+import { SPECULATION_RULES, THEME_SCRIPT, TRAVEL_SCRIPT } from "~/lib";
 import "./global.css";
 
 export default component$(() => {
@@ -15,6 +15,7 @@ export default component$(() => {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={THEME_SCRIPT} />
+        <script dangerouslySetInnerHTML={TRAVEL_SCRIPT} />
         <DocumentHeadTags />
         <link
           rel="preload"

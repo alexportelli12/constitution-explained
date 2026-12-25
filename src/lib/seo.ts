@@ -24,6 +24,8 @@ export interface PageSeo {
   markdown?: string;
   /** The page is mostly legal text, so its font is fetched early. */
   law?: boolean;
+  /** The page opens with a picture that can travel here from a card. */
+  banner?: boolean;
 }
 
 export const absolute = (path: string): string => `${SITE.origin}${path}`;
@@ -58,6 +60,12 @@ export const breadcrumbs = (crumbs: readonly Crumb[]): JsonLd => ({
     item: absolute(crumb.path),
   })),
 });
+
+/**
+ * Reason: the browser may otherwise show the page before it has read as far as
+ * the picture, and then the picture has nowhere to travel to.
+ */
+const waitForBanner = { rel: "expect", href: "#banner", blocking: "render" };
 
 export const graph = (seo: PageSeo): JsonLd => {
   const url = absolute(seo.path);
@@ -133,6 +141,7 @@ export const pageHead = (seo: PageSeo): DocumentHeadValue => {
             },
           ]
         : []),
+      ...(seo.banner ? [waitForBanner] : []),
       ...(seo.markdown
         ? [{ rel: "alternate", type: "text/markdown", href: seo.markdown }]
         : []),

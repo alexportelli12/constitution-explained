@@ -6,6 +6,7 @@ import {
   linkPhrases,
   parseLaw,
   search,
+  TRAVEL_SCRIPT,
   type FindEntry,
 } from "../src/lib/index.ts";
 import { explanation } from "../scripts/explanation.ts";
@@ -178,6 +179,67 @@ describe("reading level when a page opens", () => {
   });
   it("starts with adults", () => {
     expect(levelFor("", null)).toBe("citizen");
+  });
+});
+
+describe("the picture that travels between two pages", () => {
+  /** Leaves a page with these pictures on it, and says which ones move. */
+  const moving = (
+    from: string,
+    to: string,
+    pictures: { chapter: string; left?: number }[],
+  ): string[] => {
+    const origin = "https://example.org";
+    const images = pictures.map(({ chapter, left = 0 }) => ({
+      dataset: { travels: chapter } as Record<string, string>,
+      getBoundingClientRect: () => ({
+        width: 300,
+        left,
+        right: left + 300,
+        top: 100,
+        bottom: 300,
+      }),
+    }));
+    const listeners: Record<string, (event: unknown) => void> = {};
+    vm.runInNewContext(TRAVEL_SCRIPT, {
+      URL,
+      innerWidth: 1000,
+      innerHeight: 800,
+      location: { href: origin + from },
+      addEventListener: (name: string, run: (event: unknown) => void) => {
+        listeners[name] = run;
+      },
+      document: {
+        documentElement: { dataset: {} },
+        querySelector: () => null,
+        querySelectorAll: () => images,
+      },
+    });
+    listeners.pageswap?.({
+      viewTransition: {},
+      activation: { entry: { url: origin + to } },
+    });
+    return images
+      .filter(({ dataset }) => "moving" in dataset)
+      .map(({ dataset }) => dataset.travels ?? "");
+  };
+  const shelf = [
+    { chapter: "3" },
+    { chapter: "4", left: 320 },
+    { chapter: "10A", left: 640 },
+    { chapter: "11", left: 1200 },
+  ];
+
+  it("is the one of the chapter that opens, and its neighbours stay", () => {
+    expect(moving("/", "/chapters/4/", shelf)).toEqual(["4"]);
+    expect(moving("/", "/chapters/10A/", shelf)).toEqual(["10A"]);
+  });
+  it("goes back to the card it came from", () => {
+    expect(moving("/chapters/4/", "/", [{ chapter: "4" }])).toEqual(["4"]);
+  });
+  it("is none when the picture is out of sight or the page has no chapter", () => {
+    expect(moving("/", "/chapters/11/", shelf)).toEqual([]);
+    expect(moving("/", "/history/", shelf)).toEqual([]);
   });
 });
 

@@ -52,7 +52,12 @@ export default component$(() => {
 
   return (
     <div class="levels">
-      <Banner name={`chapter-${chapter.id}`} alt={chapter.picture} top travels>
+      <Banner
+        name={`chapter-${chapter.id}`}
+        alt={chapter.picture}
+        top
+        travels={chapter.id}
+      >
         <Breadcrumbs crumbs={crumbsFor(chapter)} />
         <h1 class="mt-3">{chapter.title}</h1>
         <p class="lead mt-5">
@@ -143,6 +148,7 @@ export const head: DocumentHead = ({ params }) => {
     socialAlt: chapter.picture,
     crumbs: crumbsFor(chapter),
     markdown: `/chapters/${chapter.id}.md`,
+    banner: true,
     page: {
       "@type": ["WebPage", "LearningResource"],
       learningResourceType: "Explanation",

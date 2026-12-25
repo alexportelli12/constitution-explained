@@ -10,7 +10,7 @@ export const Crop = component$<{
   quiet?: boolean;
   first?: boolean;
 }>(({ chapter, class: shape, quiet, first }) => (
-  <span class={["crop", shape, `[view-transition-name:chapter-${chapter}]`]}>
+  <span class={["crop", shape, "travels"]} data-travels={chapter}>
     <Picture
       name={`chapter-${chapter}`}
       alt={quiet ? "" : (findChapter(chapter)?.picture ?? "")}

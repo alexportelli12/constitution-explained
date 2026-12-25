@@ -55,10 +55,6 @@
   line-gap-override: 0%;
 }
 
-/* A picture keeps its name from page to page, so it can travel between them. */
-@source inline("[view-transition-name:chapter-{1..11}]");
-@source inline("[view-transition-name:chapter-10A]");
-
 @theme {
   /* The law is always set in the serif and what it means always in the sans,
      so a reader can tell the two apart anywhere on the site. */
@@ -436,11 +432,16 @@
     scale: 1;
     view-transition-name: menu-marker;
   }
-  .logo circle {
-    transition: translate 0.5s var(--ease-settle);
+  /* A quarter turn brings the next book to the top. */
+  .logo {
+    fill: var(--color-mark);
+    transition: rotate 0.9s var(--ease-settle);
   }
-  a:hover > .logo circle {
-    translate: 0 -3px;
+  .logo-shade {
+    fill: color-mix(in srgb, var(--color-mark) 74%, #102f47);
+  }
+  a:hover > .logo {
+    rotate: 90deg;
   }
 
   /* The harbour on the home page. Each part gives its place on a 1640 by 620
@@ -643,7 +644,6 @@
     z-index: -1;
     width: 100%;
     height: auto;
-    view-transition-class: picture;
     /* The place of the plate in the wide picture: 600 of 1600, from 930. */
     @media (width >= 40rem) {
       right: 2.975rem;
@@ -677,7 +677,11 @@
     overflow: clip;
     border-radius: var(--radius-frame);
     background: var(--color-sky);
-    view-transition-class: picture;
+    transition: scale 0.9s var(--ease-settle);
+  }
+  /* Only the picture that travels to the next page has a name. */
+  [data-moving] {
+    view-transition-name: chapter-picture;
   }
   .crop img {
     width: 100%;
@@ -685,10 +689,31 @@
     object-fit: cover;
     object-position: 46% 50%;
     border-radius: 0;
-    transition: scale 0.9s var(--ease-settle);
   }
-  a:is(:hover, :focus-visible) > .crop img {
-    scale: 1.05;
+  /* Reason: the whole frame grows, not the drawing inside it, so the picture
+     is the same on both pages when it travels. */
+  a:is(:hover, :focus-visible) > .crop {
+    scale: 1.025;
+  }
+  /* A chapter as a poster: the sky of the picture goes up behind the words. */
+  .poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    overflow: clip;
+    border-radius: 1.5rem;
+    background: var(--color-sky);
+  }
+  .poster .crop {
+    border-radius: 0 0 1.5rem 1.5rem;
+    transform-origin: 50% 100%;
+  }
+  .poster svg {
+    transition: translate 0.4s var(--ease-settle);
+  }
+  .poster:is(:hover, :focus-visible) svg {
+    translate: 0.25rem 0;
   }
   .shelf {
     display: flex;
@@ -702,7 +727,7 @@
   }
   .shelf > li {
     flex: none;
-    width: min(21rem, 78vw);
+    width: min(23rem, 82vw);
     scroll-snap-align: start;
   }
 
@@ -1361,7 +1386,7 @@
       transform: translateY(1.25rem);
     }
   }
-  .banner-top :is(.banner-picture, .banner-plate) {
+  html:not([data-arriving]) .banner-top :is(.banner-picture, .banner-plate) {
     animation: near 1.4s var(--ease-settle) backwards;
   }
   @keyframes near {
@@ -1503,19 +1528,6 @@
         transform: translateY(var(--from, 3rem));
       }
     }
-    .shelf .crop img {
-      animation: pass linear both;
-      animation-timeline: view(inline);
-    }
-    @keyframes pass {
-      from {
-        transform: scale(1.06) translateX(2.5%);
-      }
-      to {
-        transform: scale(1.06) translateX(-2.5%);
-      }
-    }
-
     @media (height >= 46rem) {
       .pairs {
         height: 260vh;
@@ -1658,16 +1670,41 @@
   }
   ::view-transition-group(menu-marker),
   ::view-transition-group(toc-marker),
-  ::view-transition-group(.picture) {
+  ::view-transition-group(chapter-picture) {
     animation-duration: 0.6s;
     animation-timing-function: var(--ease-settle);
   }
-  ::view-transition-old(.picture),
-  ::view-transition-new(.picture) {
+  /* The picture is the same on both pages. The old one stays whole under the
+     new one until that has come in, so it never turns pale on the way. */
+  ::view-transition-old(chapter-picture),
+  ::view-transition-new(chapter-picture) {
     height: 100%;
-    object-fit: cover;
-    object-position: 100% 100%;
-    overflow: clip;
+    animation: picture-in 0.2s both;
+  }
+  ::view-transition-old(chapter-picture) {
+    animation-name: picture-out;
+    animation-delay: 0.4s;
+  }
+  ::view-transition-old(chapter-picture):only-child {
+    animation-delay: 0s;
+  }
+  @keyframes picture-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes picture-out {
+    to {
+      opacity: 0;
+    }
+  }
+  /* The old page makes way before the new one comes in behind the picture. */
+  [data-arriving]::view-transition-old(root) {
+    animation-duration: 0.14s;
+  }
+  [data-arriving]::view-transition-new(root) {
+    animation-duration: 0.32s;
+    animation-delay: 0.12s;
   }
 }
 
