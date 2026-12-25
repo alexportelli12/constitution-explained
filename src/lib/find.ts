@@ -74,10 +74,13 @@ export const search = (
 
   const scored = entries.map((entry) => {
     const each = words.map((word) => points(entry, word.number, word.forms));
+    // Reason: an answer in everyday words helps more people than the article
+    // it comes from, so it goes first when both fit about equally well.
+    const everyday = entry.kind === "Question" ? 1.2 : 1;
     return {
       entry,
       found: each.filter((score) => score > 0).length,
-      score: each.reduce((sum, score) => sum + score, 0),
+      score: each.reduce((sum, score) => sum + score, 0) * everyday,
     };
   });
   const complete = scored.filter(({ found }) => found === words.length);

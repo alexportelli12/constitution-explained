@@ -1,7 +1,6 @@
 import { component$ } from "@qwik.dev/core";
 import { findArticle } from "~/content";
 import { linkPhrases, type Part } from "~/lib";
-import { ArrowRightIcon } from "./svgs";
 
 /** Article 6: the words of the law, and the words that explain them. */
 const PAIRS = [
@@ -38,15 +37,13 @@ export const LawAndMeaning = component$(() => {
   return (
     <div class="pairs">
       <div class="pairs-frame wrap flex flex-col justify-center py-16 pt-24 lg:pt-28">
-        <h2 id="beside" class="max-w-[18ch] text-title">
-          The law, and what it means
+        <h2 id="beside" class="max-w-[14ch] text-title">
+          Legal words, made simple
         </h2>
-        <div class="mt-8 grid gap-x-20 gap-y-7 lg:mt-14 lg:grid-cols-[7fr_5fr]">
+        <div class="mt-8 grid gap-x-20 gap-y-7 lg:mt-14 lg:grid-cols-[5fr_7fr]">
           <div>
-            <h3 class="label mb-3 font-medium text-soft">
-              Article 6, word for word
-            </h3>
-            <p class="font-law text-[clamp(1.1875rem,0.9rem+1.15vw,1.875rem)] leading-[1.42] text-soft">
+            <h3 class="label mb-3 font-medium text-soft">What the law says</h3>
+            <p class="font-law text-[clamp(1.0625rem,0.95rem+0.4vw,1.25rem)] leading-[1.55] text-soft">
               <Parts
                 parts={linkPhrases(
                   law,
@@ -57,7 +54,7 @@ export const LawAndMeaning = component$(() => {
           </div>
           <div>
             <h3 class="label mb-3 font-medium text-soft">What it means</h3>
-            <p class="text-[clamp(1.125rem,0.95rem+0.7vw,1.5rem)] leading-[1.45] tracking-tight text-soft">
+            <p class="text-[clamp(1.375rem,0.9rem+2vw,2.375rem)] leading-[1.3] font-medium tracking-[-0.025em] text-soft">
               <Parts
                 parts={linkPhrases(
                   article.plain,
@@ -65,9 +62,9 @@ export const LawAndMeaning = component$(() => {
                 )}
               />
             </p>
-            <a href="/articles/6/" class="control mt-7 bg-transparent">
-              Open article 6 <ArrowRightIcon width={18} height={18} />
-            </a>
+            <p class="mt-6 text-[0.9375rem]">
+              From <a href="/articles/6/">article 6</a>.
+            </p>
           </div>
         </div>
       </div>

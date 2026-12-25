@@ -16,7 +16,7 @@ export const SearchTrigger = component$<{ large?: boolean }>(({ large }) => (
     aria-label="Search the Constitution"
     class={
       large
-        ? "search-field min-h-15 w-full px-6 text-[1.0625rem] shadow-[0_1rem_2.5rem_-1rem_rgb(16_47_71/0.35)] border-transparent"
+        ? "search-field min-h-15 w-full px-6 text-[1.0625rem]"
         : "search-field max-sm:icon-control max-sm:justify-center max-sm:border-0 max-sm:text-ink min-h-10 bg-transparent px-4 text-[0.9375rem] sm:me-1 sm:w-44"
     }
   >

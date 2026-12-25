@@ -16,14 +16,6 @@ export const findArticle = (id: string): Article | undefined =>
 export const articlesOf = (chapter: string): Article[] =>
   CONTENT.articles.filter((a) => a.chapter === chapter);
 
-/** "Articles 32 to 47", for lists and headings. */
-export const articleRange = (chapter: string): string => {
-  const ids = articlesOf(chapter).map((a) => a.id);
-  return ids.length === 1
-    ? `Article ${ids[0]}`
-    : `Articles ${ids[0]} to ${ids.at(-1)}`;
-};
-
 /** The years an era covers, from its first and last date. */
 export const eraYears = (era: number): string => {
   const years = CONTENT.timeline

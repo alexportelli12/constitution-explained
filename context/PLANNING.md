@@ -67,11 +67,17 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 **The mark.** Two open pages that make an M, under a sun. It is in `art/mark.ts` for files and `src/components/svgs/Logo.tsx` for the page; change both together.
 
+**The reader comes first.** The home page asks who is reading. The answer is the reading level of the whole site: it changes the opening words, what each chapter is about (`src/content/by-level.ts`) and the texts, and it is remembered. Everyday questions come before chapters, and an answer comes before the article behind it, also in the search.
+
+**The law stays one step away.** Pages say what something means first. The exact words are closed under "The exact words of the law" at the end of a chapter, open on the page of each article, and listed in full on `/find/`.
+
 **Movement.** All of it is in one block at the end of `src/global.css`, inside `prefers-reduced-motion: no-preference`. The rules:
 
 - Movement explains something: where a picture went, which words of the law match which words of the meaning, how far down the page you are.
 - Things move but are never hidden while they wait. Without support for scroll-driven animations, everything is simply in place.
-- Only `transform`, `translate`, `scale` and `opacity` move, apart from the opening of a question and the colour of the matching phrases.
+- Only `transform`, `translate`, `scale` and `opacity` move, apart from the opening of a question, the colour of the matching phrases, the change of theme, and the ring on "Listen" while it speaks.
+- The same few movements are used everywhere: hairlines draw themselves, rows lean towards the pointer, headings and cards come up a little as they arrive, a red marker slides to where you are, and running text never moves.
+- Changing the theme lets night fall from the top of the page, or day come up from the bottom. The moon rises in every footer, driven only by the scroll.
 - What moves by itself for longer than five seconds can be paused (the harbour on the home page).
 
 **Layout.** Reading pages use `.shell`: contents on the left, text on the right. On narrow screens the same contents open from a button. Lists are rows with a hairline between them. Boxes are kept for things that are not part of the running text.

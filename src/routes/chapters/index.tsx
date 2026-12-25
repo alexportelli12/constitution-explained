@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { Breadcrumbs, Crop } from "~/components";
-import { articleRange, CHAPTER_GROUPS, CHAPTERS } from "~/content";
+import { Breadcrumbs, Crop, LevelSwitch, Lines } from "~/components";
+import { CHAPTER_GROUPS, chapterLines, CHAPTERS } from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -10,13 +10,16 @@ const crumbs: readonly Crumb[] = [
 ];
 
 export default component$(() => (
-  <div class="wrap pt-6 lg:pt-12">
+  <div class="levels wrap pt-6 lg:pt-12">
     <Breadcrumbs crumbs={crumbs} />
     <h1 class="mt-3 text-display leading-none tracking-[-0.05em]">Chapters</h1>
     <p class="lead measure mt-6">
       The Constitution has eleven numbered chapters, and chapter 10A, which was
-      added later. Open one to read its articles and what they mean.
+      added later. Open one to see what it means for you.
     </p>
+    <div class="mt-8">
+      <LevelSwitch label="Who is reading?" />
+    </div>
     {CHAPTER_GROUPS.map(({ title, chapters }, group) => (
       <section key={title} class="mt-14 sm:mt-24">
         <h2>{title}</h2>
@@ -39,9 +42,7 @@ export default component$(() => (
                       first={group === 0 && i === 0}
                     />
                     <span>
-                      <span class="label block">
-                        Chapter {chapter.id} · {articleRange(chapter.id)}
-                      </span>
+                      <span class="label block">Chapter {chapter.id}</span>
                       <strong
                         class={[
                           "plain-title mt-1.5 block leading-[1.12] font-[560] tracking-[-0.03em] [font-stretch:110%]",
@@ -56,7 +57,7 @@ export default component$(() => (
                           wide && "lead sm:mt-5",
                         ]}
                       >
-                        {chapter.summary}
+                        <Lines lines={chapterLines(chapter)} />
                       </span>
                     </span>
                   </a>
@@ -67,6 +68,10 @@ export default component$(() => (
         </ul>
       </section>
     ))}
+    <p class="mt-20 border-t border-rule pt-5 text-[0.9375rem]">
+      Looking for the exact words of the law? They are in the{" "}
+      <a href="/find/">list of all articles</a>.
+    </p>
   </div>
 ));
 

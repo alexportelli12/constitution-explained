@@ -46,7 +46,7 @@ export default component$(() => (
                 <article
                   key={q.slug}
                   id={q.slug}
-                  class="grid gap-x-10 gap-y-2 border-t border-rule py-6 target:bg-note xl:grid-cols-[2fr_3fr]"
+                  class="grid gap-x-10 gap-y-2 line py-6 target:bg-note xl:grid-cols-[2fr_3fr]"
                 >
                   <h3 class="leading-snug">{q.question}</h3>
                   <div>

@@ -6,7 +6,7 @@ import { LEVEL_SCRIPT } from "~/lib";
  * Chooses which of the four explanations shows. The choice is made by the radio
  * buttons and CSS; the script only remembers it.
  */
-export const LevelSwitch = component$(() => {
+export const LevelSwitch = component$<{ label?: string }>(({ label }) => {
   const remember = $((_: Event, input: HTMLInputElement) => {
     const url = new URL(location.href);
     url.searchParams.set("level", input.value);
@@ -19,7 +19,9 @@ export const LevelSwitch = component$(() => {
   });
   return (
     <fieldset class="no-print">
-      <legend class="sr-only">Reading level</legend>
+      <legend class={label ? "mb-2.5 font-medium text-ink" : "sr-only"}>
+        {label ?? "Reading level"}
+      </legend>
       <div class="segments">
         {LEVELS.map((level) => (
           <label key={level.id}>

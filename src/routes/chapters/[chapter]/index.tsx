@@ -5,18 +5,28 @@ import {
   type StaticGenerateHandler,
 } from "@qwik.dev/router";
 import {
-  ArrowDownIcon,
   ArticleList,
+  Ask,
   Banner,
   Breadcrumbs,
   ChapterText,
   ChapterToc,
   LevelBar,
+  Lines,
   Listen,
-  NextPrevious,
+  NextChapter,
+  PlusIcon,
+  ReadingTime,
   Sidebar,
 } from "~/components";
-import { articlesOf, CHAPTERS, findChapter, neighbours } from "~/content";
+import {
+  articlesOf,
+  chapterLines,
+  CHAPTERS,
+  CONTENT,
+  findChapter,
+  neighbours,
+} from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 import type { Chapter } from "~/models";
 
@@ -25,13 +35,6 @@ const crumbsFor = (chapter: Chapter): Crumb[] => [
   { name: "Chapters", path: "/chapters/" },
   { name: `Chapter ${chapter.id}`, path: `/chapters/${chapter.id}/` },
 ];
-
-const step = (label: string, chapter?: Chapter) =>
-  chapter && {
-    href: `/chapters/${chapter.id}/`,
-    label: `${label}: chapter ${chapter.id}`,
-    title: chapter.title,
-  };
 
 export default component$(() => {
   const { params } = useLocation();
@@ -43,19 +46,17 @@ export default component$(() => {
   const differing = inForce.filter((a) => a.status !== "same");
   const near = neighbours(CHAPTERS, CHAPTERS.indexOf(chapter));
 
+  const questions = CONTENT.questions
+    .filter((q) => articles.some(({ id }) => id === q.articles[0]))
+    .slice(0, 5);
+
   return (
-    <>
+    <div class="levels">
       <Banner name={`chapter-${chapter.id}`} alt={chapter.picture} top travels>
         <Breadcrumbs crumbs={crumbsFor(chapter)} />
         <h1 class="mt-3">{chapter.title}</h1>
-        <p class="lead mt-5">{chapter.summary}</p>
-        <p class="mt-7">
-          <a href="#articles" class="control control-main">
-            {inForce.length === 1
-              ? "Read its one article"
-              : `Read its ${inForce.length} articles`}
-            <ArrowDownIcon width={18} height={18} />
-          </a>
+        <p class="lead mt-5">
+          <Lines lines={chapterLines(chapter)} />
         </p>
       </Banner>
       <div class="wrap shell">
@@ -63,11 +64,12 @@ export default component$(() => {
           <ChapterToc current={chapter.id} />
         </Sidebar>
         <div>
-          <section class="levels" aria-labelledby="explained">
+          <section aria-labelledby="explained">
             <h2 id="explained" class="sr-only">
               The chapter explained
             </h2>
             <LevelBar>
+              <ReadingTime html={CONTENT.explain[chapter.id]} />
               <Listen target="explanation" compact />
             </LevelBar>
             <div id="explanation" class="mt-8">
@@ -75,33 +77,59 @@ export default component$(() => {
             </div>
           </section>
 
-          <section id="articles" class="mt-20" aria-labelledby="articles-title">
-            <h2 id="articles-title">
-              {inForce.length === 1 ? "The article" : "The articles"}
-            </h2>
-            <p class="measure mt-2 mb-6">
-              Open an article to read it word for word.
+          {questions.length > 0 && (
+            <section class="mt-20" aria-labelledby="asked">
+              <h2 id="asked" class="mb-6">
+                Questions about this
+              </h2>
+              <Ask questions={questions} />
+            </section>
+          )}
+
+          <div class="mt-20">
+            {near.next && <NextChapter chapter={near.next} />}
+            <div class="mt-5 flex flex-wrap justify-between gap-x-8 px-4 text-[0.9375rem]">
+              {near.previous && (
+                <a
+                  href={`/chapters/${near.previous.id}/`}
+                  rel="prev"
+                  class="py-1.5"
+                >
+                  Back to chapter {near.previous.id}: {near.previous.title}
+                </a>
+              )}
+              <a href="/chapters/" class="py-1.5">
+                All chapters
+              </a>
+            </div>
+          </div>
+
+          <details class="law-list mt-16">
+            <summary>
+              <span>
+                <strong class="block">The exact words of the law</strong>
+                <span class="label">
+                  {inForce.length === 1
+                    ? "One article"
+                    : `${inForce.length} articles`}
+                  , if you want to check or quote them
+                </span>
+              </span>
+              <PlusIcon />
+            </summary>
+            <div id="articles" class="scroll-mt-60 pt-2 pb-4">
               {differing.length > 0 && (
-                <>
-                  {" "}
+                <p class="measure mb-5 text-[0.9375rem]">
                   Our copy of {differing.length} of these does not match the
                   official text, and their pages say how.
-                </>
+                </p>
               )}
-            </p>
-            <ArticleList articles={articles} />
-          </section>
-
-          <div class="mt-14">
-            <NextPrevious
-              name="Chapters"
-              previous={step("Previous", near.previous)}
-              next={step("Next", near.next)}
-            />
-          </div>
+              <ArticleList articles={articles} />
+            </div>
+          </details>
         </div>
       </div>
-    </>
+    </div>
   );
 });
 

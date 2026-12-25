@@ -1,5 +1,6 @@
 import { component$ } from "@qwik.dev/core";
 import { LEVELS, SECTIONS, SITE } from "~/content";
+import { Harbour } from "./Harbour";
 
 const Column = component$<{
   title: string;
@@ -53,14 +54,8 @@ export const Footer = component$(() => (
         ]}
       />
     </div>
-    <img
-      src="/art/home.svg"
-      alt=""
-      width={1640}
-      height={620}
-      loading="lazy"
-      decoding="async"
-      class="h-64 w-full object-cover object-[78%_100%] sm:h-auto"
-    />
+    <div class="dock">
+      <Harbour quiet />
+    </div>
   </footer>
 ));

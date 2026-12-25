@@ -10,7 +10,7 @@ export const ArticleList = component$<{ articles: readonly Article[] }>(
         <li
           key={article.id}
           id={`article-${article.id}`}
-          class="scroll-mt-20 border-t border-rule"
+          class="line row scroll-mt-20"
         >
           {article.part && article.part !== articles[i - 1]?.part && (
             <h3 class="border-b border-rule bg-wash px-3 py-2.5 text-base">

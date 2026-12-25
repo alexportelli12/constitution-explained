@@ -60,6 +60,9 @@ describe("find", () => {
       "Can the police search my home?",
     );
   });
+  it("puts an everyday answer before the article it comes from", () => {
+    expect(first("vote")).toBe("How old must I be to vote?");
+  });
   it("finds Maltese words typed without Maltese letters", () => {
     const entry = {
       kind: "",

@@ -2,15 +2,17 @@ import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import {
   ArrowRightIcon,
+  Ask,
   Harbour,
   LawAndMeaning,
+  LevelSwitch,
+  Lines,
   Picture,
-  PlusIcon,
   SearchTrigger,
   Shelf,
   Voices,
 } from "~/components";
-import { ARTICLES, CONTENT, eraYears, ERAS, HOME_PICTURE } from "~/content";
+import { CONTENT, eraYears, ERAS, HOME_PICTURE, WELCOME } from "~/content";
 import { pageHead } from "~/lib";
 
 const ASKED_FIRST = [
@@ -27,20 +29,28 @@ export default component$(() => {
     (slug) => CONTENT.questions.find((q) => q.slug === slug) ?? [],
   );
   return (
-    <>
+    <div class="levels">
       <section class="harbour">
         <Harbour />
-        <div class="harbour-text wrap pt-26 sm:pt-[clamp(7rem,15svh,9.5rem)]">
+        <div class="harbour-text wrap pt-26 sm:pt-[clamp(6.5rem,14svh,9rem)]">
           <h1 class="max-w-[17ch] text-display leading-[0.98] tracking-[-0.05em]">
             The Constitution of Malta, in plain language
           </h1>
-          <p class="lead mt-5 max-w-md text-ink sm:mt-6">
-            Read all {ARTICLES.length} articles word for word, with a clear
-            explanation beside each one.
-          </p>
-          <div class="mt-6 max-w-md sm:mt-7">
-            <SearchTrigger large />
+          <div class="mt-6 sm:mt-8">
+            <LevelSwitch label="Who is reading?" />
           </div>
+          <p class="lead mt-5 max-w-lg text-ink">
+            <Lines lines={WELCOME} />
+          </p>
+          <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="/overview/" class="control control-main min-h-12">
+              Start reading
+              <ArrowRightIcon width={18} height={18} />
+            </a>
+            <a href="#chapters" class="py-2 text-ink max-sm:hidden">
+              Choose a chapter
+            </a>
+          </p>
         </div>
         <label class="control absolute right-5 bottom-4 min-h-9 bg-ground/85 text-sm motion-reduce:hidden">
           <input type="checkbox" class="still" /> Pause motion
@@ -53,7 +63,27 @@ export default component$(() => {
         </div>
       </section>
 
-      <section class="sheet pt-20 sm:pt-28" aria-labelledby="chapters">
+      <section class="sheet pt-20 sm:pt-28" aria-labelledby="questions">
+        <div class="wrap grid grid-cols-1 gap-x-20 gap-y-8 lg:grid-cols-[6fr_7fr]">
+          <div class="self-start lg:sticky lg:top-28">
+            <h2 id="questions" class="text-title">
+              What do you want to know?
+            </h2>
+            <p class="lead mt-4 max-w-sm">
+              Real questions from everyday life, with short answers.
+            </p>
+            <div class="mt-7 max-w-md">
+              <SearchTrigger large />
+            </div>
+            <a href="/questions/" class="mt-5 inline-block py-1.5">
+              See all {CONTENT.questions.length} questions
+            </a>
+          </div>
+          <Ask questions={questions} />
+        </div>
+      </section>
+
+      <section class="pt-24 sm:pt-36" aria-labelledby="chapters">
         <Shelf />
       </section>
 
@@ -69,7 +99,7 @@ export default component$(() => {
             </h2>
             <ol class="mt-8 border-b border-rule">
               {ERAS.map((era, i) => (
-                <li key={era.slug} class="border-t border-rule">
+                <li key={era.slug} class="line row">
                   <a
                     href={`/history/#${era.slug}`}
                     class="plain-link block py-4"
@@ -93,43 +123,7 @@ export default component$(() => {
           </div>
         </div>
       </section>
-
-      <section
-        class="wrap grid gap-x-20 gap-y-8 pt-24 sm:pt-36 lg:grid-cols-[6fr_7fr]"
-        aria-labelledby="questions"
-      >
-        <div class="self-start lg:sticky lg:top-28">
-          <h2 id="questions" class="text-title">
-            Questions people ask
-          </h2>
-          <p class="lead mt-4 max-w-sm">
-            Everyday situations, answered from the articles.
-          </p>
-          <a href="/questions/" class="control mt-6">
-            See all {CONTENT.questions.length} questions
-            <ArrowRightIcon width={18} height={18} />
-          </a>
-        </div>
-        <div class="border-b border-rule">
-          {questions.map((q) => (
-            <details key={q.slug} name="asked" class="ask">
-              <summary>
-                {q.question}
-                <PlusIcon />
-              </summary>
-              <div class="pe-10 pb-7">
-                <p>{q.answer}</p>
-                <p class="mt-3">
-                  <a href={`/questions/#${q.slug}`}>
-                    See the articles behind this answer
-                  </a>
-                </p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-    </>
+    </div>
   );
 });
 

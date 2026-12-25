@@ -72,7 +72,7 @@ export default component$(() => (
                 .map((entry) => (
                   <li
                     key={entry.year}
-                    class="grid grid-cols-[3.75rem_1fr] border-t border-rule py-3 text-[0.9375rem] leading-normal"
+                    class="line grid grid-cols-[3.75rem_1fr] py-3 text-[0.9375rem] leading-normal"
                   >
                     <strong>{entry.year}</strong>
                     <span>{entry.text}</span>

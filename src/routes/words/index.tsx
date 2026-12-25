@@ -38,7 +38,7 @@ export default component$(() => (
         <section
           key={letter}
           id={`letter-${letter.toLowerCase()}`}
-          class="mt-8 grid border-t border-rule pt-1 sm:grid-cols-[4rem_1fr]"
+          class="line mt-8 grid pt-1 sm:grid-cols-[4rem_1fr]"
           aria-label={letter}
         >
           <p class="pt-4 text-2xl font-semibold text-soft" aria-hidden="true">

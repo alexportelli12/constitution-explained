@@ -43,7 +43,11 @@ export const Listen = component$<{ target: string; compact?: boolean }>(
 
     return (
       <div class="no-print">
-        <button type="button" class="control" onClick$={toggle}>
+        <button
+          type="button"
+          class={["control", state.value === "speaking" && "speaking"]}
+          onClick$={toggle}
+        >
           {state.value === "speaking" ? (
             <StopIcon width={18} height={18} />
           ) : (

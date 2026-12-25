@@ -16,27 +16,27 @@ interface FindBoxProps {
 
 const START: readonly Omit<FindEntry, "text">[] = [
   {
-    path: "/articles/41/",
-    title: "Freedom of expression",
-    kind: "Article 41",
-    summary: "",
-  },
-  {
-    path: "/articles/57/",
-    title: "Who can vote",
-    kind: "Article 57",
-    summary: "",
-  },
-  {
     path: "/questions/#can-the-police-search-my-home",
     title: "Can the police search my home?",
     kind: "Question",
     summary: "",
   },
   {
+    path: "/questions/#how-old-must-i-be-to-vote",
+    title: "How old must I be to vote?",
+    kind: "Question",
+    summary: "",
+  },
+  {
     path: "/chapters/4/",
-    title: "Your fundamental rights",
+    title: "Your rights",
     kind: "Chapter 4",
+    summary: "",
+  },
+  {
+    path: "/articles/41/",
+    title: "Freedom of expression",
+    kind: "Article 41",
     summary: "",
   },
 ];

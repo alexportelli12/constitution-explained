@@ -1,6 +1,7 @@
 import { component$, sync$ } from "@qwik.dev/core";
-import { CHAPTERS } from "~/content";
+import { CHAPTERS, chapterLines } from "~/content";
 import { Crop } from "./Crop";
+import { Lines } from "./Lines";
 import { ArrowLeftIcon, ArrowRightIcon } from "./svgs";
 
 /** The twelve chapters side by side, to swipe or step through. */
@@ -12,8 +13,7 @@ export const Shelf = component$(() => (
           Twelve chapters
         </h2>
         <p class="lead mt-4">
-          From the flag to the courts. Each one is explained first, then given
-          article by article.
+          From the flag to the courts. Open one to see what it means for you.
         </p>
       </div>
       <div class="flex items-center gap-2">
@@ -44,24 +44,29 @@ export const Shelf = component$(() => (
       </div>
     </div>
     <ol id="shelf" class="shelf motion-safe:scroll-smooth">
-      {CHAPTERS.map(({ id, title, summary }) => (
-        <li key={id}>
-          <a href={`/chapters/${id}/`} class="plain-link block">
-            <Crop chapter={id} class="aspect-square" />
-            <span class="mt-4 grid grid-cols-[auto_1fr] gap-x-3">
-              <span class="text-[1.1875rem] leading-snug text-soft">{id}</span>
-              <span>
-                <strong class="plain-title block text-[1.1875rem] leading-snug tracking-tight">
-                  {title}
-                </strong>
-                <span class="mt-1.5 block text-[0.9375rem] leading-normal">
-                  {summary}
+      {CHAPTERS.map((chapter) => {
+        const { id, title } = chapter;
+        return (
+          <li key={id}>
+            <a href={`/chapters/${id}/`} class="plain-link block">
+              <Crop chapter={id} class="aspect-square" />
+              <span class="mt-4 grid grid-cols-[auto_1fr] gap-x-3">
+                <span class="text-[1.1875rem] leading-snug text-soft">
+                  {id}
+                </span>
+                <span>
+                  <strong class="plain-title block text-[1.1875rem] leading-snug tracking-tight">
+                    {title}
+                  </strong>
+                  <span class="mt-1.5 block text-[0.9375rem] leading-normal">
+                    <Lines lines={chapterLines(chapter)} />
+                  </span>
                 </span>
               </span>
-            </span>
-          </a>
-        </li>
-      ))}
+            </a>
+          </li>
+        );
+      })}
     </ol>
   </>
 ));

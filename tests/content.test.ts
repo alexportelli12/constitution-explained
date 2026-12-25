@@ -44,7 +44,7 @@ it("quotes each reading level on the home page from its real text", () => {
   for (const level of LEVELS) {
     const quote = characters(
       textOf(
-        element(home, new RegExp(`<div[^>]*data-voice="${level}"[^>]*>`)),
+        element(home, new RegExp(`<strong[^>]*data-voice="${level}"[^>]*>`)),
       ).split("”")[0] ?? "",
     );
     expect(quote.length, level).toBeGreaterThan(20);

@@ -6,11 +6,13 @@ import {
   ChapterToc,
   LevelBar,
   LevelText,
+  Lines,
   Listen,
   Note,
+  ReadingTime,
   Sidebar,
 } from "~/components";
-import { CONTENT } from "~/content";
+import { CONTENT, OVERVIEW_LEAD } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -22,13 +24,12 @@ const PICTURE =
   "A large open book with a red ribbon on a limestone wall, with prickly pears on both sides and the sun behind it.";
 
 export default component$(() => (
-  <>
+  <div class="levels">
     <Banner name="overview" alt={PICTURE} top>
       <Breadcrumbs crumbs={crumbs} />
       <h1 class="mt-3">What is the Constitution?</h1>
       <p class="lead mt-5">
-        It is Malta's highest law. It says who holds power, what they may do
-        with it, and which rights nobody can take from you.
+        <Lines lines={OVERVIEW_LEAD} />
       </p>
     </Banner>
     <div class="wrap shell">
@@ -36,11 +37,12 @@ export default component$(() => (
         <ChapterToc />
       </Sidebar>
       <div>
-        <section class="levels" aria-labelledby="explained">
+        <section aria-labelledby="explained">
           <h2 id="explained" class="sr-only">
             The Constitution explained
           </h2>
           <LevelBar>
+            <ReadingTime html={CONTENT.overview} />
             <Listen target="explanation" compact />
           </LevelBar>
           <div id="explanation" class="mt-8">
@@ -63,7 +65,7 @@ export default component$(() => (
         </p>
       </div>
     </div>
-  </>
+  </div>
 ));
 
 export const head: DocumentHead = () =>

@@ -104,37 +104,32 @@ export default component$(() => {
             {article.heading}
           </h1>
 
-          <div class="mt-10 grid gap-x-14 gap-y-10 xl:grid-cols-[1fr_20rem]">
-            <section
-              aria-labelledby="plain-title"
-              class="self-start rounded-frame bg-sky p-7 xl:sticky xl:top-28 xl:order-2"
+          <section
+            aria-labelledby="plain-title"
+            class="mt-8 rounded-[1.5rem] bg-sky p-7 sm:p-10"
+          >
+            <h2
+              id="plain-title"
+              class="label mb-3 text-[0.875rem] tracking-normal text-soft"
             >
-              <h2
-                id="plain-title"
-                class="label mb-3 text-[0.875rem] tracking-normal text-soft"
-              >
-                What it means
-              </h2>
-              <p
-                id="plain"
-                class="mb-5 text-[1.125rem] leading-relaxed text-ink"
-              >
-                {article.plain}
-              </p>
-              <Listen target="plain" />
-            </section>
+              What it means
+            </h2>
+            <p
+              id="plain"
+              class="measure mb-6 text-[clamp(1.25rem,1.1rem+0.6vw,1.5625rem)] leading-[1.45] font-medium tracking-[-0.018em] text-pretty text-ink"
+            >
+              {article.plain}
+            </p>
+            <Listen target="plain" />
+          </section>
 
-            <div class="space-y-8">
+          <div class="mt-12 grid gap-x-16 gap-y-12 xl:grid-cols-[minmax(0,1fr)_17rem]">
+            <section aria-labelledby="law-title" class="space-y-7">
+              <h2 id="law-title" class="text-minor">
+                The exact words of the law
+              </h2>
               {article.status !== "same" && <CheckNotice article={article} />}
-              <section aria-labelledby="law-title">
-                <h2
-                  id="law-title"
-                  class="label mb-3 text-[0.875rem] tracking-normal text-soft"
-                >
-                  What the law says
-                </h2>
-                <LawText article={article} />
-              </section>
+              <LawText article={article} />
               <p class="border-t border-rule pt-4 text-[0.9375rem] text-soft">
                 {article.status === "same" &&
                   `Compared with the official text on ${CHECKED_ON}: no difference in meaning. `}
@@ -142,29 +137,12 @@ export default component$(() => {
                   Read the official text on legislation.mt
                 </a>
               </p>
-            </div>
-          </div>
+            </section>
 
-          {(words.length > 0 ||
-            article.mentionedIn.length > 0 ||
-            questions.length > 0) && (
-            <div class="mt-14 grid gap-x-12 gap-y-10 border-t border-rule pt-8 text-[0.9375rem] md:grid-cols-2">
-              {words.length > 0 && (
-                <section aria-labelledby="words-title">
-                  <h2 id="words-title" class="text-minor">
-                    Words to know
-                  </h2>
-                  <dl class="mt-3 space-y-3">
-                    {words.map((word) => (
-                      <div key={word.slug}>
-                        <dt>{word.word}</dt>
-                        <dd>{word.meaning}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
-              <div class="space-y-10">
+            {(words.length > 0 ||
+              article.mentionedIn.length > 0 ||
+              questions.length > 0) && (
+              <div class="space-y-10 text-[0.9375rem]">
                 {questions.length > 0 && (
                   <section aria-labelledby="asked-title">
                     <h2 id="asked-title" class="text-minor">
@@ -182,6 +160,21 @@ export default component$(() => {
                         </li>
                       ))}
                     </ul>
+                  </section>
+                )}
+                {words.length > 0 && (
+                  <section aria-labelledby="words-title">
+                    <h2 id="words-title" class="text-minor">
+                      Words to know
+                    </h2>
+                    <dl class="mt-3 space-y-3">
+                      {words.map((word) => (
+                        <div key={word.slug}>
+                          <dt>{word.word}</dt>
+                          <dd>{word.meaning}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </section>
                 )}
                 {article.mentionedIn.length > 0 && (
@@ -204,8 +197,8 @@ export default component$(() => {
                   </section>
                 )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </article>
         <div class="mt-14">
           <NextPrevious

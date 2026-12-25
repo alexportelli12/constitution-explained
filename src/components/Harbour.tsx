@@ -18,9 +18,16 @@ const PARTS = [
   { name: "bush", w: 140, h: 180 },
 ];
 
-/** The harbour in parts that move against each other (see "scene" in the CSS). */
-export const Harbour = component$(() => (
-  <div class="scene" role="img" aria-label={HOME_PICTURE}>
+/**
+ * The harbour in parts that move against each other (see "scene" in the CSS).
+ * In the footer it is decoration, and it moves only with the scroll.
+ */
+export const Harbour = component$<{ quiet?: boolean }>(({ quiet }) => (
+  <div
+    class="scene"
+    role={quiet ? undefined : "img"}
+    aria-label={quiet ? undefined : HOME_PICTURE}
+  >
     {PARTS.map(({ name, w, h, floats }) => (
       <img
         key={name}
@@ -28,7 +35,8 @@ export const Harbour = component$(() => (
         alt=""
         width={w}
         height={h}
-        class={[`part-${name}`, floats && "floats"]}
+        loading={quiet ? "lazy" : undefined}
+        class={[`part-${name}`, floats && !quiet && "floats"]}
       />
     ))}
   </div>
