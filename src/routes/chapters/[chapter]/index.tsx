@@ -5,14 +5,15 @@ import {
   type StaticGenerateHandler,
 } from "@qwik.dev/router";
 import {
+  ArrowDownIcon,
   ArticleList,
+  Banner,
   Breadcrumbs,
   ChapterText,
   ChapterToc,
-  LevelSwitch,
+  LevelBar,
   Listen,
   NextPrevious,
-  Picture,
   Sidebar,
 } from "~/components";
 import { articlesOf, CHAPTERS, findChapter, neighbours } from "~/content";
@@ -43,66 +44,64 @@ export default component$(() => {
   const near = neighbours(CHAPTERS, CHAPTERS.indexOf(chapter));
 
   return (
-    <div class="wrap shell">
-      <Sidebar label="Chapters">
-        <ChapterToc current={chapter.id} />
-      </Sidebar>
-      <div>
+    <>
+      <Banner name={`chapter-${chapter.id}`} alt={chapter.picture} top travels>
         <Breadcrumbs crumbs={crumbsFor(chapter)} />
-        <div class="mt-3 grid gap-x-10 gap-y-7 sm:grid-cols-[1fr_16rem] sm:items-center xl:grid-cols-[1fr_24rem]">
-          <div>
-            <h1>{chapter.title}</h1>
-            <p class="lead mt-4">{chapter.summary}</p>
-            <p class="mt-5">
-              <a href="#articles" class="control">
-                {inForce.length === 1
-                  ? "Read its one article"
-                  : `Read its ${inForce.length} articles`}
-              </a>
+        <h1 class="mt-3">{chapter.title}</h1>
+        <p class="lead mt-5">{chapter.summary}</p>
+        <p class="mt-7">
+          <a href="#articles" class="control control-main">
+            {inForce.length === 1
+              ? "Read its one article"
+              : `Read its ${inForce.length} articles`}
+            <ArrowDownIcon width={18} height={18} />
+          </a>
+        </p>
+      </Banner>
+      <div class="wrap shell">
+        <Sidebar label="Chapters">
+          <ChapterToc current={chapter.id} />
+        </Sidebar>
+        <div>
+          <section class="levels" aria-labelledby="explained">
+            <h2 id="explained" class="sr-only">
+              The chapter explained
+            </h2>
+            <LevelBar>
+              <Listen target="explanation" compact />
+            </LevelBar>
+            <div id="explanation" class="mt-8">
+              <ChapterText chapter={chapter.id} />
+            </div>
+          </section>
+
+          <section id="articles" class="mt-20" aria-labelledby="articles-title">
+            <h2 id="articles-title">
+              {inForce.length === 1 ? "The article" : "The articles"}
+            </h2>
+            <p class="measure mt-2 mb-6">
+              Open an article to read it word for word.
+              {differing.length > 0 && (
+                <>
+                  {" "}
+                  Our copy of {differing.length} of these does not match the
+                  official text, and their pages say how.
+                </>
+              )}
             </p>
-          </div>
-          <Picture name={`chapter-${chapter.id}`} alt={chapter.picture} first />
-        </div>
+            <ArticleList articles={articles} />
+          </section>
 
-        <section class="levels mt-12" aria-labelledby="explained">
-          <h2 id="explained" class="sr-only">
-            The chapter explained
-          </h2>
-          <div class="flex flex-wrap items-end justify-between gap-4 border-y border-rule py-4">
-            <LevelSwitch />
-            <Listen target="explanation" />
+          <div class="mt-14">
+            <NextPrevious
+              name="Chapters"
+              previous={step("Previous", near.previous)}
+              next={step("Next", near.next)}
+            />
           </div>
-          <div id="explanation" class="mt-8">
-            <ChapterText chapter={chapter.id} />
-          </div>
-        </section>
-
-        <section id="articles" class="mt-20" aria-labelledby="articles-title">
-          <h2 id="articles-title">
-            {inForce.length === 1 ? "The article" : "The articles"}
-          </h2>
-          <p class="measure mt-2 mb-6">
-            Open an article to read it word for word.
-            {differing.length > 0 && (
-              <>
-                {" "}
-                Our copy of {differing.length} of these does not match the
-                official text, and their pages say how.
-              </>
-            )}
-          </p>
-          <ArticleList articles={articles} />
-        </section>
-
-        <div class="mt-14">
-          <NextPrevious
-            name="Chapters"
-            previous={step("Previous", near.previous)}
-            next={step("Next", near.next)}
-          />
         </div>
       </div>
-    </div>
+    </>
   );
 });
 

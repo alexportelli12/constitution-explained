@@ -19,6 +19,15 @@ export const rect = (
   h: number,
   c: string,
 ): string => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+/** A window: like a rect, but it lights up at night. */
+export const lamp = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  c: string,
+): string =>
+  `<rect class="lamp" x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 export const path = (d: string, c: string): string =>
   `<path d="${d}" fill="${c}"/>`;
 export const line = (d: string, c: string = ink, w = 3): string =>
@@ -33,8 +42,8 @@ export const group = (
   angle = 0,
 ): string =>
   `<g transform="translate(${x} ${y}) scale(${s}) rotate(${angle})">${body}</g>`;
-export const svg = (w: number, h: number, body: string, x = 0): string =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} 0 ${w} ${h}">${body}</svg>`;
+export const svg = (w: number, h: number, body: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
 export const gull = path("M0 6Q14 2 24 11Q28 0 46 0Q31 5 25 17Q12 8 0 6", ink);
 export const cloud = path(
   "M0 35Q0 24 24 24Q35 6 57 17C68 -8 109 -6 118 19Q136 12 147 28Q170 25 177 35Z",
@@ -48,7 +57,9 @@ export const balcony = (c: string): string =>
   rect(-2, 36, 47, 5, ink) +
   repeat(
     4,
-    (i) => rect(3 + 10 * i, 9, 7, 14, stone) + rect(3 + 10 * i, 26, 7, 7, ink),
+    (i) =>
+      (i % 3 ? lamp : rect)(3 + 10 * i, 9, 7, 14, stone) +
+      rect(3 + 10 * i, 26, 7, 7, ink),
   ) +
   rect(46, 8, 4, 13, c);
 export function house(
@@ -73,7 +84,7 @@ export function house(
         repeat(n, (i) =>
           large && j < Math.ceil(((w / 81) * 42) / 33) && i < n * 0.75
             ? ""
-            : rect(
+            : (Math.round(x + i * 3 + j * 7) % 3 ? rect : lamp)(
                 7 + (i * (w - 10)) / n,
                 13 + j * 33,
                 7,
@@ -169,23 +180,24 @@ export const cactus =
   pad(0, 10, 1.32, -22, ink) +
   pad(22, 21, 1.1, 29, ink) +
   pad(-52, 12, 0.87, -55, ink);
-export function water(w: number, h: number): string {
-  return (
-    rect(0, 0, w, h, jade) +
-    path(`M0 34L${w} 4V${h}H0Z`, "#0da6aa") +
-    repeat(Math.floor(w / 7), (i) =>
-      group(
-        (i * 177.37) % w,
-        (i * 97.21) % h,
-        1,
-        path(
-          `M0 0l${18 + (i % 9) * 8} -2l-12 5h-32Z`,
-          [sea, jade, "#67d9c9", light][i % 4] ?? sea,
-        ),
-      ),
-    )
+/** Spreads things over an area evenly but not in rows (the "R2" sequence). */
+const scatter = (i: number, w: number, h: number): [number, number] => [
+  Math.round(((i * 0.7548777) % 1) * w),
+  4 + Math.round(((i * 0.5698403) % 1) * (h - 6)),
+];
+const glint = (i: number, w: number, h: number): string =>
+  group(
+    ...scatter(i, w, h),
+    1,
+    path(
+      `M0 0l${18 + (i % 9) * 8} -2l-12 5h-32Z`,
+      [sea, jade, "#67d9c9", light][i % 4] ?? sea,
+    ),
   );
-}
+export const water = (w: number, h: number): string =>
+  rect(0, 0, w, h, jade) +
+  path(`M0 34L${w} 4V${h}H0Z`, "#0da6aa") +
+  repeat(Math.floor(w / 7), (i) => glint(i + 1, w, h));
 export const sail =
   path("M0 0H82L69 11H11Z", ink) +
   path("M5 -5L50 -93V-5Z", light) +
@@ -254,30 +266,86 @@ const farShore =
 
 export const PANORAMA = { width: 1640, height: 620 } as const;
 
-/** The home picture: the whole harbour, wide enough to run across a page. */
+export const stars = (w: number, h: number): string =>
+  repeat(Math.round(w / 24), (i) =>
+    dot(...scatter(i + 1, w, h), 1 + (i % 3) * 0.5, light),
+  ).replaceAll("<circle", '<circle class="star"');
+
+/** Half of the glints on the sea; the page moves the halves past each other. */
+const glints = (half: 0 | 1): string =>
+  repeat(126, (i) => glint(i * 2 + half + 1, PANORAMA.width, 144));
+
+interface Layer {
+  /** Left, top, width and height on the panorama. */
+  box: readonly [number, number, number, number];
+  draw: () => string;
+}
+
+/**
+ * The home picture in parts, so that the page can move them against each
+ * other. Later parts stand in front. Each is cut to its own box, because a
+ * moving picture costs memory for its whole area.
+ */
+export const LAYERS: Readonly<Record<string, Layer>> = {
+  stars: {
+    box: [0, 0, 1640, 330],
+    draw: () => stars(PANORAMA.width, 300),
+  },
+  sun: { box: [1077, 67, 276, 276], draw: () => dot(1215, 205, 138, sun) },
+  clouds: {
+    box: [530, 110, 1080, 140],
+    draw: () => group(540, 196, 1, cloud) + group(1392, 119, 1.32, cloud),
+  },
+  gulls: {
+    box: [820, 60, 150, 70],
+    draw: () =>
+      group(836, 108, 0.97, gull, -9) + group(905, 72, 0.64, gull, 12),
+  },
+  far: { box: [0, 230, 460, 250], draw: () => farShore },
+  city: { box: [715, 60, 925, 420], draw: () => group(680, 0, 1, city) },
+  sea: {
+    box: [0, 468, 1640, 152],
+    draw: () =>
+      path("M0 468H1640V620H0Z", jade) +
+      path("M0 502L1640 472V620H0Z", "#0da6aa"),
+  },
+  glints: {
+    box: [0, 468, 1640, 152],
+    draw: () => group(0, 468, 1, glints(0)),
+  },
+  glimmer: {
+    box: [0, 468, 1640, 152],
+    draw: () => group(0, 468, 1, glints(1)),
+  },
+  sails: {
+    box: [225, 395, 430, 120],
+    draw: () =>
+      group(500, 478, 0.8, sail) +
+      group(604, 492, 0.48, sail) +
+      group(236, 500, 0.62, sail),
+  },
+  luzzu: {
+    box: [885, 420, 420, 184],
+    draw: () => group(905, 440, 1.08, luzzu),
+  },
+  pears: {
+    box: [1330, 350, 310, 270],
+    draw: () => group(1603, 640, 1.34, cactus) + group(1460, 640, 0.67, cactus),
+  },
+  bush: { box: [0, 440, 140, 180], draw: () => group(20, 650, 0.95, cactus) },
+};
+
+/** The whole harbour as one still picture, for cards and the footer. */
 export const panorama = (): string =>
   rect(0, 0, PANORAMA.width, PANORAMA.height, sky) +
-  dot(1215, 205, 138, sun) +
-  group(300, 150, 1.15, cloud) +
-  group(690, 214, 0.9, cloud) +
-  group(1392, 119, 1.32, cloud) +
-  group(836, 108, 0.97, gull, -9) +
-  group(905, 72, 0.64, gull, 12) +
-  group(214, 88, 0.72, gull, 6) +
-  farShore +
-  group(680, 0, 1, city) +
-  group(0, 468, 1, water(PANORAMA.width, 152)) +
-  group(500, 478, 0.8, sail) +
-  group(604, 492, 0.48, sail) +
-  group(236, 500, 0.62, sail) +
-  group(905, 440, 1.08, luzzu) +
-  group(1603, 640, 1.34, cactus) +
-  group(1460, 640, 0.67, cactus) +
-  group(20, 650, 0.95, cactus);
+  Object.values(LAYERS)
+    .map(({ draw }) => draw())
+    .join("");
 
 /** For wrong addresses: one boat, a long way out. */
 export const openSea = (): string =>
   rect(0, 0, 600, 400, sky) +
+  stars(600, 180) +
   dot(300, 190, 118, sun) +
   group(64, 96, 0.83, cloud) +
   group(408, 70, 0.9, cloud) +

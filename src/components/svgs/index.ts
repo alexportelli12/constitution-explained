@@ -11,3 +11,6 @@ export * from "./MenuIcon";
 export * from "./CloseIcon";
 export * from "./ContentsIcon";
 export * from "./CheckIcon";
+export * from "./Logo";
+export * from "./PlusIcon";
+export * from "./ArrowDownIcon";

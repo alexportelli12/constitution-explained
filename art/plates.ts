@@ -9,6 +9,7 @@ import {
   stone,
   shade,
   sky,
+  stars,
   sun,
   repeat,
   rect,
@@ -303,59 +304,112 @@ const objects: Readonly<Record<string, string>> = {
     group(321, 87, 1.09, hourglass),
 };
 const SCENES = ["1", "10A", "era-1", "era-2", "era-4"];
+const SEASIDE = ["1", "era-1", "era-2", "era-4"];
 
-/** One of the 600 by 400 pictures: a chapter id, "overview", or an era. */
-export function plate(key: string): string {
-  if (!(key in objects) && !SCENES.includes(key))
-    throw new Error(`There is no picture called "${key}".`);
-  const skyArt =
-    rect(0, 0, 600, 400, sky) +
-    dot(key === "era-4" ? 302 : 283, 178, 146, sun) +
-    group(47, 115, 0.83, cloud) +
-    group(385, 76, 1, cloud) +
-    group(68, 62, 0.9, gull) +
-    (key === "era-4" ? "" : group(218, 16, 0.47, gull, 16));
-  const coast = group(0, 298, 1, water(600, 102));
+/** What stands in front of the sky, in the 600 by 400 of a plate. */
+const subject = (key: string, ground: string): string => {
   const town =
     house(48, 176, 135, 188, stone, sea, true) +
     house(180, 94, 152, 270, light, red, true) +
     house(330, 154, 112, 185, stone, blue, true) +
     house(439, 129, 114, 201, light, sea, true);
-  const scenes: Readonly<Record<string, string>> = {
-    1:
+  const scenes: Readonly<Record<string, () => string>> = {
+    "1": () =>
       skyline +
-      coast +
+      ground +
       group(190, 273, 0.73, luzzu) +
       group(107, 311, 0.59, sail),
-    "10A":
+    "10A": () =>
       town +
-      group(0, 322, 1, wall) +
+      ground +
       group(103, 409, 0.96, cactus) +
       group(526, 412, 1.14, cactus),
-    "era-1": group(45, 106, 0.87, fort) + coast + group(224, 298, 1, ship),
-    "era-2":
+    "era-1": () =>
+      group(45, 106, 0.87, fort) + ground + group(224, 298, 1, ship),
+    "era-2": () =>
       group(147, 204, 0.88, spire) +
       house(61, 235, 77, 79, light, red, true) +
       house(137, 243, 64, 59, stone, sea, true) +
       house(200, 254, 64, 69, light, red, true) +
-      coast +
+      ground +
       group(238, 307, 2.53, sail) +
       group(447, 345, 1.19, sail) +
       group(60, 317, 0.92, sail),
-    "era-4":
+    "era-4": () =>
       group(230, 110, 1.03, firework(red)) +
       group(522, 75, 0.82, firework(sea)) +
       skyline +
-      coast +
+      ground +
       group(347, 355, 0.7, sail),
   };
   return (
-    skyArt +
-    (scenes[key] ??
-      group(0, 322, 1, wall) +
-        path("M88 339L149 326H540L469 343Z", shade) +
-        (objects[key] ?? "") +
-        group(40, 428, 0.77, cactus) +
-        group(577, 425, 0.87, cactus))
+    scenes[key]?.() ??
+    ground +
+      path("M88 339L149 326H540L469 343Z", shade) +
+      (objects[key] ?? "") +
+      group(40, 428, 0.77, cactus) +
+      group(577, 425, 0.87, cactus)
+  );
+};
+
+const known = (key: string) => {
+  if (!(key in objects) && !SCENES.includes(key))
+    throw new Error(`There is no picture called "${key}".`);
+};
+const sunX = (key: string) => (key === "era-4" ? 302 : 283);
+
+/** One of the 600 by 400 pictures: a chapter id, "overview", or an era. */
+export function plate(key: string): string {
+  known(key);
+  return (
+    rect(0, 0, 600, 400, sky) +
+    stars(600, 220) +
+    dot(sunX(key), 178, 146, sun) +
+    group(47, 115, 0.83, cloud) +
+    group(385, 76, 1, cloud) +
+    group(68, 62, 0.9, gull) +
+    (key === "era-4" ? "" : group(218, 16, 0.47, gull, 16)) +
+    subject(
+      key,
+      SEASIDE.includes(key)
+        ? group(0, 298, 1, water(600, 102))
+        : group(0, 322, 1, wall),
+    )
+  );
+}
+
+export const BANNER = { width: 1600, height: 400, plate: 930 } as const;
+
+/** The wall and the sea of a plate, carried on to both sides of it. */
+const longWall =
+  rect(0, 0, 1600, 78, stone) +
+  rect(0, 0, 1600, 9, light) +
+  path("M0 35H1600V78H0ZM211 10H900L870 18H180ZM1530 10H1600V18H1530Z", shade) +
+  rect(0, 35, 1600, 7, ink) +
+  line("M96 46V78M328 46V78M560 46V78M792 46V78", stone, 4);
+const longSea =
+  water(1600, 102) +
+  path("M0 0H930V34L0 60ZM1530 0H1600V2L1530 4Z", jade) +
+  repeat(24, (i) =>
+    path(`M${(i * 143) % 890} ${8 + ((i * 17) % 40)}l26 -2l-12 5h-32Z`, sea),
+  );
+
+/**
+ * A plate with open sky on its left, where a page puts its title. The plate
+ * inside is exactly the one that `plate` draws, so a page can lay that picture
+ * over this one without a seam (see src/components/Banner.tsx).
+ */
+export function banner(key: string): string {
+  const x = BANNER.plate;
+  return (
+    rect(0, 0, BANNER.width, BANNER.height, sky) +
+    stars(BANNER.width, 220) +
+    group(
+      0,
+      SEASIDE.includes(key) ? 298 : 322,
+      1,
+      SEASIDE.includes(key) ? longSea : longWall,
+    ) +
+    group(x, 0, 1, plate(key))
   );
 }

@@ -1,16 +1,16 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { LawAndMeaning, Picture, SearchTrigger } from "~/components";
 import {
-  articleRange,
-  ARTICLES,
-  CHAPTERS,
-  CONTENT,
-  eraYears,
-  ERAS,
-  HOME_PICTURE,
-  LEVELS,
-} from "~/content";
+  ArrowRightIcon,
+  Harbour,
+  LawAndMeaning,
+  Picture,
+  PlusIcon,
+  SearchTrigger,
+  Shelf,
+  Voices,
+} from "~/components";
+import { ARTICLES, CONTENT, eraYears, ERAS, HOME_PICTURE } from "~/content";
 import { pageHead } from "~/lib";
 
 const ASKED_FIRST = [
@@ -22,191 +22,112 @@ const ASKED_FIRST = [
   "does-the-constitution-protect-the-environment",
 ];
 
-const EDITIONS: Record<(typeof LEVELS)[number]["id"], string> = {
-  "5-year-old": "Short sentences to read aloud together.",
-  "10-year-old": "The main ideas in everyday words.",
-  "15-year-old": "How each part works, with article numbers to look up.",
-  citizen: "The full explanation, chapter by chapter.",
-};
-
 export default component$(() => {
   const questions = ASKED_FIRST.flatMap(
     (slug) => CONTENT.questions.find((q) => q.slug === slug) ?? [],
   );
   return (
     <>
-      <div class="wrap pt-10 sm:pt-16">
-        <div class="grid grid-cols-1 items-end gap-x-16 gap-y-7 lg:grid-cols-[7fr_5fr]">
-          <h1 class="text-display leading-[1.03] tracking-[-0.035em]">
+      <section class="harbour">
+        <Harbour />
+        <div class="harbour-text wrap pt-26 sm:pt-[clamp(7rem,15svh,9.5rem)]">
+          <h1 class="max-w-[17ch] text-display leading-[0.98] tracking-[-0.05em]">
             The Constitution of Malta, in plain language
           </h1>
-          <div>
-            <p class="lead">
-              Read all {ARTICLES.length} articles word for word, with a clear
-              explanation beside each one.
-            </p>
-            <div class="mt-5">
-              <SearchTrigger large />
-            </div>
-          </div>
-        </div>
-        <picture>
-          <source
-            media="(width < 40rem)"
-            srcset="/art/home-narrow.svg"
-            width={720}
-            height={620}
-          />
-          <img
-            src="/art/home.svg"
-            alt={HOME_PICTURE}
-            width={1640}
-            height={620}
-            fetchPriority="high"
-            class="frame mt-10 sm:mt-14"
-          />
-        </picture>
-      </div>
-
-      <section class="wrap mt-24 sm:mt-32" aria-labelledby="beside">
-        <div class="mb-8 grid items-end gap-x-16 gap-y-3 lg:grid-cols-[7fr_5fr]">
-          <h2 id="beside" class="text-title leading-[1.1] tracking-[-0.028em]">
-            The law on one side, its meaning on the other
-          </h2>
-          <p>
-            The Constitution is written in legal language, but it belongs to
-            everyone. You always see the real text next to the explanation, so
-            you can check one against the other.
+          <p class="lead mt-5 max-w-md text-ink sm:mt-6">
+            Read all {ARTICLES.length} articles word for word, with a clear
+            explanation beside each one.
           </p>
+          <div class="mt-6 max-w-md sm:mt-7">
+            <SearchTrigger large />
+          </div>
         </div>
-        <LawAndMeaning />
+        <label class="control absolute right-5 bottom-4 min-h-9 bg-ground/85 text-sm motion-reduce:hidden">
+          <input type="checkbox" class="still" /> Pause motion
+        </label>
       </section>
 
-      <section class="wrap mt-24 sm:mt-32" aria-labelledby="chapters">
-        <div class="chapter-index grid gap-x-16 lg:grid-cols-2">
-          <div>
-            <h2
-              id="chapters"
-              class="text-title leading-[1.1] tracking-[-0.028em]"
-            >
-              Twelve chapters
-            </h2>
-            <ol class="mt-8 border-b border-rule">
-              {CHAPTERS.map((chapter) => (
-                <li key={chapter.id} class="border-t border-rule">
-                  <a
-                    href={`/chapters/${chapter.id}/`}
-                    class="plain-link grid grid-cols-[2.75rem_1fr_auto] items-baseline py-3.5"
-                  >
-                    <span class="text-soft tabular-nums">{chapter.id}</span>
-                    <strong class="plain-title text-[1.1875rem] leading-snug tracking-tight">
-                      {chapter.title}
-                    </strong>
-                    <span class="label max-sm:hidden">
-                      {articleRange(chapter.id)}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div class="max-lg:hidden" aria-hidden="true">
-            <div class="preview sticky top-24 grid">
-              {CHAPTERS.map(({ id, summary }) => (
-                <div key={id}>
-                  <Picture name={`chapter-${id}`} alt="" />
-                  <p class="lead mt-5">{summary}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+      <section class="deep" aria-labelledby="beside">
+        <div class="night">
+          <LawAndMeaning />
         </div>
       </section>
 
-      <section class="mt-24 bg-wash py-20 sm:mt-32 sm:py-24">
-        <div class="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
-          <div>
-            <h2 class="text-title leading-[1.1] tracking-[-0.028em]">
-              Four reading levels
-            </h2>
-            <p class="mt-4 max-w-md">
-              Every chapter is explained four times. Change the level on any
-              page, or open a complete edition to read at home or print for
-              class.
-            </p>
-          </div>
-          <ul class="border-b border-rule">
-            {LEVELS.map(({ id, label, path }) => (
-              <li key={id} class="border-t border-rule">
-                <a
-                  href={path}
-                  class="plain-link grid items-baseline gap-x-6 py-4 sm:grid-cols-[7rem_1fr]"
-                >
-                  <strong class="plain-title text-[1.1875rem] tracking-tight">
-                    {label}
-                  </strong>
-                  <span>{EDITIONS[id]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section class="sheet pt-20 sm:pt-28" aria-labelledby="chapters">
+        <Shelf />
       </section>
 
-      <section class="wrap mt-24 sm:mt-32" aria-labelledby="history">
-        <div class="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
-          <Picture name={ERAS[3]?.slug ?? ""} alt={ERAS[3]?.picture ?? ""} />
+      <section class="mt-20 sm:mt-28">
+        <Voices />
+      </section>
+
+      <section class="wrap pt-24 sm:pt-36" aria-labelledby="history">
+        <div class="index grid items-center gap-x-20 gap-y-10 lg:grid-cols-[6fr_7fr]">
           <div>
-            <h2
-              id="history"
-              class="text-title leading-[1.1] tracking-[-0.028em]"
-            >
+            <h2 id="history" class="text-title">
               From colony to republic
             </h2>
-            <ol class="mt-6 border-b border-rule">
+            <ol class="mt-8 border-b border-rule">
               {ERAS.map((era, i) => (
                 <li key={era.slug} class="border-t border-rule">
                   <a
                     href={`/history/#${era.slug}`}
-                    class="plain-link grid items-baseline gap-x-6 py-3 sm:grid-cols-[7.5rem_1fr]"
+                    class="plain-link block py-4"
                   >
-                    <span class="label tabular-nums">{eraYears(i)}</span>
-                    <strong class="plain-title">{era.title}</strong>
+                    <span class="label block">{eraYears(i)}</span>
+                    <strong class="plain-title text-[1.1875rem] tracking-tight">
+                      {era.title}
+                    </strong>
                   </a>
                 </li>
               ))}
             </ol>
           </div>
+          <div
+            class="preview rise grid overflow-clip rounded-frame"
+            aria-hidden="true"
+          >
+            {ERAS.map(({ slug }) => (
+              <Picture key={slug} name={slug} alt="" />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section class="wrap mt-24 sm:mt-32" aria-labelledby="questions">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-          <h2
-            id="questions"
-            class="text-title leading-[1.1] tracking-[-0.028em]"
-          >
+      <section
+        class="wrap grid gap-x-20 gap-y-8 pt-24 sm:pt-36 lg:grid-cols-[6fr_7fr]"
+        aria-labelledby="questions"
+      >
+        <div class="self-start lg:sticky lg:top-28">
+          <h2 id="questions" class="text-title">
             Questions people ask
           </h2>
-          <a href="/questions/" class="py-1.5">
+          <p class="lead mt-4 max-w-sm">
+            Everyday situations, answered from the articles.
+          </p>
+          <a href="/questions/" class="control mt-6">
             See all {CONTENT.questions.length} questions
+            <ArrowRightIcon width={18} height={18} />
           </a>
         </div>
-        <ul class="mt-8 grid gap-x-16 sm:grid-cols-2">
+        <div class="border-b border-rule">
           {questions.map((q) => (
-            <li key={q.slug} class="border-t border-rule">
-              <a
-                href={`/questions/#${q.slug}`}
-                class="plain-link block h-full py-5"
-              >
-                <strong class="plain-title text-[1.1875rem] tracking-tight">
-                  {q.question}
-                </strong>
-                <span class="mt-1 line-clamp-2">{q.answer}</span>
-              </a>
-            </li>
+            <details key={q.slug} name="asked" class="ask">
+              <summary>
+                {q.question}
+                <PlusIcon />
+              </summary>
+              <div class="pe-10 pb-7">
+                <p>{q.answer}</p>
+                <p class="mt-3">
+                  <a href={`/questions/#${q.slug}`}>
+                    See the articles behind this answer
+                  </a>
+                </p>
+              </div>
+            </details>
           ))}
-        </ul>
+        </div>
       </section>
     </>
   );

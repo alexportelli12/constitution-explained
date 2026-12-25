@@ -1,13 +1,13 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import {
+  Banner,
   Breadcrumbs,
   ChapterToc,
-  LevelSwitch,
+  LevelBar,
   LevelText,
   Listen,
   Note,
-  Picture,
   Sidebar,
 } from "~/components";
 import { CONTENT } from "~/content";
@@ -22,51 +22,48 @@ const PICTURE =
   "A large open book with a red ribbon on a limestone wall, with prickly pears on both sides and the sun behind it.";
 
 export default component$(() => (
-  <div class="wrap shell">
-    <Sidebar label="Chapters">
-      <ChapterToc />
-    </Sidebar>
-    <div>
+  <>
+    <Banner name="overview" alt={PICTURE} top>
       <Breadcrumbs crumbs={crumbs} />
-      <div class="mt-3 grid gap-x-10 gap-y-7 sm:grid-cols-[1fr_16rem] sm:items-center xl:grid-cols-[1fr_24rem]">
-        <div>
-          <h1>What is the Constitution?</h1>
-          <p class="lead mt-4">
-            It is Malta's highest law. It says who holds power, what they may do
-            with it, and which rights nobody can take from you.
-          </p>
-        </div>
-        <Picture name="overview" alt={PICTURE} first />
-      </div>
-
-      <section class="levels mt-12" aria-labelledby="explained">
-        <h2 id="explained" class="sr-only">
-          The Constitution explained
-        </h2>
-        <div class="flex flex-wrap items-end justify-between gap-4 border-y border-rule py-4">
-          <LevelSwitch />
-          <Listen target="explanation" />
-        </div>
-        <div id="explanation" class="mt-8">
-          <LevelText html={CONTENT.overview} />
-          <div data-level="citizen" class="mt-8">
-            <Note>
-              <strong>Two details above are not right.</strong> The first
-              schedule is a list of old codes of law, and the oaths are in the
-              second and third. The official text was also changed again in
-              2026.
-            </Note>
-          </div>
-        </div>
-      </section>
-
-      <p class="mt-12">
-        <a href="/chapters/1/" class="control control-main">
-          Start with chapter 1
-        </a>
+      <h1 class="mt-3">What is the Constitution?</h1>
+      <p class="lead mt-5">
+        It is Malta's highest law. It says who holds power, what they may do
+        with it, and which rights nobody can take from you.
       </p>
+    </Banner>
+    <div class="wrap shell">
+      <Sidebar label="Chapters">
+        <ChapterToc />
+      </Sidebar>
+      <div>
+        <section class="levels" aria-labelledby="explained">
+          <h2 id="explained" class="sr-only">
+            The Constitution explained
+          </h2>
+          <LevelBar>
+            <Listen target="explanation" compact />
+          </LevelBar>
+          <div id="explanation" class="mt-8">
+            <LevelText html={CONTENT.overview} />
+            <div data-level="citizen" class="mt-8">
+              <Note>
+                <strong>Two details above are not right.</strong> The first
+                schedule is a list of old codes of law, and the oaths are in the
+                second and third. The official text was also changed again in
+                2026.
+              </Note>
+            </div>
+          </div>
+        </section>
+
+        <p class="mt-12">
+          <a href="/chapters/1/" class="control control-main">
+            Start with chapter 1
+          </a>
+        </p>
+      </div>
     </div>
-  </div>
+  </>
 ));
 
 export const head: DocumentHead = () =>

@@ -34,11 +34,11 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 ## Decisions
 
-- **Links load pages.** There is no client-side router at work. Pages are small, the browser prerenders the next one when a link is about to be used (speculation rules), and the change fades (view transitions).
+- **Links load pages.** There is no client-side router at work. Pages are small, the browser prerenders the next one when a link is about to be used (speculation rules), and the change is animated (view transitions). A chapter picture keeps one name on every page, so it travels from its card to the top of the chapter.
 - **The page works before any script.** The level switch is four radio buttons and CSS. Scripts add memory, reading aloud, search and the theme button. The menus are `popover` elements and the search window is a `<dialog>`, so the browser handles focus and Escape. Their code loads after the page, and only the part that the page's buttons need.
 - **Three inline scripts run while the page loads**, so that nothing flashes: theme, reading level, and the place of the current article in the contents (`src/lib/inline.ts`).
 - **Reading fonts are `font-display: optional`.** On a slow first visit the text keeps the fallback font, which is adjusted to the same width, and nothing moves or repaints.
-- **The styles are inside each page** (`inlineStylesUpToBytes` in `vite.config.ts`, about 7 kB compressed). With a separate file the parser stops at the first inline script until the styles arrive, and browsers then sometimes painted the header alone, a frame before the text. A test fails if the styles outgrow the limit.
+- **The styles are inside each page** (`inlineStylesUpToBytes` in `vite.config.ts`, about 9 kB compressed). With a separate file the parser stops at the first inline script until the styles arrive, and browsers then sometimes painted the header alone, a frame before the text. A test fails if the styles outgrow the limit.
 - **Each article says how it compares with the official text.** The repository's copy differs from the official one in 30 articles. Changing the legal text is the owner's decision, so the site shows the copy in full and says what is different. The plain-words summaries follow the official text.
 - **Explanations that say something wrong have a note beside them** (`src/content/notes.ts`), because the texts themselves are the owner's.
 - **Nothing is tracked.** Reading level and theme stay in the browser's own storage.
@@ -57,11 +57,22 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 **The one rule.** The law is always set in the serif and its meaning always in the sans, everywhere. A reader can tell them apart without reading a label.
 
-**Pictures.** One harbour, one sun, one light from the upper left. Everything is built from the same parts in `art/harbour.ts` (houses with closed balconies, dome, spire, luzzu, prickly pear, water) and `art/plates.ts` puts one object for each chapter on the same limestone wall. No portraits, no State emblem, no party colours. The home panorama has its own crop for phones. A picture is always shown whole, in a rounded frame, and never behind text.
+**Pictures.** One harbour, one sun, one light from the upper left. Everything is built from the same parts in `art/harbour.ts` (houses with closed balconies, dome, spire, luzzu, prickly pear, water) and `art/plates.ts` puts one object for each chapter on the same limestone wall. No portraits, no State emblem, no party colours. Each chapter and period has two drawings: a plate (600 by 400) and a wide one with open sky on its left, where the page puts its title. The wide drawing contains the plate exactly, so one can lie over the other.
 
-**Colours.** The interface uses white, one ink, one grey, one link colour and a thin red marker for the current section. All of them come from the pictures. Yellow is kept for one meaning: this copy differs from the official text. Dark mode changes the interface and leaves the pictures as they are.
+**Day and night.** Each picture file has two sets of colours. The browser picks one from the `color-scheme` of the element around the image (`art/night.ts`), so dark mode shows the same harbour by moonlight with its windows lit. The footer always shows it at night.
 
-**Letters.** Schibsted Grotesk for everything except the legal text, which is in Source Serif 4. Headings are semibold and never heavier; size and space make the order clear.
+**Colours.** The interface uses white, one ink, one grey, one link colour and a red marker for where you are. The sky, sea and sun come from the pictures. The note yellow has one meaning: this copy differs from the official text.
+
+**Letters.** Mona Sans for everything except the legal text, which is in Source Serif 4. Headings are medium weight and slightly wide; size and space make the order clear. Its fixed-width figures look like typewriter text, so `tabular-nums` is not used.
+
+**The mark.** Two open pages that make an M, under a sun. It is in `art/mark.ts` for files and `src/components/svgs/Logo.tsx` for the page; change both together.
+
+**Movement.** All of it is in one block at the end of `src/global.css`, inside `prefers-reduced-motion: no-preference`. The rules:
+
+- Movement explains something: where a picture went, which words of the law match which words of the meaning, how far down the page you are.
+- Things move but are never hidden while they wait. Without support for scroll-driven animations, everything is simply in place.
+- Only `transform`, `translate`, `scale` and `opacity` move, apart from the opening of a question and the colour of the matching phrases.
+- What moves by itself for longer than five seconds can be paused (the harbour on the home page).
 
 **Layout.** Reading pages use `.shell`: contents on the left, text on the right. On narrow screens the same contents open from a button. Lists are rows with a hairline between them. Boxes are kept for things that are not part of the running text.
 
@@ -75,6 +86,7 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 - no link, picture or anchor leads nowhere, and every page can be reached from the home page;
 - the sitemap lists exactly the pages, each with its own title, description, address and card;
 - structured data says the same as the page;
+- the lines quoted on the home page are still in the texts they come from;
 - old level links, the search, article links and list numbering behave.
 
 ## Next

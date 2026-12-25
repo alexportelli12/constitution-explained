@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   LEVEL_SCRIPT,
   linkArticles,
+  linkPhrases,
   parseLaw,
   search,
   type FindEntry,
@@ -113,5 +114,25 @@ describe("reading level when a page opens", () => {
   });
   it("starts with adults", () => {
     expect(levelFor("", null)).toBe("citizen");
+  });
+});
+
+describe("phrases that light up together", () => {
+  it("marks each phrase and loses none of the words around it", () => {
+    const law = "If A clashes, this wins and A is void.";
+    const parts = linkPhrases(law, ["If A clashes", "this wins", "A is void"]);
+    expect(parts.map(({ text }) => text).join("")).toBe(law);
+    expect(parts.map(({ pair }) => pair)).toEqual([
+      1,
+      undefined,
+      2,
+      undefined,
+      3,
+      undefined,
+    ]);
+  });
+
+  it("stops the build when a phrase is no longer in the law", () => {
+    expect(() => linkPhrases("The new wording.", ["The old"])).toThrow();
   });
 });

@@ -6,7 +6,7 @@ import type { Article } from "~/models";
 export const CheckNotice = component$<{ article: Article }>(({ article }) => (
   <aside
     aria-labelledby="check-title"
-    class="rounded-control border border-note-rule bg-note px-5 py-4 text-[0.9375rem] leading-relaxed"
+    class="rounded-frame border border-note-rule bg-note px-5 py-4 text-[0.9375rem] leading-relaxed"
   >
     <h2 id="check-title" class="text-[1.0625rem] tracking-normal">
       {article.status === "outdated"

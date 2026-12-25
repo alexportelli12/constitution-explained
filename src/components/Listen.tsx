@@ -2,8 +2,8 @@ import { $, component$, useOnWindow, useSignal } from "@qwik.dev/core";
 import { SpeakerIcon, StopIcon } from "./svgs";
 
 /** Reads the visible text of an element aloud, with the voice of the device. */
-export const Listen = component$<{ target: string; label?: string }>(
-  ({ target, label = "Listen" }) => {
+export const Listen = component$<{ target: string; compact?: boolean }>(
+  ({ target, compact }) => {
     const state = useSignal<"idle" | "speaking" | "unavailable">("idle");
 
     const toggle = $(() => {
@@ -49,7 +49,9 @@ export const Listen = component$<{ target: string; label?: string }>(
           ) : (
             <SpeakerIcon width={18} height={18} />
           )}
-          {state.value === "speaking" ? "Stop" : label}
+          <span class={compact && "max-sm:sr-only"}>
+            {state.value === "speaking" ? "Stop" : "Listen"}
+          </span>
         </button>
         <p role="status" class="label">
           {state.value === "unavailable" && "This browser cannot read aloud."}

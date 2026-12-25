@@ -4,18 +4,20 @@
    They are "optional": fetched early, but if they are late on a slow first
    visit the text stays as it is and does not repaint. */
 @font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: optional;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: optional;
   unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF;
 }
@@ -39,9 +41,9 @@
 @font-face {
   font-family: "Sans stand-in";
   src: local("Arial"), local("Liberation Sans"), local("Roboto");
-  size-adjust: 104.8%;
-  ascent-override: 93.5%;
-  descent-override: 24.8%;
+  size-adjust: 104.5%;
+  ascent-override: 104.3%;
+  descent-override: 30.6%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -53,40 +55,49 @@
   line-gap-override: 0%;
 }
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* A picture keeps its name from page to page, so it can travel between them. */
+@source inline("[view-transition-name:chapter-{1..11}]");
+@source inline("[view-transition-name:chapter-10A]");
 
 @theme {
   /* The law is always set in the serif and what it means always in the sans,
      so a reader can tell the two apart anywhere on the site. */
-  --font-sans: "Schibsted Grotesk", "Sans stand-in", sans-serif;
+  --font-sans: "Mona Sans", "Sans stand-in", sans-serif;
   --font-law: "Source Serif 4", "Law stand-in", Georgia, serif;
 
   /* The interface stays neutral; the pictures bring the colour. The ink, the
      link and the marker are taken from the pictures (see art/harbour.ts). */
-  --color-ground: light-dark(#ffffff, #0b1a27);
-  --color-wash: light-dark(#f4f7f9, #122536);
-  --color-ink: light-dark(#102f47, #f1f5f7);
-  --color-body: light-dark(#2d4557, #c6d2da);
-  --color-soft: light-dark(#5a6d7b, #94a8b6);
-  --color-rule: light-dark(#dce4e9, #24394a);
+  --color-ground: light-dark(#ffffff, #0a1d2e);
+  --color-wash: light-dark(#f2f8f9, #11293e);
+  --color-ink: light-dark(#102f47, #f2f6f8);
+  --color-body: light-dark(#31495b, #c3d1da);
+  --color-soft: light-dark(#56697a, #93a9b8);
+  --color-rule: light-dark(#d9e3e8, #234058);
   --color-link: light-dark(#0a696e, #72d0cb);
   --color-mark: light-dark(#df4033, #ff7a6b);
   --color-note: light-dark(#fff7e3, #2b2715);
   --color-note-rule: light-dark(#f0c869, #8a6a1e);
+  --color-sky: light-dark(#dbf5f4, #0f2a42);
+  --color-sea: light-dark(#0da6aa, #10495f);
+  --color-deep: #082238;
+  --color-sun: #ffc94a;
 
-  --radius-frame: 0.75rem;
-  --radius-control: 0.5rem;
+  --radius-frame: 1rem;
+  --radius-control: 999px;
 
-  --text-display: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem);
-  --text-title: clamp(1.9375rem, 1.5rem + 1.9vw, 3rem);
-  --text-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-display: clamp(2.625rem, 1.2rem + 5.4vw, 5.75rem);
+  --text-title: clamp(2.125rem, 1.45rem + 2.7vw, 3.75rem);
+  --text-section: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
   --text-minor: 1.1875rem;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   :root {
     color-scheme: light dark;
     accent-color: var(--color-link);
+    interpolate-size: allow-keywords;
   }
   :root[data-theme="light"] {
     color-scheme: light;
@@ -97,7 +108,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 9.5rem;
   }
   body {
     font-family: var(--font-sans);
@@ -112,19 +123,21 @@
   h3,
   h4 {
     color: var(--color-ink);
-    font-weight: 600;
+    font-weight: 560;
+    font-stretch: 110%;
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
   h1 {
     font-size: var(--text-title);
-    line-height: 1.08;
-    letter-spacing: -0.028em;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
   }
   h2 {
     font-size: var(--text-section);
-    letter-spacing: -0.022em;
+    line-height: 1.12;
+    letter-spacing: -0.034em;
   }
   h3 {
     font-size: var(--text-minor);
@@ -206,7 +219,9 @@
     color: inherit;
     background: var(--color-ground);
     border: 0;
-    border-inline-end: 1px solid var(--color-rule);
+  }
+  #menu {
+    inset: 0 0 0 auto;
   }
   .drawer::backdrop,
   dialog::backdrop {
@@ -216,11 +231,11 @@
     @media (width >= 64rem) {
       display: block;
       position: sticky;
-      inset: 5.5rem auto auto auto;
+      inset: 6.5rem auto auto auto;
       align-self: start;
       width: auto;
       height: auto;
-      max-height: calc(100dvh - 6.5rem);
+      max-height: calc(100dvh - 7.5rem);
       margin-inline-start: -0.5rem;
       padding: 0 0.75rem 1rem 0.5rem;
       background: none;
@@ -238,11 +253,11 @@
     line-height: 1.4;
     color: var(--color-body);
     text-decoration: none;
-    border-radius: 0.375rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
   }
   .toc a > :first-child:not(:only-child) {
     color: var(--color-soft);
-    font-variant-numeric: tabular-nums;
   }
   .toc a > :only-child {
     grid-column: 1 / -1;
@@ -269,7 +284,7 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.375rem 0.875rem;
+    padding: 0.375rem 1.125rem;
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-ink);
@@ -277,12 +292,26 @@
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-control);
     text-decoration: none;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      scale 0.2s;
   }
   .control:hover {
     border-color: var(--color-soft);
   }
+  .control:active {
+    scale: 0.97;
+  }
+  .control > :last-child:is(svg):not(:only-child) {
+    transition: translate 0.4s var(--ease-settle);
+  }
+  .control:hover > :last-child:is(svg):not(:only-child) {
+    translate: 0.2rem 0;
+  }
   .control-main {
-    padding-inline: 1.125rem;
+    padding-inline: 1.375rem;
     color: var(--color-ground);
     background: var(--color-ink);
     border-color: var(--color-ink);
@@ -300,7 +329,7 @@
     border-radius: var(--radius-control);
   }
   .icon-control:hover {
-    background: var(--color-wash);
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
   .search-field {
     display: flex;
@@ -336,71 +365,383 @@
     color: var(--color-link);
   }
 
-  /* Main menu: a thin marker sits on the line under the header. */
+  .plain-title {
+    transition: color 0.2s;
+  }
+
+  /* The header is clear at the top of a page and turns to frosted glass. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 4.5rem;
+    view-transition-name: site-header;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-ground) 95%, transparent);
+    backdrop-filter: blur(1rem) saturate(1.5);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-rule) 60%, transparent);
+  }
+  .progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--color-mark);
+    transform-origin: 0 50%;
+    scale: 0 1;
+  }
   .menu-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    height: 100%;
+    height: 2.75rem;
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-body);
     text-decoration: none;
-    box-shadow: inset 0 0 0 transparent;
+    transition: color 0.2s;
   }
-  .menu-link:hover {
-    color: var(--color-ink);
-  }
+  .menu-link:hover,
   .menu-link[aria-current="page"] {
     color: var(--color-ink);
-    box-shadow: inset 0 -2px 0 var(--color-mark);
+  }
+  .menu-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.375rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-mark);
+    scale: 0 1;
+    transition: scale 0.4s var(--ease-settle);
+  }
+  .menu-link:hover::after {
+    scale: 0.35 1;
+  }
+  .menu-link[aria-current="page"]::after {
+    scale: 1;
+    view-transition-name: menu-marker;
+  }
+  .logo circle {
+    transition: translate 0.5s var(--ease-settle);
+  }
+  a:hover > .logo circle {
+    translate: 0 -3px;
   }
 
-  /* The home contents: pointing at a chapter shows its picture. */
+  /* The harbour on the home page. Each part gives its place on a 1640 by 620
+     canvas, how far it comes up at the start, and how far it sinks as the page
+     scrolls: the sun sets behind the city. */
+  .harbour {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: -4.5rem;
+    min-height: min(100svh, 62rem);
+    background: var(--color-sky);
+  }
+  .scene {
+    position: absolute;
+    z-index: -1;
+    right: -13rem;
+    bottom: 0;
+    height: 56%;
+    aspect-ratio: 1640 / 620;
+    @media (width >= 40rem) {
+      right: 0;
+      height: max(58%, 37.81vw);
+    }
+  }
+  .scene img {
+    position: absolute;
+    left: calc(var(--x) / 16.4 * 1%);
+    top: calc(var(--y) / 6.2 * 1%);
+    width: calc(var(--w) / 16.4 * 1%);
+  }
+  .part-stars {
+    --x: 0;
+    --y: 0;
+    --w: 1640;
+    --sink: 9rem;
+  }
+  .part-sun {
+    --x: 1077;
+    --y: 67;
+    --w: 276;
+    --rise: 60%;
+    --sink: 15rem;
+  }
+  .part-clouds {
+    --x: 530;
+    --y: 110;
+    --w: 1080;
+    --sink: 8rem;
+  }
+  .part-gulls {
+    --x: 820;
+    --y: 60;
+    --w: 150;
+    --sink: 5rem;
+  }
+  .part-far {
+    --x: 0;
+    --y: 230;
+    --w: 460;
+    --rise: 6%;
+    --sink: 3.5rem;
+  }
+  .part-city {
+    --x: 715;
+    --y: 60;
+    --w: 925;
+    --rise: 6%;
+    --sink: 2rem;
+  }
+  :is(.part-sea, .part-glints, .part-glimmer) {
+    --x: 0;
+    --y: 468;
+    --w: 1640;
+    --sink: 0rem;
+  }
+  .part-sails {
+    --x: 225;
+    --y: 395;
+    --w: 430;
+    --sink: 0.5rem;
+  }
+  .part-luzzu {
+    --x: 885;
+    --y: 420;
+    --w: 420;
+    --rise: 5%;
+    --sink: -1rem;
+  }
+  .part-pears {
+    --x: 1330;
+    --y: 350;
+    --w: 310;
+    --rise: 14%;
+    --sink: 100%;
+  }
+  .part-bush {
+    --x: 0;
+    --y: 440;
+    --w: 140;
+    --rise: 14%;
+    --sink: 100%;
+  }
+
+  /* Under the water: always dark, in both themes. Everything inside picks its
+     night colours, the pictures too. */
+  .night {
+    color-scheme: dark;
+    /* Reason: the build works light-dark() out once, at the root, for browsers
+       without it. These are the same night values as in the theme above. */
+    --color-ground: #0a1d2e;
+    --color-ink: #f2f6f8;
+    --color-body: #c3d1da;
+    --color-soft: #93a9b8;
+    --color-rule: #234058;
+    --color-link: #72d0cb;
+    --color-sky: #0f2a42;
+    color: var(--color-body);
+    background: var(--color-deep);
+  }
+  .deep {
+    padding-bottom: 5rem;
+    background: linear-gradient(
+        var(--color-sea),
+        color-mix(in oklab, var(--color-sea) 45%, var(--color-deep)) 8rem,
+        var(--color-deep) 24rem
+      )
+      var(--color-deep);
+  }
+  .deep > .night {
+    background: none;
+  }
+  .sheet {
+    position: relative;
+    margin-top: -2.5rem;
+    border-radius: 2.5rem 2.5rem 0 0;
+    background: var(--color-ground);
+  }
+
+  /* One article and its meaning. Matching phrases light up together. */
+  .pairs mark {
+    color: var(--color-ink);
+    background: linear-gradient(var(--color-sun), var(--color-sun)) 0 100% /
+      100% 2px no-repeat;
+    padding-bottom: 0.08em;
+  }
+
+  /* A page or a section that opens under a wide sky. */
+  .banner {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--color-sky);
+  }
+  .banner-top {
+    margin-top: -4.5rem;
+    padding-top: 4.5rem;
+  }
+  .banner-picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    @media (width >= 40rem) {
+      height: 17rem;
+      object-fit: cover;
+      object-position: 100% 100%;
+    }
+  }
+  .banner-plate {
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+    width: 100%;
+    height: auto;
+    view-transition-class: picture;
+    /* The place of the plate in the wide picture: 600 of 1600, from 930. */
+    @media (width >= 40rem) {
+      right: 2.975rem;
+      width: 25.5rem;
+    }
+    @media (width >= 64rem) {
+      right: 4.375%;
+      width: 37.5%;
+    }
+  }
+  @media (width >= 64rem) {
+    .banner {
+      min-height: max(28rem, 33vw);
+    }
+    /* Reason: the picture keeps its shape, so its subject starts at the same
+       point on every screen and never runs into the words. */
+    .banner-picture {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: auto;
+    }
+    .banner-text > * {
+      max-width: min(36rem, 43%);
+    }
+  }
+
+  /* Pictures on cards sit in a frame that they can move in. */
+  .crop {
+    display: block;
+    overflow: clip;
+    border-radius: var(--radius-frame);
+    background: var(--color-sky);
+    view-transition-class: picture;
+  }
+  .crop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 46% 50%;
+    border-radius: 0;
+    transition: scale 0.9s var(--ease-settle);
+  }
+  a:is(:hover, :focus-visible) > .crop img {
+    scale: 1.05;
+  }
+  .shelf {
+    display: flex;
+    gap: 1.25rem;
+    padding-inline: max(1.25rem, (100% - 80rem) / 2);
+    padding-block: 0.5rem 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1.25rem, (100% - 80rem) / 2);
+    scrollbar-width: none;
+  }
+  .shelf > li {
+    flex: none;
+    width: min(21rem, 78vw);
+    scroll-snap-align: start;
+  }
+
+  /* The list on one side, its pictures on the other: pointing at a line shows
+     its picture. */
   .preview > * {
     grid-area: 1 / 1;
     opacity: 0;
-    transition: opacity 0.25s ease-out;
+    scale: 1.03;
+    transition:
+      opacity 0.5s,
+      scale 1.2s var(--ease-settle);
   }
-  .chapter-index:not(:has(li a:is(:hover, :focus-visible)))
-    .preview
-    img:first-child,
-  .chapter-index:has(li:nth-child(1) a:is(:hover, :focus-visible))
+  .index:not(:has(li a:is(:hover, :focus-visible))) .preview > :nth-child(4),
+  .index:has(li:nth-child(1) a:is(:hover, :focus-visible))
     .preview
     > :nth-child(1),
-  .chapter-index:has(li:nth-child(2) a:is(:hover, :focus-visible))
+  .index:has(li:nth-child(2) a:is(:hover, :focus-visible))
     .preview
     > :nth-child(2),
-  .chapter-index:has(li:nth-child(3) a:is(:hover, :focus-visible))
+  .index:has(li:nth-child(3) a:is(:hover, :focus-visible))
     .preview
     > :nth-child(3),
-  .chapter-index:has(li:nth-child(4) a:is(:hover, :focus-visible))
+  .index:has(li:nth-child(4) a:is(:hover, :focus-visible))
     .preview
     > :nth-child(4),
-  .chapter-index:has(li:nth-child(5) a:is(:hover, :focus-visible))
+  .index:has(li:nth-child(5) a:is(:hover, :focus-visible))
     .preview
-    > :nth-child(5),
-  .chapter-index:has(li:nth-child(6) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(6),
-  .chapter-index:has(li:nth-child(7) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(7),
-  .chapter-index:has(li:nth-child(8) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(8),
-  .chapter-index:has(li:nth-child(9) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(9),
-  .chapter-index:has(li:nth-child(10) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(10),
-  .chapter-index:has(li:nth-child(11) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(11),
-  .chapter-index:has(li:nth-child(12) a:is(:hover, :focus-visible))
-    .preview
-    > :nth-child(12) {
+    > :nth-child(5) {
     opacity: 1;
+    scale: 1;
+  }
+
+  /* Questions that open. */
+  .ask {
+    border-top: 1px solid var(--color-rule);
+  }
+  .ask summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.375rem;
+    font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 520;
+    font-stretch: 106%;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+    color: var(--color-ink);
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .ask summary::-webkit-details-marker {
+    display: none;
+  }
+  .ask summary:hover {
+    color: var(--color-link);
+  }
+  .ask summary svg {
+    flex: none;
+    transition: rotate 0.5s var(--ease-settle);
+  }
+  .ask[open] summary svg {
+    rotate: 135deg;
+  }
+
+  .level-bar {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 10;
+    background: color-mix(in srgb, var(--color-ground) 94%, transparent);
+    backdrop-filter: blur(1rem);
   }
 
   /* The legal text. */
@@ -532,10 +873,7 @@
   .levels:has([value="15-year-old"]:checked)
     [data-level]:not([data-level="15-year-old"]),
   .levels:has([value="citizen"]:checked)
-    [data-level]:not([data-level="citizen"]),
-  .samples:has([value="6"]:checked) [data-sample]:not([data-sample="6"]),
-  .samples:has([value="36"]:checked) [data-sample]:not([data-sample="36"]),
-  .samples:has([value="116"]:checked) [data-sample]:not([data-sample="116"]) {
+    [data-level]:not([data-level="citizen"]) {
     /* Reason: this has to win over layout utilities on the same element. */
     display: none !important;
   }
@@ -543,43 +881,384 @@
     font-size: 1.1875rem;
   }
 
+  /* One control, one marker: it slides to the choice. */
   .segments {
-    display: inline-flex;
+    position: relative;
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     max-width: 100%;
-    padding: 3px;
-    background: var(--color-wash);
-    border: 1px solid var(--color-rule);
+    padding: 4px;
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
     border-radius: var(--radius-control);
   }
+  .segments::before {
+    content: "";
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    width: calc((100% - 8px) / 4);
+    border-radius: inherit;
+    background: var(--color-ink);
+    translate: calc(var(--at, 0) * 100%);
+    transition: translate 0.5s var(--ease-settle);
+  }
+  .segments:has(:nth-child(2) > :checked) {
+    --at: 1;
+  }
+  .segments:has(:nth-child(3) > :checked) {
+    --at: 2;
+  }
+  .segments:has(:nth-child(4) > :checked) {
+    --at: 3;
+  }
   .segments label {
+    position: relative;
     display: grid;
     place-items: center;
-    min-height: 2.375rem;
-    padding: 0.25rem clamp(0.6rem, 2.6vw, 1rem);
+    min-height: 2.5rem;
+    padding: 0.25rem clamp(0.5rem, 2.4vw, 1.25rem);
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.25;
-    text-align: center;
+    white-space: nowrap;
     color: var(--color-body);
-    border-radius: 0.3125rem;
+    border-radius: inherit;
+    transition: color 0.25s;
   }
   .segments label:hover {
     color: var(--color-ink);
   }
   .segments label:has(:checked) {
-    color: var(--color-ink);
-    background: var(--color-ground);
-    box-shadow:
-      0 0 0 1px var(--color-rule),
-      0 1px 2px rgb(16 47 71 / 0.12);
+    color: var(--color-ground);
   }
   .segments label:has(:focus-visible) {
     outline: 2px solid var(--color-link);
     outline-offset: 2px;
   }
+
+  /* One right, said four ways. */
+  .voices [data-voice] {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.25s,
+      translate 0.7s var(--ease-settle),
+      visibility 0.25s;
+  }
+  .voices:has([value="5-year-old"]:checked) [data-voice="5-year-old"],
+  .voices:has([value="10-year-old"]:checked) [data-voice="10-year-old"],
+  .voices:has([value="15-year-old"]:checked) [data-voice="15-year-old"],
+  .voices:has([value="citizen"]:checked) [data-voice="citizen"] {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
-@view-transition {
+/* Movement. All of it is here, only for people who have not asked their device
+   for less, and it moves things without hiding them, so nothing depends on it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Reason: "add" lets one part arrive, sink and float at the same time. */
+  .scene img {
+    animation: arrive 1.6s var(--ease-settle) backwards;
+    animation-composition: add;
+  }
+  .scene .floats {
+    animation:
+      arrive 1.6s var(--ease-settle) backwards,
+      float var(--pace) ease-in-out infinite alternate;
+    animation-composition: add;
+  }
+  .part-clouds {
+    --to: 3% 0;
+    --pace: 50s;
+  }
+  .part-gulls {
+    --to: 32% -20%;
+    --pace: 22s;
+  }
+  .part-glints {
+    --to: 1.2% 0;
+    --pace: 7s;
+  }
+  .part-glimmer {
+    --to: -1.2% 0;
+    --pace: 9s;
+  }
+  .part-sails {
+    --to: 9% 0;
+    --pace: 45s;
+  }
+  .part-luzzu {
+    --to: 0 1.6%;
+    --turn: 0.8deg;
+    --pace: 4.5s;
+  }
+  .harbour:has(.still:checked) img {
+    animation-play-state: paused;
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(var(--rise, 0%));
+    }
+  }
+  @keyframes sink {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(var(--sink, 0rem));
+    }
+  }
+  @keyframes float {
+    from {
+      translate: 0 0;
+      rotate: calc(var(--turn, 0deg) * -1);
+    }
+    to {
+      translate: var(--to);
+      rotate: var(--turn, 0deg);
+    }
+  }
+  .harbour-text > * {
+    animation: settle 1s var(--ease-settle) backwards;
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(1.25rem);
+    }
+  }
+  .banner-top :is(.banner-picture, .banner-plate) {
+    animation: near 1.4s var(--ease-settle) backwards;
+  }
+  @keyframes near {
+    from {
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .scene img {
+      animation:
+        arrive 1.6s var(--ease-settle) backwards,
+        sink linear both;
+      animation-composition: add;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 100svh;
+    }
+    /* Reason: the plants stand on the edge of the picture. They duck under it
+       before the water below them comes into view. */
+    .scene :is(.part-pears, .part-bush) {
+      animation-range:
+        normal,
+        0 45svh;
+    }
+    .scene .floats {
+      animation:
+        arrive 1.6s var(--ease-settle) backwards,
+        sink linear both,
+        float var(--pace) ease-in-out infinite alternate;
+      animation-composition: add;
+      animation-timeline: auto, scroll(root), auto;
+      animation-range:
+        normal,
+        0 100svh,
+        normal;
+    }
+    .site-header::before {
+      animation: clear linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
+    }
+    @keyframes clear {
+      from {
+        opacity: 0;
+      }
+    }
+    .progress {
+      animation: read linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes read {
+      to {
+        scale: 1;
+      }
+    }
+    .rise {
+      animation: come-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes come-up {
+      from {
+        transform: translateY(3.5rem);
+      }
+    }
+    .shelf .crop img {
+      animation: pass linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes pass {
+      from {
+        transform: scale(1.06) translateX(2.5%);
+      }
+      to {
+        transform: scale(1.06) translateX(-2.5%);
+      }
+    }
+
+    @media (height >= 46rem) {
+      .pairs {
+        height: 260vh;
+        view-timeline: --pairs;
+      }
+      .pairs-frame {
+        position: sticky;
+        top: 0;
+        min-height: 100vh;
+      }
+      .pairs mark {
+        animation: light linear both;
+        animation-timeline: --pairs;
+      }
+      .pairs mark[data-pair="1"] {
+        animation-range: contain 0% contain 34%;
+      }
+      .pairs mark[data-pair="2"] {
+        animation-range: contain 32% contain 67%;
+      }
+      .pairs mark[data-pair="3"] {
+        animation-name: light-last;
+        animation-range: contain 65% contain 100%;
+      }
+      @keyframes light {
+        0%,
+        100% {
+          color: inherit;
+          background-size: 0% 2px;
+        }
+        25%,
+        80% {
+          color: var(--color-ink);
+          background-size: 100% 2px;
+        }
+      }
+      @keyframes light-last {
+        0% {
+          color: inherit;
+          background-size: 0% 2px;
+        }
+        25%,
+        100% {
+          color: var(--color-ink);
+          background-size: 100% 2px;
+        }
+      }
+    }
+  }
+
+  /* Reason: only after somebody touched the switch, so that the first paint of
+     a page never waits for a fade. */
+  .levels:has([name="level"]:focus) [data-level] {
+    transition: opacity 0.4s;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .ask::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.5s var(--ease-settle),
+      content-visibility 0.5s allow-discrete;
+  }
+  .ask[open]::details-content {
+    height: auto;
+  }
+
+  /* Panels and the search window. */
+  .drawer,
+  dialog,
+  .drawer::backdrop,
+  dialog::backdrop {
+    transition:
+      opacity 0.3s,
+      translate 0.5s var(--ease-settle),
+      scale 0.5s var(--ease-settle),
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+  @media (width < 64rem) {
+    .drawer {
+      translate: var(--away, 100%);
+    }
+    .sidebar {
+      --away: -100%;
+    }
+    .drawer:popover-open {
+      translate: 0;
+      @starting-style {
+        translate: var(--away, 100%);
+      }
+    }
+  }
+  dialog {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 -0.75rem;
+  }
+  dialog[open] {
+    opacity: 1;
+    scale: 1;
+    translate: 0;
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 -0.75rem;
+    }
+  }
+  .drawer::backdrop,
+  dialog::backdrop {
+    opacity: 0;
+  }
+  .drawer:popover-open::backdrop,
+  dialog[open]::backdrop {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.3s;
+  }
+  ::view-transition-group(menu-marker),
+  ::view-transition-group(.picture) {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease-settle);
+  }
+  ::view-transition-old(.picture),
+  ::view-transition-new(.picture) {
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 100%;
+    overflow: clip;
+  }
+}
+
+@@-transition {
   navigation: auto;
 }
 ::view-transition-group(root) {

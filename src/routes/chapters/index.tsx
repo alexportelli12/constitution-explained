@@ -1,6 +1,6 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { Breadcrumbs, Picture } from "~/components";
+import { Breadcrumbs, Crop } from "~/components";
 import { articleRange, CHAPTER_GROUPS, CHAPTERS } from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 
@@ -10,52 +10,59 @@ const crumbs: readonly Crumb[] = [
 ];
 
 export default component$(() => (
-  <div class="wrap pt-5 lg:pt-10">
+  <div class="wrap pt-6 lg:pt-12">
     <Breadcrumbs crumbs={crumbs} />
-    <h1 class="mt-3">Chapters</h1>
-    <p class="lead measure mt-4">
+    <h1 class="mt-3 text-display leading-none tracking-[-0.05em]">Chapters</h1>
+    <p class="lead measure mt-6">
       The Constitution has eleven numbered chapters, and chapter 10A, which was
       added later. Open one to read its articles and what they mean.
     </p>
     {CHAPTER_GROUPS.map(({ title, chapters }, group) => (
-      <section
-        key={title}
-        class="mt-12 grid gap-x-12 gap-y-6 border-t border-rule pt-6 lg:mt-16 lg:grid-cols-[13rem_1fr]"
-      >
-        <h2 class="text-[1.375rem]">{title}</h2>
-        <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+      <section key={title} class="mt-14 sm:mt-24">
+        <h2>{title}</h2>
+        <ul class="mt-6 grid gap-x-6 gap-y-12 sm:mt-8 sm:grid-cols-2">
           {CHAPTERS.filter(({ id }) => chapters.includes(id)).map(
-            (chapter, i, list) => (
-              <li
-                key={chapter.id}
-                class={list.length % 2 && i === 0 ? "sm:col-span-2" : ""}
-              >
-                <a
-                  href={`/chapters/${chapter.id}/`}
-                  class={[
-                    "plain-link grid gap-x-8 gap-y-4",
-                    list.length % 2 && i === 0
-                      ? "items-center sm:grid-cols-2"
-                      : "",
-                  ]}
-                >
-                  <Picture
-                    name={`chapter-${chapter.id}`}
-                    alt={chapter.picture}
-                    first={group === 0 && i === 0}
-                  />
-                  <span>
-                    <span class="label block">
-                      Chapter {chapter.id} · {articleRange(chapter.id)}
+            (chapter, i, list) => {
+              const wide = list.length % 2 === 1 && i === 0;
+              return (
+                <li key={chapter.id} class={wide ? "sm:col-span-2" : "rise"}>
+                  <a
+                    href={`/chapters/${chapter.id}/`}
+                    class={[
+                      "plain-link grid gap-x-12 gap-y-5",
+                      wide && "items-center sm:grid-cols-[7fr_5fr]",
+                    ]}
+                  >
+                    <Crop
+                      chapter={chapter.id}
+                      class="aspect-[3/2]"
+                      first={group === 0 && i === 0}
+                    />
+                    <span>
+                      <span class="label block">
+                        Chapter {chapter.id} · {articleRange(chapter.id)}
+                      </span>
+                      <strong
+                        class={[
+                          "plain-title mt-1.5 block leading-[1.12] font-[560] tracking-[-0.03em] [font-stretch:110%]",
+                          wide ? "text-title" : "text-[1.625rem]",
+                        ]}
+                      >
+                        {chapter.title}
+                      </strong>
+                      <span
+                        class={[
+                          "mt-2.5 block max-w-md",
+                          wide && "lead sm:mt-5",
+                        ]}
+                      >
+                        {chapter.summary}
+                      </span>
                     </span>
-                    <strong class="plain-title mt-1 block text-[1.3125rem] leading-snug tracking-tight">
-                      {chapter.title}
-                    </strong>
-                    <span class="mt-1.5 block">{chapter.summary}</span>
-                  </span>
-                </a>
-              </li>
-            ),
+                  </a>
+                </li>
+              );
+            },
           )}
         </ul>
       </section>

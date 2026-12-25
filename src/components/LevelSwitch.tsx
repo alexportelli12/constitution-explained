@@ -19,7 +19,7 @@ export const LevelSwitch = component$(() => {
   });
   return (
     <fieldset class="no-print">
-      <legend class="label mb-1.5">Reading level</legend>
+      <legend class="sr-only">Reading level</legend>
       <div class="segments">
         {LEVELS.map((level) => (
           <label key={level.id}>

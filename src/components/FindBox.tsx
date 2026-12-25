@@ -139,7 +139,7 @@ export const FindBox = component$<FindBoxProps>(({ id, window: inWindow }) => {
               <a
                 href={entry.path}
                 data-result
-                class="plain-link block rounded-control px-3 py-2.5 hover:bg-wash focus-visible:bg-wash"
+                class="plain-link block rounded-xl px-3 py-2.5 hover:bg-wash focus-visible:bg-wash"
               >
                 <span class="flex items-baseline justify-between gap-4">
                   <strong class="plain-title">{entry.title}</strong>

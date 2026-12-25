@@ -23,8 +23,8 @@ const Column = component$<{
 ));
 
 export const Footer = component$(() => (
-  <footer class="mt-24 border-t border-rule bg-wash">
-    <div class="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 lg:grid-cols-[2.2fr_1fr_1fr_1fr]">
+  <footer class="night mt-24 overflow-clip !bg-sky sm:mt-32">
+    <div class="wrap grid grid-cols-2 gap-x-8 gap-y-10 pt-16 pb-10 sm:pt-20 lg:grid-cols-[2.2fr_1fr_1fr_1fr]">
       <div class="col-span-2 max-w-md text-[0.9375rem] lg:col-span-1">
         <p>
           <strong>An independent educational project.</strong> This is not a
@@ -53,5 +53,14 @@ export const Footer = component$(() => (
         ]}
       />
     </div>
+    <img
+      src="/art/home.svg"
+      alt=""
+      width={1640}
+      height={620}
+      loading="lazy"
+      decoding="async"
+      class="h-64 w-full object-cover object-[78%_100%] sm:h-auto"
+    />
   </footer>
 ));

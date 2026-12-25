@@ -7,10 +7,10 @@ import {
 import {
   Breadcrumbs,
   CheckNotice,
+  Crop,
   LawText,
   Listen,
   NextPrevious,
-  Picture,
   Sidebar,
 } from "~/components";
 import {
@@ -69,10 +69,10 @@ export default component$(() => {
           href={`/chapters/${article.chapter}/`}
           class="plain-link sticky top-0 grid grid-cols-[4.5rem_1fr] items-center gap-3 bg-ground pb-3"
         >
-          <Picture
-            name={`chapter-${article.chapter}`}
-            alt=""
-            class="!rounded-md"
+          <Crop
+            chapter={article.chapter}
+            class="aspect-[3/2] !rounded-lg"
+            quiet
           />
           <strong class="plain-title text-[0.9375rem] leading-snug">
             {findChapter(article.chapter)?.title}
@@ -97,17 +97,17 @@ export default component$(() => {
       <div>
         <article>
           <Breadcrumbs crumbs={crumbsFor(article)} />
-          <h1 class="mt-3">
-            <span class="mb-1.5 block text-[0.5em] font-medium tracking-tight text-soft">
+          <h1 class="mt-4">
+            <span class="mb-3 block text-[0.42em] leading-none font-medium tracking-tight text-link">
               Article {article.id}
             </span>
             {article.heading}
           </h1>
 
-          <div class="mt-8 grid gap-x-12 gap-y-10 border-t border-rule pt-8 xl:grid-cols-[1fr_20rem]">
+          <div class="mt-10 grid gap-x-14 gap-y-10 xl:grid-cols-[1fr_20rem]">
             <section
               aria-labelledby="plain-title"
-              class="self-start rounded-frame bg-wash p-6 xl:sticky xl:top-24 xl:order-2"
+              class="self-start rounded-frame bg-sky p-7 xl:sticky xl:top-28 xl:order-2"
             >
               <h2
                 id="plain-title"

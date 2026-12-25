@@ -60,7 +60,7 @@ When the legal text is updated from the official one, also update `content/offic
 
 [Qwik](https://qwik.dev) 2 with its router, [Vite](https://vite.dev) 8, [Tailwind CSS](https://tailwindcss.com) 4 and TypeScript. All pages are static HTML on Firebase Hosting; a push to `main` deploys them. [`context/PLANNING.md`](context/PLANNING.md) explains the decisions, the visual language and the versions that are held back. [`CLAUDE.md`](CLAUDE.md) has the code conventions.
 
-The fonts are Schibsted Grotesk and Source Serif 4, both under the SIL Open Font License and served from this site.
+The fonts are Mona Sans and Source Serif 4, both under the SIL Open Font License and served from this site.
 
 ## License
 

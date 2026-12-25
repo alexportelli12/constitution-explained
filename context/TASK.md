@@ -7,10 +7,11 @@
 
 ## ✅ Completed Tasks
 
-| Date       | Task ID               | Description                                                                                       | Owner  |
-| ---------- | --------------------- | ------------------------------------------------------------------------------------------------- | ------ |
-| 2026-12-25 | `feat-refined-reader` | New interface: a reader with contents, search and law beside meaning; harbour pictures throughout | Claude |
-| 2026-12-24 | `feat-rebuild-opus`   | New design, pictures and codebase; page for every article; search, questions, words; static HTML  | Claude |
+| Date       | Task ID               | Description                                                                                                                 | Owner  |
+| ---------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-25 | `feat-refined-reader` | New interface: a reader with contents, search and law beside meaning; harbour pictures throughout                           | Claude |
+| 2026-12-24 | `feat-rebuild-opus`   | New design, pictures and codebase; page for every article; search, questions, words; static HTML                            | Claude |
+| 2026-12-25 | `feat-living-harbour` | Moving harbour on the home page, night pictures, new logo and typeface, animated page changes, law and meaning side by side | Claude |
 
 ---
 

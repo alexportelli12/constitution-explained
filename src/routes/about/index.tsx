@@ -12,7 +12,7 @@ const crumbs: readonly Crumb[] = [
 const differing = ARTICLES.filter((a) => a.status !== "same");
 
 export default component$(() => (
-  <div class="wrap pt-5 lg:pt-10">
+  <div class="wrap pt-6 lg:pt-12">
     <Breadcrumbs crumbs={crumbs} />
     <h1 class="mt-3">About this site</h1>
     <div class="prose measure mt-8">

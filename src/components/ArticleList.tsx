@@ -19,7 +19,7 @@ export const ArticleList = component$<{ articles: readonly Article[] }>(
           )}
           {article.repealed ? (
             <div class="grid grid-cols-[3.25rem_1fr] py-4 text-soft">
-              <span class="tabular-nums">{article.id}</span>
+              <span>{article.id}</span>
               <div class="grid gap-x-10 gap-y-1 xl:grid-cols-[2fr_3fr]">
                 <h3 class="text-[1.0625rem] font-medium tracking-normal text-soft">
                   {article.heading}
@@ -32,7 +32,7 @@ export const ArticleList = component$<{ articles: readonly Article[] }>(
               href={`/articles/${article.id}/`}
               class="plain-link grid grid-cols-[3.25rem_1fr] py-4"
             >
-              <span class="text-soft tabular-nums">{article.id}</span>
+              <span class="text-soft">{article.id}</span>
               <span class="grid gap-x-10 gap-y-1 xl:grid-cols-[2fr_3fr]">
                 <strong class="plain-title leading-snug">
                   {article.heading}

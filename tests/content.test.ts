@@ -37,6 +37,23 @@ const lawOnPage = (chapter: string, id: string): string =>
       )
     : element(page(`/articles/${id}/`), LAW);
 
+it("quotes each reading level on the home page from its real text", () => {
+  // Reason: the lines are copied by hand into src/content/levels.ts, so a new
+  // edition of chapter 4 would leave the home page quoting words that are gone.
+  const home = page("/");
+  for (const level of LEVELS) {
+    const quote = characters(
+      textOf(
+        element(home, new RegExp(`<div[^>]*data-voice="${level}"[^>]*>`)),
+      ).split("”")[0] ?? "",
+    );
+    expect(quote.length, level).toBeGreaterThan(20);
+    expect(characters(read(`content/explain/${level}/4.md`)), level).toContain(
+      quote,
+    );
+  }
+});
+
 describe("legal text", () => {
   it("finds the whole Constitution", () => {
     expect(CHAPTERS.flatMap(articlesIn)).toHaveLength(137);

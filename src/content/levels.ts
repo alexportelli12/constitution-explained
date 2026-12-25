@@ -23,3 +23,15 @@ export const LEVELS: readonly Level[] = [
 ];
 
 export const DEFAULT_LEVEL: LevelId = "citizen";
+
+/**
+ * Freedom of expression in the words of each level: lines from the texts of
+ * chapter 4 in content/explain/ (tests/content.test.ts checks that they are).
+ */
+export const VOICES: Readonly<Record<LevelId, string>> = {
+  "5-year-old": "You can say what you think and share your ideas",
+  "10-year-old": "Right to speak freely and believe in your religion",
+  "15-year-old":
+    "Freedom of expression — you can speak, write, and share ideas",
+  citizen: "Freedom of expression and the press",
+};

@@ -18,7 +18,7 @@ export default component$(() => {
         <DocumentHeadTags />
         <link
           rel="preload"
-          href="/fonts/schibsted-grotesk-latin.woff2"
+          href="/fonts/mona-sans-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -33,7 +33,7 @@ export default component$(() => {
         />
         <meta
           name="theme-color"
-          content="#0b1a27"
+          content="#0a1d2e"
           media="(prefers-color-scheme: dark)"
         />
         <script

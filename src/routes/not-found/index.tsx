@@ -4,7 +4,7 @@ import { Picture, SearchTrigger } from "~/components";
 
 /** Built like any page, then saved as /404.html by scripts/finish-build.ts. */
 export default component$(() => (
-  <div class="wrap grid grid-cols-1 gap-x-16 gap-y-8 pt-12 lg:grid-cols-2 lg:items-center lg:pt-20">
+  <div class="wrap grid grid-cols-1 gap-x-16 gap-y-8 pt-10 lg:grid-cols-2 lg:items-center lg:pt-16">
     <div>
       <h1>This page does not exist</h1>
       <p class="lead mt-4">

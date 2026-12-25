@@ -6,7 +6,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import {
+  BANNER,
+  banner,
+  LAYERS,
   markSvg,
+  NIGHT,
   openSea,
   PANORAMA,
   panorama,
@@ -30,19 +34,30 @@ const png = (source: string, width: number) =>
     .render()
     .asPng();
 
-const scene = panorama();
-write("art/home.svg", svg(PANORAMA.width, PANORAMA.height, scene));
-// Reason: on a phone the whole harbour would be a thin strip, so it gets the
-// part with the dome and the boat.
-write("art/home-narrow.svg", svg(720, PANORAMA.height, scene, 850));
-write("art/overview.svg", svg(600, 400, plate("overview")));
-write("art/missing.svg", svg(600, 400, openSea()));
-for (const { id } of CHAPTERS) {
-  write(`art/chapter-${id}.svg`, svg(600, 400, plate(id)));
+/** A picture for the page: it also knows its night colours. */
+const picture = (name: string, w: number, h: number, body: string) =>
+  write(`art/${name}.svg`, svg(w, h, NIGHT + body));
+
+for (const [name, { box, draw }] of Object.entries(LAYERS)) {
+  const [x, y, w, h] = box;
+  picture(
+    `home-${name}`,
+    w,
+    h,
+    `<g transform="translate(${-x} ${-y})">${draw()}</g>`,
+  );
 }
-ERAS.forEach(({ slug }, i) => {
-  write(`art/${slug}.svg`, svg(600, 400, plate(`era-${i + 1}`)));
-});
+picture("home", PANORAMA.width, PANORAMA.height, panorama());
+picture("missing", 600, 400, openSea());
+const plates = [
+  ["overview", "overview"],
+  ...CHAPTERS.map(({ id }) => [`chapter-${id}`, id]),
+  ...ERAS.map(({ slug }, i) => [slug, `era-${i + 1}`]),
+] as const;
+for (const [name = "", key = ""] of plates) {
+  picture(name, 600, 400, plate(key));
+  picture(`${name}-wide`, BANNER.width, BANNER.height, banner(key));
+}
 
 write("favicon.svg", markSvg());
 write("apple-touch-icon.png", png(phoneMarkSvg(), 180));
@@ -53,12 +68,12 @@ write("icon-maskable.png", png(phoneMarkSvg(), 540));
 const fonts = path.join(pub, "fonts");
 fs.rmSync(fonts, { recursive: true, force: true });
 fs.mkdirSync(fonts, { recursive: true });
-for (const family of ["schibsted-grotesk", "source-serif-4"]) {
+for (const family of ["mona-sans", "source-serif-4"]) {
   for (const subset of ["latin", "latin-ext"]) {
     fs.copyFileSync(
       path.resolve(
         pub,
-        `../node_modules/@fontsource-variable/${family}/files/${family}-${subset}-wght-normal.woff2`,
+        `../node_modules/@fontsource-variable/${family}/files/${family}-${subset}-${family === "mona-sans" ? "wdth" : "wght"}-normal.woff2`,
       ),
       path.join(fonts, `${family}-${subset}.woff2`),
     );

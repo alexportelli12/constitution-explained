@@ -1,12 +1,11 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import {
+  Banner,
   Breadcrumbs,
   LevelSwitch,
   LevelText,
   Note,
-  Picture,
-  Sidebar,
 } from "~/components";
 import { CONTENT, ERAS, eraYears } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
@@ -17,76 +16,83 @@ const crumbs: readonly Crumb[] = [
 ];
 
 export default component$(() => (
-  <div class="wrap shell levels">
-    <Sidebar label="Periods">
-      <ol class="toc">
-        {ERAS.map((era, i) => (
-          <li key={era.slug}>
-            <a href={`#${era.slug}`} class="!block">
-              <span class="label block tabular-nums">{eraYears(i)}</span>
-              <span>{era.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </Sidebar>
-    <div>
+  <div class="levels">
+    <div class="wrap pt-6 pb-8 lg:pt-12">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 class="mt-3">How Malta got its Constitution</h1>
-      <p class="lead measure mt-4">
+      <h1 class="mt-3 max-w-[16ch] text-display leading-none tracking-[-0.05em]">
+        How Malta got its Constitution
+      </h1>
+      <p class="lead measure mt-6">
         From islands ruled by others to a republic that writes its own rules, in
         five periods.
       </p>
-      <div class="mt-8 border-y border-rule py-4">
+      <nav aria-label="Periods" class="no-print mt-8">
+        <ol class="flex flex-wrap gap-2">
+          {ERAS.map((era, i) => (
+            <li key={era.slug}>
+              <a
+                href={`#${era.slug}`}
+                class="control"
+                aria-label={`${eraYears(i)}: ${era.title}`}
+              >
+                {eraYears(i)}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+    <div class="level-bar no-print">
+      <div class="wrap py-3">
         <LevelSwitch />
       </div>
-
-      {CONTENT.eras.map((era, i) => (
-        <section
-          key={era.slug}
-          id={era.slug}
-          class={i ? "mt-20 border-t border-rule pt-10" : "mt-10"}
-          aria-labelledby={`${era.slug}-title`}
-        >
-          <div class="grid items-start gap-x-12 gap-y-8 xl:grid-cols-[1fr_19rem]">
-            <div>
-              <Picture name={era.slug} alt={era.picture} first={i === 0} />
-              <p class="label mt-8 tabular-nums">{eraYears(i)}</p>
-              <h2 id={`${era.slug}-title`} class="mt-1 mb-5">
-                {era.title}
-              </h2>
-              <LevelText html={era.html} />
-            </div>
-            <div class="xl:sticky xl:top-24">
-              <h3 class="text-base">Key dates</h3>
-              <ol class="mt-3">
-                {CONTENT.timeline
-                  .filter((entry) => entry.era === i)
-                  .map((entry) => (
-                    <li
-                      key={entry.year}
-                      class="grid grid-cols-[3.25rem_1fr] border-t border-rule py-2.5 text-[0.9375rem] leading-normal"
-                    >
-                      <strong class="tabular-nums">{entry.year}</strong>
-                      <span>{entry.text}</span>
-                    </li>
-                  ))}
-              </ol>
-              {i === 3 && (
-                <div class="mt-5">
-                  <Note>
-                    Some of these texts say that neutrality was written into the
-                    Constitution in 1974. The official text dates that rule, in{" "}
-                    <a href="/articles/1/">article 1</a>, to a change made in
-                    1987.
-                  </Note>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      ))}
     </div>
+
+    {CONTENT.eras.map((era, i) => (
+      <section
+        key={era.slug}
+        id={era.slug}
+        class={i ? "scroll-mt-[-5rem] pt-20 sm:pt-28" : ""}
+        aria-labelledby={`${era.slug}-title`}
+      >
+        <Banner name={era.slug} alt={era.picture}>
+          <p class="text-lg font-medium text-ink">{eraYears(i)}</p>
+          <h2 id={`${era.slug}-title`} class="mt-2 text-title">
+            {era.title}
+          </h2>
+          <p class="lead mt-4">{era.summary}</p>
+        </Banner>
+        <div class="wrap grid items-start gap-x-20 gap-y-12 pt-10 lg:grid-cols-[1fr_21rem] lg:pt-14">
+          <LevelText html={era.html} />
+          <div class="lg:sticky lg:top-40 lg:col-start-2 lg:row-start-1">
+            <h3 class="text-base">Key dates</h3>
+            <ol class="mt-3">
+              {CONTENT.timeline
+                .filter((entry) => entry.era === i)
+                .map((entry) => (
+                  <li
+                    key={entry.year}
+                    class="grid grid-cols-[3.75rem_1fr] border-t border-rule py-3 text-[0.9375rem] leading-normal"
+                  >
+                    <strong>{entry.year}</strong>
+                    <span>{entry.text}</span>
+                  </li>
+                ))}
+            </ol>
+            {i === 3 && (
+              <div class="mt-5">
+                <Note>
+                  Some of these texts say that neutrality was written into the
+                  Constitution in 1974. The official text dates that rule, in{" "}
+                  <a href="/articles/1/">article 1</a>, to a change made in
+                  1987.
+                </Note>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
   </div>
 ));
 

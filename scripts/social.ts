@@ -9,7 +9,7 @@ import { escapeHtml } from "../src/lib/links.ts";
 const WIDTH = 1200;
 const HEIGHT = 630;
 const SOFT = "#5a6d7b";
-const FAMILY = "Schibsted Grotesk";
+const FAMILY = "Mona Sans";
 
 const { decompress } = createRequire(import.meta.url)("wawoff2") as {
   decompress(font: Uint8Array): Promise<Uint8Array>;
@@ -20,7 +20,7 @@ export const unpackFont = async (folder: string): Promise<string> => {
   fs.mkdirSync(folder, { recursive: true });
   const source = path.resolve(
     import.meta.dirname,
-    "../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2",
+    "../node_modules/@fontsource/mona-sans/files/mona-sans-latin-600-normal.woff2",
   );
   const target = path.join(folder, "display.ttf");
   fs.writeFileSync(target, await decompress(fs.readFileSync(source)));
@@ -119,7 +119,10 @@ export const cardPainter = (fontFile: string) => {
       .asPng();
   /** The drawing alone, without its own frame. */
   const inside = (svg: string): string =>
-    svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+    svg
+      .replace(/^<svg[^>]*>/, "")
+      .replace(/<style>.*?<\/style>/, "")
+      .replace(/<\/svg>\s*$/, "");
   const brand = (x: number, y: number): string =>
     `<g transform="translate(${x} ${y}) scale(0.72)">${inside(markSvg())}</g>` +
     text(x + 60, y + 34, 28, ink, "Constitution of Malta");
