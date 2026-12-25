@@ -1,4 +1,5 @@
 import { component$ } from "@qwik.dev/core";
+import { ArrowLeftIcon, ArrowRightIcon } from "./svgs";
 
 interface Step {
   href: string;
@@ -16,8 +17,11 @@ export const NextPrevious = component$<{
     class="grid border-t border-rule max-sm:divide-y max-sm:divide-rule sm:grid-cols-2 sm:gap-10"
   >
     {previous && (
-      <a href={previous.href} rel="prev" class="plain-link py-5">
-        <span class="label block">{previous.label}</span>
+      <a href={previous.href} rel="prev" class="step plain-link py-5">
+        <span class="label flex items-center gap-2">
+          <ArrowLeftIcon width={16} height={16} />
+          {previous.label}
+        </span>
         <strong class="plain-title">{previous.title}</strong>
       </a>
     )}
@@ -25,9 +29,12 @@ export const NextPrevious = component$<{
       <a
         href={next.href}
         rel="next"
-        class="plain-link py-5 sm:col-start-2 sm:text-end"
+        class="step plain-link py-5 sm:col-start-2 sm:text-end"
       >
-        <span class="label block">{next.label}</span>
+        <span class="label flex items-center gap-2 sm:justify-end">
+          {next.label}
+          <ArrowRightIcon width={16} height={16} />
+        </span>
         <strong class="plain-title">{next.title}</strong>
       </a>
     )}

@@ -1,6 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import { LEVELS, SECTIONS, SITE } from "~/content";
 import { Harbour } from "./Harbour";
+import { Logo } from "./svgs";
 
 const Column = component$<{
   title: string;
@@ -27,6 +28,13 @@ export const Footer = component$(() => (
   <footer class="night mt-24 overflow-clip !bg-sky sm:mt-32">
     <div class="wrap grid grid-cols-2 gap-x-8 gap-y-10 pt-16 pb-10 sm:pt-20 lg:grid-cols-[2.2fr_1fr_1fr_1fr]">
       <div class="col-span-2 max-w-md text-[0.9375rem] lg:col-span-1">
+        <a
+          href="/"
+          class="mb-6 inline-flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.03em] text-ink no-underline"
+        >
+          <Logo />
+          {SITE.shortName}
+        </a>
         <p>
           <strong>An independent educational project.</strong> This is not a
           government website and nothing here is legal advice. The official text

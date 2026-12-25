@@ -27,7 +27,7 @@ export default component$(() => (
           <h2 class="text-[1.375rem]">
             {chapter.id}. {chapter.title}
           </h2>
-          <ul class="toc mt-3 gap-x-10 md:columns-2">
+          <ul class="toc toc-articles mt-3 gap-x-10 md:columns-2">
             {ARTICLES.filter((a) => a.chapter === chapter.id).map((article) => (
               <li key={article.id} class="break-inside-avoid">
                 <a href={`/articles/${article.id}/`}>

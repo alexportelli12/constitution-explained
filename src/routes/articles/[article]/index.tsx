@@ -78,7 +78,7 @@ export default component$(() => {
             {findChapter(article.chapter)?.title}
           </strong>
         </a>
-        <ol class="toc border-t border-rule pt-2">
+        <ol class="toc toc-articles border-t border-rule pt-2">
           {siblings.map(({ id, heading }) => (
             <li key={id}>
               <a

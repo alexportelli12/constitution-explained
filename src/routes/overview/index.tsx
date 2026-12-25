@@ -8,10 +8,11 @@ import {
   LevelText,
   Lines,
   Listen,
+  Poster,
   ReadingTime,
   Sidebar,
 } from "~/components";
-import { CONTENT, OVERVIEW_LEAD, voicesOf } from "~/content";
+import { CHAPTERS, CONTENT, OVERVIEW_LEAD, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -54,11 +55,16 @@ export default component$(() => (
           </div>
         </section>
 
-        <p class="mt-12">
-          <a href="/chapters/1/" class="control control-main">
-            Start with chapter 1
-          </a>
-        </p>
+        <div class="mt-20">
+          {CHAPTERS.slice(0, 1).map((chapter) => (
+            <Poster
+              key={chapter.id}
+              chapter={chapter}
+              label="Start with chapter 1"
+              wide
+            />
+          ))}
+        </div>
       </div>
     </div>
   </div>

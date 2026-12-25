@@ -14,7 +14,7 @@ import {
   LevelBar,
   Lines,
   Listen,
-  NextChapter,
+  Poster,
   PlusIcon,
   ReadingTime,
   Sidebar,
@@ -97,7 +97,14 @@ export default component$(() => {
           )}
 
           <div class="mt-20">
-            {near.next && <NextChapter chapter={near.next} />}
+            {near.next && (
+              <Poster
+                chapter={near.next}
+                label="Next chapter"
+                rel="next"
+                wide
+              />
+            )}
             <div class="mt-5 flex flex-wrap justify-between gap-x-8 px-4 text-[0.9375rem]">
               {near.previous && (
                 <a

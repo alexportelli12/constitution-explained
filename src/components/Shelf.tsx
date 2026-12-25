@@ -1,7 +1,6 @@
 import { component$, sync$ } from "@qwik.dev/core";
-import { CHAPTERS, chapterLines } from "~/content";
-import { Crop } from "./Crop";
-import { Lines } from "./Lines";
+import { CHAPTERS } from "~/content";
+import { Poster } from "./Poster";
 import { ArrowLeftIcon, ArrowRightIcon } from "./svgs";
 
 /** The twelve chapters side by side, to swipe or step through. */
@@ -44,28 +43,11 @@ export const Shelf = component$(() => (
       </div>
     </div>
     <ol id="shelf" class="shelf motion-safe:scroll-smooth">
-      {CHAPTERS.map((chapter) => {
-        const { id, title } = chapter;
-        return (
-          <li key={id}>
-            <a href={`/chapters/${id}/`} class="poster plain-link">
-              <span class="block p-6 pb-3">
-                <span class="label flex items-center justify-between">
-                  Chapter {id}
-                  <ArrowRightIcon width={20} height={20} class="text-ink" />
-                </span>
-                <strong class="plain-title mt-3 block text-[1.625rem] leading-[1.12] font-[560] tracking-[-0.03em] [font-stretch:110%]">
-                  {title}
-                </strong>
-                <span class="mt-2.5 block text-[0.9375rem] leading-normal">
-                  <Lines lines={chapterLines(chapter)} />
-                </span>
-              </span>
-              <Crop chapter={id} class="aspect-[3/2]" />
-            </a>
-          </li>
-        );
-      })}
+      {CHAPTERS.map((chapter) => (
+        <li key={chapter.id}>
+          <Poster chapter={chapter} />
+        </li>
+      ))}
     </ol>
   </>
 ));

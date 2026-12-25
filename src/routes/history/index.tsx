@@ -6,8 +6,9 @@ import {
   LevelSwitch,
   LevelText,
   Listen,
+  Poster,
 } from "~/components";
-import { CONTENT, ERAS, eraYears, voicesOf } from "~/content";
+import { CHAPTERS, CONTENT, ERAS, eraYears, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -52,7 +53,7 @@ export default component$(() => (
       <section
         key={era.slug}
         id={era.slug}
-        class={i ? "scroll-mt-[-5rem] pt-20 sm:pt-28" : ""}
+        class={i ? "scroll-mt-[-5rem] pt-20 sm:pt-28" : "pt-5"}
         aria-labelledby={`${era.slug}-title`}
       >
         <Banner name={era.slug} alt={era.picture}>
@@ -90,6 +91,16 @@ export default component$(() => (
         </div>
       </section>
     ))}
+    <div class="wrap mt-24">
+      {CHAPTERS.slice(0, 1).map((chapter) => (
+        <Poster
+          key={chapter.id}
+          chapter={chapter}
+          label="What it says today, from chapter 1"
+          wide
+        />
+      ))}
+    </div>
   </div>
 ));
 

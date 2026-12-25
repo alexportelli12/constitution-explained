@@ -84,6 +84,8 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 **Layout.** Reading pages use `.shell`: contents on the left, text on the right. On narrow screens the same contents open from a button. Lists are rows with a hairline between them. Boxes are kept for things that are not part of the running text.
 
+**Chapters.** Wherever a chapter is offered it is a `Poster`: standing in a group, or lying down when it is alone. Every page that is read from top to bottom ends with one, so there is always a next step.
+
 ## The voice
 
 One storyteller's voice (Gemini 3.8 Flash TTS, "Algieba") reads the overview, the chapters and the history at four levels, and the meaning of each article. It was chosen from six recordings of the same text by three blind comparisons with an audio model. The recordings are in Git because a build must not need a paid key. `content/voice/voices.json` holds a hash of the words of each one, and a text whose words have changed loses its Listen button until it is recorded again.

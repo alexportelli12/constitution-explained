@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { ArticleLinks, Breadcrumbs, Sidebar } from "~/components";
-import { CONTENT, HOME_PICTURE } from "~/content";
+import { ArticleLinks, Breadcrumbs, Poster, Sidebar, Spot } from "~/components";
+import { CHAPTERS, CONTENT, HOME_PICTURE } from "~/content";
 import { pageHead, slugify, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -11,8 +11,16 @@ const crumbs: readonly Crumb[] = [
 
 const topics = [...new Set(CONTENT.questions.map((q) => q.topic))];
 
+const SPOT_FOR: Readonly<Record<string, string>> = {
+  "Home and police": "home",
+  "Speaking and belonging": "voice",
+  Fairness: "scales",
+  "Voting and Parliament": "ballot",
+  "The country": "flag",
+};
+
 export default component$(() => (
-  <div class="wrap shell">
+  <div class="levels wrap shell">
     <Sidebar label="Topics">
       <ul class="toc">
         {topics.map((topic) => (
@@ -38,7 +46,10 @@ export default component$(() => (
           class="mt-14"
           aria-labelledby={`${slugify(topic)}-title`}
         >
-          <h2 id={`${slugify(topic)}-title`}>{topic}</h2>
+          <div class="flex items-center gap-4">
+            <Spot name={SPOT_FOR[topic] ?? "bubbles"} class="w-14 sm:w-16" />
+            <h2 id={`${slugify(topic)}-title`}>{topic}</h2>
+          </div>
           <div class="mt-5 border-b border-rule">
             {CONTENT.questions
               .filter((q) => q.topic === topic)
@@ -58,6 +69,16 @@ export default component$(() => (
           </div>
         </section>
       ))}
+      <div class="mt-20">
+        {CHAPTERS.filter(({ id }) => id === "4").map((chapter) => (
+          <Poster
+            key={chapter.id}
+            chapter={chapter}
+            label="All your rights, in chapter 4"
+            wide
+          />
+        ))}
+      </div>
     </div>
   </div>
 ));

@@ -252,6 +252,10 @@
     border-radius: 0.5rem;
     transition: background-color 0.2s;
   }
+  /* Room for the longest number, 101AA. */
+  .toc-articles a {
+    grid-template-columns: 3.25rem 1fr;
+  }
   .toc a > :first-child:not(:only-child) {
     color: var(--color-soft);
   }
@@ -697,6 +701,7 @@
   }
   /* A chapter as a poster: the sky of the picture goes up behind the words. */
   .poster {
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -709,11 +714,88 @@
     border-radius: 0 0 1.5rem 1.5rem;
     transform-origin: 50% 100%;
   }
-  .poster svg {
+  .poster-words {
+    display: block;
+    padding: 1.5rem 1.5rem 0.75rem;
+  }
+  .poster-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .poster-title {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 1.625rem;
+    line-height: 1.12;
+    font-weight: 560;
+    font-stretch: 110%;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .poster-lines {
+    display: block;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .poster-far {
+    display: none;
+  }
+  .poster-room {
+    container-type: inline-size;
+  }
+  /* Lying down, it is the top of the chapter page in small: the wide picture,
+     with the plate that travels in its place on it (see .banner-plate). */
+  @container (width >= 40rem) {
+    .poster-wide {
+      position: relative;
+      display: block;
+      min-height: max(18rem, 30cqw);
+    }
+    .poster-wide .poster-words {
+      position: relative;
+      z-index: 1;
+      max-width: 54%;
+      padding: clamp(1.75rem, 3.5cqw, 3rem);
+    }
+    .poster-wide .poster-label {
+      justify-content: flex-start;
+    }
+    .poster-wide .poster-title {
+      font-size: clamp(1.875rem, 3.9cqw, 3.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+    .poster-wide .poster-lines {
+      max-width: 26rem;
+      font-size: clamp(1rem, 1.5cqw, 1.1875rem);
+    }
+    .poster-far {
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: auto;
+    }
+    .poster-wide .crop {
+      position: absolute;
+      right: 4.375%;
+      bottom: 0;
+      width: 37.5%;
+      border-radius: 0;
+      scale: none;
+    }
+  }
+  :is(.poster, .step) svg {
     transition: translate 0.4s var(--ease-settle);
   }
-  .poster:is(:hover, :focus-visible) svg {
+  :is(.poster, .step[rel="next"]):is(:hover, :focus-visible) svg {
     translate: 0.25rem 0;
+  }
+  .step[rel="prev"]:is(:hover, :focus-visible) svg {
+    translate: -0.25rem 0;
   }
   .shelf {
     display: flex;
@@ -1266,12 +1348,6 @@
   .levels:has([value="citizen"]:checked) [data-voice="citizen"] {
     color: var(--color-ink);
   }
-  .next svg {
-    transition: translate 0.5s var(--ease-settle);
-  }
-  .next:hover svg {
-    translate: 0.4rem 0;
-  }
 }
 
 /* Movement. All of it is here, only for people who have not asked their device
@@ -1386,12 +1462,16 @@
       transform: translateY(1.25rem);
     }
   }
-  html:not([data-arriving]) .banner-top :is(.banner-picture, .banner-plate) {
+  .banner-top :is(.banner-picture, .banner-plate) {
     animation: near 1.4s var(--ease-settle) backwards;
+  }
+  /* Reason: a picture that travels here has to find its place standing still. */
+  [data-arriving] .banner-top {
+    --near: 0rem;
   }
   @keyframes near {
     from {
-      transform: translateY(1.5rem);
+      transform: translateY(var(--near, 1.5rem));
     }
   }
 
@@ -1447,18 +1527,19 @@
     /* What comes into view comes up a little: cards the most, words the least,
        and running text not at all. */
     .rise,
-    .next,
+    .poster-room:not(.rise *),
     .law-list,
-    main section h2:not(.sr-only, .prose *, .label) {
+    main section h2:not(.sr-only, .prose *, .label, .text-minor) {
       animation: come-up linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
     }
+    /* Reason: neither may go further than the gap below it, or it would cover
+       the words there. */
     main h2 {
-      --from: 1.5rem;
+      --from: 0.625rem;
     }
-    /* Reason: no further than the gap below it, or it would cover the links. */
-    .next {
+    .poster-room {
       --from: 1.25rem;
     }
     .line::before,
