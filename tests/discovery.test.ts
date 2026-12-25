@@ -141,6 +141,29 @@ describe("search engines", () => {
     expect(read("dist/robots.txt")).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   });
 
+  it("dates every page no earlier than its legal text, and never ahead", () => {
+    const sitemap = new Map(
+      [
+        ...read("dist/sitemap.xml").matchAll(
+          /<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g,
+        ),
+      ].map((m) => [m[1], m[2] ?? ""]),
+    );
+    const { checkedOn } = JSON.parse(read("content/official-check.json")) as {
+      checkedOn: string;
+    };
+    for (const [url, html] of pages) {
+      const date = sitemap.get(ORIGIN + url) ?? "";
+      expect(date, url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(date >= checkedOn, `${url}: ${date}`).toBe(true);
+      expect(Date.parse(date), url).toBeLessThanOrEqual(Date.now());
+      const described = graph(html).find(
+        (node) => node["@id"] === ORIGIN + url,
+      );
+      expect(described?.dateModified, url).toBe(date);
+    }
+  });
+
   it("gives every page its own title, description, address and card", () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();

@@ -88,6 +88,7 @@ export const graph = (seo: PageSeo): JsonLd => {
         name: seo.title,
         description: seo.description,
         inLanguage: "en-MT",
+        dateModified: SITE.updated,
         isPartOf: { "@id": websiteId },
         about: { "@id": constitutionId },
         isAccessibleForFree: true,

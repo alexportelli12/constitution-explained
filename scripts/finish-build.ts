@@ -140,7 +140,7 @@ write(
 ${pages
   .map(
     ({ path: page, pictures = [] }) =>
-      `<url><loc>${SITE.origin}${page}</loc>${pictures
+      `<url><loc>${SITE.origin}${page}</loc><lastmod>${SITE.updated}</lastmod>${pictures
         .map(
           (name) =>
             `<image:image><image:loc>${SITE.origin}/art/${name}.svg</image:loc></image:image>`,

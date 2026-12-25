@@ -73,6 +73,8 @@ Plain Markdown is enough, and its shape decides how it looks:
 
 When the legal text is updated from the official one, also update the date and the latest Act in `content/official-check.json`.
 
+When any words on the site change, move `updated` in `src/content/site.ts` to that day. Search engines and AI apps use it to decide when to read the pages again.
+
 ## The voice
 
 The recordings are made by a text-to-speech model through [OpenRouter](https://openrouter.ai) and kept in Git, so a build needs no key. `scripts/spoken.ts` decides what is said.

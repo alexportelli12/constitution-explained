@@ -5,6 +5,12 @@ export const SITE = {
   tagline: "Every article, word for word and in plain language",
   official: "https://legislation.mt/eli/const/eng",
   repository: "https://github.com/alexportelli12/constitution-explained",
+  /**
+   * The day the words on the site last changed. Move it by hand when they do.
+   * Reason: search engines use it to decide when to read the pages again, and
+   * stop trusting a date that moves with every build.
+   */
+  updated: "2026-12-25",
   author: { name: "Alex Portelli", url: "https://alexportelli.com" },
 } as const;
 
