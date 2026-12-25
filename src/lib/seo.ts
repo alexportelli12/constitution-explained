@@ -1,4 +1,5 @@
 import type { DocumentHeadValue } from "@qwik.dev/router";
+import type { Card } from "../content/cards.ts";
 import { SITE } from "../content/site.ts";
 
 export type JsonLd = Record<string, unknown>;
@@ -14,9 +15,8 @@ export interface PageSeo {
   path: string;
   title: string;
   description: string;
-  /** File name in /social/, without the extension. */
-  social: string;
-  socialAlt: string;
+  /** The picture that appears when somebody shares the page. */
+  social: Pick<Card, "name" | "alt">;
   /** Most specific schema.org description of the page; the rest is added here. */
   page?: JsonLd;
   crumbs?: readonly Crumb[];
@@ -93,7 +93,7 @@ export const graph = (seo: PageSeo): JsonLd => {
         isAccessibleForFree: true,
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: absolute(`/social/${seo.social}.png`),
+          url: absolute(`/social/${seo.social.name}.png`),
           width: 1200,
           height: 630,
         },
@@ -107,7 +107,7 @@ export const graph = (seo: PageSeo): JsonLd => {
 
 export const pageHead = (seo: PageSeo): DocumentHeadValue => {
   const url = absolute(seo.path);
-  const image = absolute(`/social/${seo.social}.png`);
+  const image = absolute(`/social/${seo.social.name}.png`);
   return {
     title: seo.title,
     meta: [
@@ -125,7 +125,7 @@ export const pageHead = (seo: PageSeo): DocumentHeadValue => {
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: seo.socialAlt },
+      { property: "og:image:alt", content: seo.social.alt },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

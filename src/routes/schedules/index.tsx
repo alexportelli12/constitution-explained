@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { Breadcrumbs } from "~/components";
-import { CHAPTERS, CHECKED_ON, CONTENT, SITE } from "~/content";
+import { CHECKED_ON, CONTENT, SITE, cardOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -53,8 +53,7 @@ export const head: DocumentHead = () =>
     title: "Oaths and schedules of the Constitution of Malta",
     description:
       "The four schedules at the end of the Constitution of Malta: the oaths of the President and the ministers, the oath of allegiance and two lists.",
-    social: "chapters",
-    socialAlt: CHAPTERS.at(-1)?.picture ?? "",
+    social: cardOf("schedules"),
     crumbs,
     law: true,
     markdown: "/schedules.md",

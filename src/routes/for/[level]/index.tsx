@@ -13,7 +13,7 @@ import {
   PrinterIcon,
   Sidebar,
 } from "~/components";
-import { CHAPTERS, HOME_PICTURE, LEVELS, voicesOf } from "~/content";
+import { CHAPTERS, LEVELS, cardOf, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 import type { Level } from "~/models";
 
@@ -110,8 +110,7 @@ export const head: DocumentHead = ({ params }) => {
     path: level.path,
     title: `The Constitution of Malta explained for ${level.audience}`,
     description: `All twelve chapters of the Constitution of Malta in words written for ${level.audience}, on one page that you can read together or print.`,
-    social: "home",
-    socialAlt: HOME_PICTURE,
+    social: cardOf(`for-${level.audience}`),
     crumbs: crumbsFor(level),
     page: {
       "@type": ["WebPage", "LearningResource"],

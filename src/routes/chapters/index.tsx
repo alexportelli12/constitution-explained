@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { Breadcrumbs, LevelSwitch, Poster } from "~/components";
-import { CHAPTER_GROUPS, CHAPTERS } from "~/content";
+import { CHAPTER_GROUPS, CHAPTERS, cardOf } from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -58,8 +58,7 @@ export const head: DocumentHead = () =>
     title: "All 12 chapters of the Constitution of Malta",
     description:
       "The Constitution of Malta chapter by chapter: rights, Parliament, the President, the courts, public money and more, each explained at four reading levels.",
-    social: "chapters",
-    socialAlt: CHAPTERS.at(-1)?.picture ?? "",
+    social: cardOf("chapters"),
     crumbs,
     page: {
       "@type": "CollectionPage",

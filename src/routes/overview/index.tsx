@@ -12,7 +12,14 @@ import {
   ReadingTime,
   Sidebar,
 } from "~/components";
-import { CHAPTERS, CONTENT, OVERVIEW_LEAD, voicesOf } from "~/content";
+import {
+  CHAPTERS,
+  CONTENT,
+  OVERVIEW_LEAD,
+  OVERVIEW_PICTURE,
+  cardOf,
+  voicesOf,
+} from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -20,12 +27,9 @@ const crumbs: readonly Crumb[] = [
   { name: "Overview", path: "/overview/" },
 ];
 
-const PICTURE =
-  "A large open book with a red ribbon on a limestone wall, with prickly pears on both sides and the sun behind it.";
-
 export default component$(() => (
   <div class="levels">
-    <Banner name="overview" alt={PICTURE} top>
+    <Banner name="overview" alt={OVERVIEW_PICTURE} top>
       <Breadcrumbs crumbs={crumbs} />
       <h1 class="mt-3">What is the Constitution?</h1>
       <p class="lead mt-5">
@@ -76,8 +80,7 @@ export const head: DocumentHead = () =>
     title: "What is the Constitution of Malta? A short overview",
     description:
       "What the Constitution of Malta is, what it covers and why it matters, in a few minutes. Written for ages 5, 10 and 15, and for adults.",
-    social: "overview",
-    socialAlt: PICTURE,
+    social: cardOf("overview"),
     crumbs,
     markdown: "/overview.md",
     page: {

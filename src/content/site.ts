@@ -19,3 +19,6 @@ export const SECTIONS = [
 
 export const HOME_PICTURE =
   "Valletta seen across the Grand Harbour, with its dome and spires in front of a low sun. A painted luzzu lies on green water between limestone bastions, and prickly pears grow in the foreground.";
+
+export const OVERVIEW_PICTURE =
+  "A large open book with a red ribbon on a limestone wall, with prickly pears on both sides and the sun behind it.";

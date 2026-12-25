@@ -223,8 +223,10 @@ export const head: DocumentHead = ({ params }) => {
     description: shorten(
       `Article ${article.id} of the Constitution of Malta: ${article.plain}`,
     ),
-    social: `article-${article.id}`,
-    socialAlt: `Article ${article.id}: ${article.heading}, beside the picture of chapter ${article.chapter}.`,
+    social: {
+      name: `article-${article.id}`,
+      alt: findChapter(article.chapter)?.picture ?? "",
+    },
     crumbs: crumbsFor(article),
     law: true,
     markdown: `/articles/${article.id}.md`,

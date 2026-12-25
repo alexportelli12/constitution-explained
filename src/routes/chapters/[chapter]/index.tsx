@@ -27,6 +27,7 @@ import {
   findChapter,
   neighbours,
   voicesOf,
+  cardOf,
 } from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 import type { Chapter } from "~/models";
@@ -151,8 +152,7 @@ export const head: DocumentHead = ({ params }) => {
     path: `/chapters/${chapter.id}/`,
     title: `Chapter ${chapter.id}: ${chapter.title} | Constitution of Malta`,
     description: `${chapter.summary} Chapter ${chapter.id} of the Constitution of Malta, explained for ages 5, 10, 15 and adults.`,
-    social: `chapter-${chapter.id}`,
-    socialAlt: chapter.picture,
+    social: cardOf(`chapter-${chapter.id}`),
     crumbs: crumbsFor(chapter),
     markdown: `/chapters/${chapter.id}.md`,
     banner: true,

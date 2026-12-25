@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { Breadcrumbs, Spot } from "~/components";
-import { ARTICLES, CHECKED_ON, CONTENT, HOME_PICTURE, SITE } from "~/content";
+import { ARTICLES, CHECKED_ON, CONTENT, SITE, cardOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -102,8 +102,7 @@ export const head: DocumentHead = () =>
     title: "About this site | Constitution of Malta, explained",
     description:
       "Who made this site, where the text comes from, and when it was last compared with the official Constitution of Malta. Independent, and not legal advice.",
-    social: "home",
-    socialAlt: HOME_PICTURE,
+    social: cardOf("about"),
     crumbs,
     page: { "@type": "AboutPage" },
   });

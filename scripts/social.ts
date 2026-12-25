@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import { ink, markSvg, PANORAMA, rect } from "../art/index.ts";
+import { gull, ink, markSvg, PANORAMA, rect, sky } from "../art/index.ts";
 import { escapeHtml } from "../src/lib/links.ts";
 
 const WIDTH = 1200;
@@ -76,22 +76,42 @@ export const cardPainter = (fontFile: string) => {
     }
     return [...lines, line];
   };
-  /** The largest size at which the words fit the box. */
+  /** The same number of lines, but as even as they can be. */
+  const even = (words: string, size: number, width: number): string[] => {
+    const widest = Math.max(
+      ...words.split(" ").map((word) => (measure(word) * size) / 100),
+    );
+    let lines = wrap(words, size, width);
+    for (let narrow = width - 10; narrow >= widest; narrow -= 10) {
+      const next = wrap(words, size, narrow);
+      if (next.length > lines.length) break;
+      lines = next;
+    }
+    return lines;
+  };
+  /**
+   * The largest size at which the words fit the box, or one a little smaller
+   * when that saves a line.
+   */
   const fit = (
     words: string,
     width: number,
     height: number,
     largest: number,
   ) => {
+    let best: { size: number; lines: string[] } | undefined;
     for (let size = largest; size > 40; size -= 4) {
+      if (best && size < best.size * 0.84) break;
       const lines = wrap(words, size, width);
       const widest = Math.max(
         ...words.split(" ").map((w) => (measure(w) * size) / 100),
       );
-      if (lines.length * size * 1.08 <= height && widest <= width)
-        return { size, lines };
+      const fits = lines.length * size * 1.08 <= height && widest <= width;
+      if (fits && (!best || lines.length < best.lines.length))
+        best = { size, lines };
     }
-    return { size: 40, lines: wrap(words, 40, width) };
+    const size = best?.size ?? 40;
+    return { size, lines: even(words, size, width) };
   };
   const block = (
     words: string,
@@ -112,42 +132,40 @@ export const cardPainter = (fontFile: string) => {
   };
   const render = (body: string): Uint8Array =>
     new Resvg(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">${body}</svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">${rect(0, 0, WIDTH, HEIGHT, sky)}${body}</svg>`,
       { font },
     )
       .render()
       .asPng();
-  /** The drawing alone, without its own frame. */
+  /** The drawing alone: no frame, and no birds flying through the title. */
   const inside = (svg: string): string =>
     svg
       .replace(/^<svg[^>]*>/, "")
       .replace(/<style>.*?<\/style>/, "")
-      .replace(/<\/svg>\s*$/, "");
+      .replace(/<\/svg>\s*$/, "")
+      .replaceAll(gull, "");
   const brand = (x: number, y: number): string =>
     `<g transform="translate(${x} ${y}) scale(0.72)">${inside(markSvg())}</g>` +
     text(x + 60, y + 34, 28, ink, "Constitution of Malta");
 
   return {
-    /** A title beside one of the 600 by 400 pictures. */
-    page(svg: string, title: string, over = ""): Uint8Array {
-      const column = 620;
-      const scale = HEIGHT / 400;
-      const middle = column + (WIDTH - column) / 2 - 300 * scale;
+    /** A title on the open sky of a wide picture, like a chapter's poster. */
+    page(wide: string, title: string, over = ""): Uint8Array {
+      const scale = 1.1;
       return render(
-        `<g transform="translate(${middle} 0) scale(${scale})">${inside(svg)}</g>` +
-          rect(0, 0, column, HEIGHT, "#ffffff") +
-          (over ? text(64, 112, 32, SOFT, over) : "") +
-          block(title, 64, over ? 140 : 76, column - 112, 330, 76, ink).svg +
-          brand(64, 520),
+        `<g transform="translate(${WIDTH + 50 - 1600 * scale} ${HEIGHT - 400 * scale}) scale(${scale})">${inside(wide)}</g>` +
+          brand(64, 48) +
+          (over ? text(64, 176, 32, SOFT, over) : "") +
+          block(title, 64, over ? 198 : 156, 540, 280, 76, ink).svg,
       );
     },
-    /** The home page: its title above the whole harbour. */
+    /** The home page: its title in the sky over the whole harbour. */
     home(svg: string, title: string): Uint8Array {
       const scale = WIDTH / PANORAMA.width;
       return render(
-        rect(0, 0, WIDTH, HEIGHT, "#ffffff") +
-          `<g transform="translate(0 ${HEIGHT - PANORAMA.height * scale}) scale(${scale})">${inside(svg)}</g>` +
-          block(title, 64, 44, WIDTH - 128, 100, 72, ink).svg,
+        `<g transform="translate(0 ${HEIGHT - PANORAMA.height * scale}) scale(${scale})">${inside(svg)}</g>` +
+          brand(64, 48) +
+          block(title, 64, 124, 640, 250, 76, ink).svg,
       );
     },
   };

@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { Breadcrumbs, ChapterToc, FindBox, Sidebar } from "~/components";
-import { ARTICLES, CHAPTERS, HOME_PICTURE } from "~/content";
+import { ARTICLES, CHAPTERS, cardOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -49,7 +49,6 @@ export const head: DocumentHead = () =>
     title: "Find an article of the Constitution of Malta",
     description:
       "Search the Constitution of Malta by word, question or article number, or go through the full list of its articles, chapter by chapter.",
-    social: "home",
-    socialAlt: HOME_PICTURE,
+    social: cardOf("find"),
     crumbs,
   });

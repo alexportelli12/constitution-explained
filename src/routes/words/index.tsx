@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { ArticleLinks, Breadcrumbs, Sidebar } from "~/components";
-import { CONTENT, HOME_PICTURE } from "~/content";
+import { CONTENT, cardOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -73,8 +73,7 @@ export const head: DocumentHead = () =>
     title: "Legal words in the Constitution of Malta, explained",
     description:
       "What do quorum, assent, proviso and dissolution mean? The legal words in the Constitution of Malta in plain English, with the articles that use them.",
-    social: "home",
-    socialAlt: HOME_PICTURE,
+    social: cardOf("words"),
     crumbs,
     markdown: "/words.md",
     page: {

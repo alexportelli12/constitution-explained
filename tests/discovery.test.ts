@@ -144,6 +144,7 @@ describe("search engines", () => {
   it("gives every page its own title, description, address and card", () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
+    const cards = new Set<string>();
     for (const [url, html] of pages) {
       titles.add(title(html));
       const description = meta(html, "description");
@@ -152,12 +153,15 @@ describe("search engines", () => {
       expect(description.length, `${url}: ${description}`).toBeLessThan(200);
       expect(canonical(html), url).toBe(ORIGIN + url);
       expect(meta(html, "og:url"), url).toBe(ORIGIN + url);
-      expect(files, url).toContain(meta(html, "og:image").replace(ORIGIN, ""));
+      const card = meta(html, "og:image").replace(ORIGIN, "");
+      cards.add(card);
+      expect(files, url).toContain(card);
       expect(html.match(/<h1\b/g), url).toHaveLength(1);
       expect(meta(html, "robots"), url).not.toContain("noindex");
     }
     expect(titles.size).toBe(pages.size);
     expect(descriptions.size).toBe(pages.size);
+    expect(cards.size).toBe(pages.size);
   });
 
   it("keeps the page for wrong addresses out of the index", () => {

@@ -84,7 +84,7 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 **Layout.** Reading pages use `.shell`: contents on the left, text on the right. On narrow screens the same contents open from a button. Lists are rows with a hairline between them. Boxes are kept for things that are not part of the running text.
 
-**Chapters.** Wherever a chapter is offered it is a `Poster`: standing in a group, or lying down when it is alone. Every page that is read from top to bottom ends with one, so there is always a next step.
+**Chapters.** Wherever a chapter is offered it is a `Poster`: standing in a group, or lying down when it is alone. Every page that is read from top to bottom ends with one, so there is always a next step. The picture that appears when a page is shared looks like its poster; `src/content/cards.ts` lists them.
 
 ## The voice
 

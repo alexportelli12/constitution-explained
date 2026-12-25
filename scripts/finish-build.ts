@@ -2,8 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chapterLines } from "../src/content/by-level.ts";
+import { CARDS, type Card } from "../src/content/cards.ts";
 import { CHAPTERS } from "../src/content/chapters.ts";
-import { ERAS } from "../src/content/eras.ts";
 import { LEVELS } from "../src/content/levels.ts";
 import { SITE } from "../src/content/site.ts";
 import type { FindEntry } from "../src/lib/find.ts";
@@ -184,22 +184,22 @@ const paint = cardPainter(
 );
 const drawing = (name: string) =>
   fs.readFileSync(path.join(dist, `art/${name}.svg`), "utf8");
-const card = (name: string, picture: string, title: string, over?: string) =>
-  write(`social/${name}.png`, paint.page(drawing(picture), title, over));
-write(
-  "social/home.png",
-  paint.home(drawing("home"), "The Constitution of Malta, in plain language"),
-);
-card("overview", "overview", "What is the Constitution?");
-card("questions", "chapter-4", "Questions people ask");
-card("history", ERAS[3]?.slug ?? "", "How Malta got its Constitution");
-card("chapters", "chapter-1", "The twelve chapters");
-for (const c of CHAPTERS) {
-  card(`chapter-${c.id}`, `chapter-${c.id}`, c.title, `Chapter ${c.id}`);
-}
+const card = ({ name, picture, title, over }: Omit<Card, "alt">) =>
+  write(
+    `social/${name}.png`,
+    picture === "home"
+      ? paint.home(drawing(picture), title)
+      : paint.page(drawing(`${picture}-wide`), title, over),
+  );
+for (const each of CARDS) card(each);
 for (const a of articles) {
-  card(`article-${a.id}`, `chapter-${a.chapter}`, a.heading, `Article ${a.id}`);
+  card({
+    name: `article-${a.id}`,
+    picture: `chapter-${a.chapter}`,
+    title: a.heading,
+    over: `Article ${a.id}`,
+  });
 }
 console.log(
-  `finish: ${pages.length} pages in the sitemap, ${entries.length} search entries, ${articles.length + 17} social cards`,
+  `finish: ${pages.length} pages in the sitemap, ${entries.length} search entries, ${articles.length + CARDS.length} social cards`,
 );

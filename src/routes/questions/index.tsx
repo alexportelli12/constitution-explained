@@ -1,7 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
 import { ArticleLinks, Breadcrumbs, Poster, Sidebar, Spot } from "~/components";
-import { CHAPTERS, CONTENT, HOME_PICTURE } from "~/content";
+import { CHAPTERS, CONTENT, cardOf } from "~/content";
 import { pageHead, slugify, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -89,8 +89,7 @@ export const head: DocumentHead = () =>
     title: "Your rights in Malta: everyday questions answered",
     description:
       "Can the police search my home? Can I join a protest? How old must I be to vote? Plain answers from the Constitution of Malta, with the article behind each one.",
-    social: "questions",
-    socialAlt: HOME_PICTURE,
+    social: cardOf("questions"),
     crumbs,
     markdown: "/questions.md",
     page: {

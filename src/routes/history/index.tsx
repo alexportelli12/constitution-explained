@@ -8,7 +8,7 @@ import {
   Listen,
   Poster,
 } from "~/components";
-import { CHAPTERS, CONTENT, ERAS, eraYears, voicesOf } from "~/content";
+import { CHAPTERS, CONTENT, ERAS, eraYears, voicesOf, cardOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -110,8 +110,7 @@ export const head: DocumentHead = () =>
     title: "History of the Constitution of Malta, in pictures",
     description:
       "How Malta went from the Knights and British rule to independence in 1964 and a republic in 1974, and how its Constitution has changed since. In five pictures.",
-    social: "history",
-    socialAlt: ERAS[3]?.picture ?? "",
+    social: cardOf("history"),
     crumbs,
     markdown: "/history.md",
   });

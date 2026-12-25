@@ -12,7 +12,7 @@ import {
   Shelf,
   Voices,
 } from "~/components";
-import { CONTENT, eraYears, ERAS, HOME_PICTURE, WELCOME } from "~/content";
+import { CONTENT, eraYears, ERAS, WELCOME, cardOf } from "~/content";
 import { pageHead } from "~/lib";
 
 const ASKED_FIRST = [
@@ -133,7 +133,6 @@ export const head: DocumentHead = () =>
     title: "Constitution of Malta, explained for everyone",
     description:
       "Read every article of the Constitution of Malta word for word, next to a plain explanation for children, teenagers and adults. Free and independent.",
-    social: "home",
-    socialAlt: HOME_PICTURE,
+    social: cardOf("home"),
     markdown: "/llms.txt",
   });
