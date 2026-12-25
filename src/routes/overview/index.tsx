@@ -1,101 +1,91 @@
-import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import { ContentPage } from "../../components";
-import { fetchOverviewContent } from "../../lib";
-import type { OverviewContent } from "../../models";
-import type { AgeLevel } from "../../constants";
-import { useAgeLevel } from "../../contexts";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import {
+  Banner,
+  Breadcrumbs,
+  ChapterToc,
+  LevelBar,
+  LevelText,
+  Lines,
+  Listen,
+  Poster,
+  ReadingTime,
+  Sidebar,
+} from "~/components";
+import {
+  CHAPTERS,
+  CONTENT,
+  OVERVIEW_LEAD,
+  OVERVIEW_PICTURE,
+  cardOf,
+  voicesOf,
+} from "~/content";
+import { pageHead, type Crumb } from "~/lib";
 
-export default component$(() => {
-  const { activeLevel, handleLevelChange } = useAgeLevel();
-  const content = useSignal<OverviewContent | null>(null);
+const crumbs: readonly Crumb[] = [
+  { name: "Home", path: "/" },
+  { name: "Overview", path: "/overview/" },
+];
 
-  const loadContent = $(async (level: AgeLevel) => {
-    content.value = null; // Clear content to show loading state
-    const result = await fetchOverviewContent(level);
-    content.value = result;
+export default component$(() => (
+  <div class="levels">
+    <Banner name="overview" alt={OVERVIEW_PICTURE} top>
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="mt-3">What is the Constitution?</h1>
+      <p class="lead mt-5">
+        <Lines lines={OVERVIEW_LEAD} />
+      </p>
+    </Banner>
+    <div class="wrap shell">
+      <Sidebar label="Chapters">
+        <ChapterToc />
+      </Sidebar>
+      <div>
+        <section aria-labelledby="explained">
+          <h2 id="explained" class="sr-only">
+            The Constitution explained
+          </h2>
+          <LevelBar>
+            <ReadingTime html={CONTENT.overview} />
+            <Listen
+              title="What is the Constitution?"
+              voices={voicesOf("overview")}
+              picture="overview"
+              compact
+            />
+          </LevelBar>
+          <div id="explanation" class="mt-8">
+            <LevelText html={CONTENT.overview} />
+          </div>
+        </section>
+
+        <div class="mt-20">
+          {CHAPTERS.slice(0, 1).map((chapter) => (
+            <Poster
+              key={chapter.id}
+              chapter={chapter}
+              label="Start with chapter 1"
+              wide
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+));
+
+export const head: DocumentHead = () =>
+  pageHead({
+    path: "/overview/",
+    title: "What is the Constitution of Malta? A short overview",
+    description:
+      "What the Constitution of Malta is, what it covers and why it matters, in a few minutes. Written for ages 5, 10 and 15, and for adults.",
+    social: cardOf("overview"),
+    crumbs,
+    markdown: "/overview.md",
+    page: {
+      "@type": ["WebPage", "LearningResource"],
+      learningResourceType: "Overview",
+      typicalAgeRange: "5-",
+    },
   });
-
-  // Reason: useVisibleTask$ is needed here to load content when component becomes visible
-  // and when the activeLevel changes. useTask$ would run too early before DOM is ready.
-  // This ensures content loads only when user can see the component.
-  // eslint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(async ({ track }) => {
-    const level = track(() => activeLevel.value);
-    await loadContent(level);
-  });
-
-  const pageConfig = {
-    hero: {
-      title: "Understanding Malta's Constitution",
-      description:
-        "Learn about Malta's Constitution at your level. Choose an explanation that works for you.",
-    },
-    dynamicNotePrefix: "Explain the Constitution of Malta to me like I'm",
-    exploreMoreTitle: "Explore More",
-    exploreMoreDescription:
-      "Continue your constitutional journey with our comprehensive resources",
-    exploreLinks: [
-      {
-        href: "/history",
-        title: "Constitutional History",
-        description:
-          "Discover Malta's journey from British colonial rule to independence and republic",
-        svgType: "clock",
-      },
-      {
-        href: "/chapters",
-        title: "Browse Chapters",
-        description:
-          "Explore detailed explanations of each constitutional chapter at your reading level",
-        svgType: "book",
-      },
-    ],
-  };
-
-  return (
-    <ContentPage
-      config={pageConfig}
-      activeLevel={activeLevel}
-      onLevelChange={handleLevelChange}
-      content={content}
-    />
-  );
-});
-
-export const head: DocumentHead = {
-  title: "Constitution Overview - Constitution of Malta Explained",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Comprehensive overview of Malta's Constitution with age-appropriate explanations for all ages. Learn about Malta's fundamental law, democratic principles, and constitutional foundations from 5 year old to citizen level.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Constitution of Malta overview, constitutional law, civic education, democracy, Malta government, constitutional principles, fundamental law, democratic governance, constitutional literacy, Malta legal framework, rule of law, constitutional democracy, civic learning",
-    },
-    {
-      property: "og:title",
-      content: "Constitution Overview - Constitution of Malta Explained",
-    },
-    {
-      property: "og:description",
-      content:
-        "Comprehensive overview of Malta's Constitution with age-appropriate explanations for all ages.",
-    },
-    {
-      property: "og:type",
-      content: "website",
-    },
-    {
-      property: "og:image",
-      content: "https://constitutionofmalta.com/images/valletta-skyline.webp",
-    },
-    {
-      name: "article:section",
-      content: "Constitutional Education",
-    },
-  ],
-};

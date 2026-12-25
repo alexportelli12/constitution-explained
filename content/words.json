@@ -1,0 +1,242 @@
+[
+  {
+    "word": "Act of Parliament",
+    "meaning": "A law made by Parliament.",
+    "articles": ["72", "124"],
+    "match": ["Act of Parliament", "Acts of Parliament"]
+  },
+  {
+    "word": "Appointed day",
+    "meaning": "21 September 1964, the day Malta became independent and the Constitution took effect.",
+    "articles": ["124"],
+    "match": ["appointed day"]
+  },
+  {
+    "word": "Appropriation Act",
+    "meaning": "The law that lets the government spend public money in a given year.",
+    "articles": ["103"],
+    "match": ["Appropriation Act", "appropriation bill"]
+  },
+  {
+    "word": "Assent",
+    "meaning": "The President's formal agreement to a bill, which makes it law.",
+    "articles": ["72"],
+    "match": ["assent", "assented"]
+  },
+  {
+    "word": "Auditor General",
+    "meaning": "The person who checks the government's accounts and reports to the House.",
+    "articles": ["108"],
+    "match": ["Auditor General"]
+  },
+  {
+    "word": "Bill",
+    "meaning": "A proposed law that Parliament has not finished with yet.",
+    "articles": ["72"],
+    "match": ["bill", "bills"]
+  },
+  {
+    "word": "Cabinet",
+    "meaning": "The Prime Minister and the other ministers, who together direct the government.",
+    "articles": ["79"],
+    "match": ["Cabinet"]
+  },
+  {
+    "word": "Casting vote",
+    "meaning": "One extra vote used by the person in the chair to break a tie.",
+    "articles": ["71"],
+    "match": ["casting vote"]
+  },
+  {
+    "word": "Consolidated Fund",
+    "meaning": "The State's main account, where public money is kept.",
+    "articles": ["102"],
+    "match": ["Consolidated Fund"]
+  },
+  {
+    "word": "Constitutional Court",
+    "meaning": "The court that decides on election disputes and hears appeals about rights and about the Constitution.",
+    "articles": ["95"],
+    "match": ["Constitutional Court"]
+  },
+  {
+    "word": "Contravention",
+    "meaning": "Breaking a rule, or failing to do what it requires.",
+    "articles": ["47"],
+    "match": ["contravention", "contravened"]
+  },
+  {
+    "word": "Dissolution",
+    "meaning": "The formal end of a Parliament, before a general election.",
+    "articles": ["76"],
+    "match": ["dissolution", "dissolved", "dissolve"]
+  },
+  {
+    "word": "Electoral division",
+    "meaning": "One of the areas Malta is split into for elections. Each one elects its own members of Parliament.",
+    "articles": ["56", "61"],
+    "match": ["electoral division", "electoral divisions"]
+  },
+  {
+    "word": "Extradition",
+    "meaning": "Handing a person over to another country, to face trial or punishment there.",
+    "articles": ["43"],
+    "match": ["extradition"]
+  },
+  {
+    "word": "Gazette",
+    "meaning": "The Malta Government Gazette, where new laws and official notices are published.",
+    "articles": ["124"],
+    "match": ["Gazette"]
+  },
+  {
+    "word": "House of Representatives",
+    "meaning": "The elected members of Parliament, meeting together. Often just called 'the House'.",
+    "articles": ["51", "52"],
+    "match": ["House of Representatives"]
+  },
+  {
+    "word": "Interdicted",
+    "meaning": "When a court has taken away a person's power to manage their own affairs.",
+    "articles": ["54", "58"],
+    "match": ["interdicted"]
+  },
+  {
+    "word": "Leader of the Opposition",
+    "meaning": "The leader of the largest party in the House that is not in government.",
+    "articles": ["90"],
+    "match": ["Leader of the Opposition"]
+  },
+  {
+    "word": "Magistrate",
+    "meaning": "A member of the judiciary who sits in the inferior courts.",
+    "articles": ["99", "100"],
+    "match": ["magistrate", "magistrates"]
+  },
+  {
+    "word": "Neutral",
+    "meaning": "Not taking a side in military alliances between other countries.",
+    "articles": ["1"],
+    "match": ["neutral state", "neutrality"]
+  },
+  {
+    "word": "Oath",
+    "meaning": "A solemn, formal promise, made before starting an important job.",
+    "articles": ["50", "68", "89", "101"],
+    "match": ["oath"]
+  },
+  {
+    "word": "Ombudsman",
+    "meaning": "The person who looks into complaints about how the government and public bodies treat people.",
+    "articles": ["64A"],
+    "match": ["Ombudsman"]
+  },
+  {
+    "word": "Pardon",
+    "meaning": "An official decision to forgive someone for a crime.",
+    "articles": ["93"],
+    "match": ["pardon"]
+  },
+  {
+    "word": "Patrimony",
+    "meaning": "What a country has inherited: its landscape, buildings, art and history.",
+    "articles": ["9"],
+    "match": ["patrimony"]
+  },
+  {
+    "word": "Proclamation",
+    "meaning": "A formal public announcement made by the President.",
+    "articles": ["75", "76"],
+    "match": ["proclamation"]
+  },
+  {
+    "word": "Prorogue",
+    "meaning": "To end a session of Parliament without ending the Parliament itself.",
+    "articles": ["76"],
+    "match": ["prorogue", "prorogation"]
+  },
+  {
+    "word": "Proviso",
+    "meaning": "A condition added to a rule. In the text it starts with 'Provided that'.",
+    "articles": ["66"],
+    "match": ["Provided that"]
+  },
+  {
+    "word": "Public officer",
+    "meaning": "Someone who works for the government in a paid public post.",
+    "articles": ["110", "124"],
+    "match": ["public officer", "public officers"]
+  },
+  {
+    "word": "Quorum",
+    "meaning": "The smallest number of members who must be present for a meeting to go on.",
+    "articles": ["70"],
+    "match": ["quorum"]
+  },
+  {
+    "word": "Redress",
+    "meaning": "Putting right a wrong that was done to someone.",
+    "articles": ["46"],
+    "match": ["redress"]
+  },
+  {
+    "word": "Referendum",
+    "meaning": "A vote in which the people themselves say yes or no to a question.",
+    "articles": ["66"],
+    "match": ["referendum"]
+  },
+  {
+    "word": "Remuneration",
+    "meaning": "Pay.",
+    "articles": ["107"],
+    "match": ["remuneration"]
+  },
+  {
+    "word": "Resolution",
+    "meaning": "A formal decision made by a vote in the House.",
+    "articles": ["48", "81"],
+    "match": ["resolution"]
+  },
+  {
+    "word": "Single transferable vote",
+    "meaning": "A way of voting in which you number the candidates in order. A vote that your first choice does not need can move to your next choice.",
+    "articles": ["56"],
+    "match": ["single transferable vote"]
+  },
+  {
+    "word": "Speaker",
+    "meaning": "The person who runs the meetings of the House and keeps them fair.",
+    "articles": ["59", "69"],
+    "match": ["Speaker"]
+  },
+  {
+    "word": "State",
+    "meaning": "The country as an organisation: its government, Parliament, courts and public bodies.",
+    "articles": ["7"],
+    "match": ["the State"]
+  },
+  {
+    "word": "Sub-article",
+    "meaning": "A numbered part of an article, such as 41(2).",
+    "articles": ["124"],
+    "match": ["sub-article", "sub-articles"]
+  },
+  {
+    "word": "Superior Courts",
+    "meaning": "The higher courts, where judges sit. They include the Constitutional Court.",
+    "articles": ["95"],
+    "match": ["Superior Courts"]
+  },
+  {
+    "word": "Two-thirds majority",
+    "meaning": "At least two out of every three members voting in favour. It usually means that more than one party has to agree.",
+    "articles": ["66"],
+    "match": ["two-thirds"]
+  },
+  {
+    "word": "Void",
+    "meaning": "Having no legal force, as if it had never been made.",
+    "articles": ["6"],
+    "match": ["be void"]
+  }
+]

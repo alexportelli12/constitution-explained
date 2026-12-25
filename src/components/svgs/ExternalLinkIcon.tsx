@@ -1,11 +1,8 @@
-import { component$ } from "@builder.io/qwik";
-import { BaseSvg } from "./BaseSvg";
-import type { BaseSvgProps } from "../../models";
+import { component$ } from "@qwik.dev/core";
+import { BaseSvg, type BaseSvgProps } from "./BaseSvg";
 
-export const ExternalLinkIcon = component$<BaseSvgProps>((props) => {
-  return (
-    <BaseSvg {...props}>
-      <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-    </BaseSvg>
-  );
-});
+export const ExternalLinkIcon = component$<BaseSvgProps>((props) => (
+  <BaseSvg {...props}>
+    <path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9" />
+  </BaseSvg>
+));
