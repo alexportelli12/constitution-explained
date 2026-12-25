@@ -6,8 +6,17 @@
 
 # Development
 node_modules
-.env
 *.local
+
+# Keys and private settings: this repository is public
+.env*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+.claude/settings.local.json
 
 # Cache
 .cache
