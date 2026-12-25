@@ -2,16 +2,103 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "rewrites": [
+    "trailingSlash": true,
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/articles/25",
+        "destination": "/chapters/3/#article-25",
+        "type": 301
+      },
+      {
+        "source": "/articles/25/",
+        "destination": "/chapters/3/#article-25",
+        "type": 301
+      },
+      {
+        "source": "/articles/26",
+        "destination": "/chapters/3/#article-26",
+        "type": 301
+      },
+      {
+        "source": "/articles/26/",
+        "destination": "/chapters/3/#article-26",
+        "type": 301
+      },
+      {
+        "source": "/articles/27",
+        "destination": "/chapters/3/#article-27",
+        "type": 301
+      },
+      {
+        "source": "/articles/27/",
+        "destination": "/chapters/3/#article-27",
+        "type": 301
+      },
+      {
+        "source": "/articles/28",
+        "destination": "/chapters/3/#article-28",
+        "type": 301
+      },
+      {
+        "source": "/articles/28/",
+        "destination": "/chapters/3/#article-28",
+        "type": 301
+      },
+      {
+        "source": "/articles/30",
+        "destination": "/chapters/3/#article-30",
+        "type": 301
+      },
+      {
+        "source": "/articles/30/",
+        "destination": "/chapters/3/#article-30",
+        "type": 301
+      },
+      {
+        "source": "/articles/31",
+        "destination": "/chapters/3/#article-31",
+        "type": 301
+      },
+      {
+        "source": "/articles/31/",
+        "destination": "/chapters/3/#article-31",
+        "type": 301
+      },
+      {
+        "source": "/chapters/10a",
+        "destination": "/chapters/10A/",
+        "type": 301
+      },
+      {
+        "source": "/chapters/10a/",
+        "destination": "/chapters/10A/",
+        "type": 301
       }
     ],
-    "errorDocument": "404.html",
     "headers": [
       {
-        "source": "build/**",
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
+          }
+        ]
+      },
+      {
+        "source": "/@(build|assets)/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -20,7 +107,7 @@
         ]
       },
       {
-        "source": "assets/**",
+        "source": "/fonts/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -29,29 +116,42 @@
         ]
       },
       {
-        "source": "images/**",
+        "source": "/@(art|social)/**",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=604800"
+            "value": "public, max-age=604800, stale-while-revalidate=2592000"
           }
         ]
       },
       {
-        "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|ico)",
+        "source": "/*.@(png|svg|webmanifest)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=604800"
+            "value": "public, max-age=604800, stale-while-revalidate=2592000"
           }
         ]
       },
       {
-        "source": "**/*.@(js|css|woff|woff2|ttf|eot)",
+        "source": "**/*.md",
         "headers": [
           {
-            "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
+            "key": "Content-Type",
+            "value": "text/markdown; charset=utf-8"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
+        "source": "/*.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
           }
         ]
       }

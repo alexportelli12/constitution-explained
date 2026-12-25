@@ -1,102 +1,103 @@
-import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import { ContentPage } from "../../components";
-import { fetchHistoryContent } from "../../lib";
-import type { HistoryContent } from "../../models";
-import type { AgeLevel } from "../../constants";
-import { useAgeLevel } from "../../contexts";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import {
+  Breadcrumbs,
+  LevelSwitch,
+  LevelText,
+  Note,
+  Picture,
+  Sidebar,
+} from "~/components";
+import { CONTENT, ERAS, eraYears } from "~/content";
+import { pageHead, type Crumb } from "~/lib";
 
-export default component$(() => {
-  const { activeLevel, handleLevelChange } = useAgeLevel();
-  const content = useSignal<HistoryContent | null>(null);
+const crumbs: readonly Crumb[] = [
+  { name: "Home", path: "/" },
+  { name: "History", path: "/history/" },
+];
 
-  const loadContent = $(async (level: AgeLevel) => {
-    content.value = null; // Clear content to show loading state
-    const result = await fetchHistoryContent(level);
-    content.value = result;
+export default component$(() => (
+  <div class="wrap shell levels">
+    <Sidebar label="Periods">
+      <ol class="toc">
+        {ERAS.map((era, i) => (
+          <li key={era.slug}>
+            <a href={`#${era.slug}`} class="!block">
+              <span class="label block tabular-nums">{eraYears(i)}</span>
+              <span>{era.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Sidebar>
+    <div>
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="mt-3">How Malta got its Constitution</h1>
+      <p class="lead measure mt-4">
+        From islands ruled by others to a republic that writes its own rules, in
+        five periods.
+      </p>
+      <div class="mt-8 border-y border-rule py-4">
+        <LevelSwitch />
+      </div>
+
+      {CONTENT.eras.map((era, i) => (
+        <section
+          key={era.slug}
+          id={era.slug}
+          class={i ? "mt-20 border-t border-rule pt-10" : "mt-10"}
+          aria-labelledby={`${era.slug}-title`}
+        >
+          <div class="grid items-start gap-x-12 gap-y-8 xl:grid-cols-[1fr_19rem]">
+            <div>
+              <Picture name={era.slug} alt={era.picture} first={i === 0} />
+              <p class="label mt-8 tabular-nums">{eraYears(i)}</p>
+              <h2 id={`${era.slug}-title`} class="mt-1 mb-5">
+                {era.title}
+              </h2>
+              <LevelText html={era.html} />
+            </div>
+            <div class="xl:sticky xl:top-24">
+              <h3 class="text-base">Key dates</h3>
+              <ol class="mt-3">
+                {CONTENT.timeline
+                  .filter((entry) => entry.era === i)
+                  .map((entry) => (
+                    <li
+                      key={entry.year}
+                      class="grid grid-cols-[3.25rem_1fr] border-t border-rule py-2.5 text-[0.9375rem] leading-normal"
+                    >
+                      <strong class="tabular-nums">{entry.year}</strong>
+                      <span>{entry.text}</span>
+                    </li>
+                  ))}
+              </ol>
+              {i === 3 && (
+                <div class="mt-5">
+                  <Note>
+                    Some of these texts say that neutrality was written into the
+                    Constitution in 1974. The official text dates that rule, in{" "}
+                    <a href="/articles/1/">article 1</a>, to a change made in
+                    1987.
+                  </Note>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+));
+
+export const head: DocumentHead = () =>
+  pageHead({
+    path: "/history/",
+    title: "History of the Constitution of Malta, in pictures",
+    description:
+      "How Malta went from the Knights and British rule to independence in 1964 and a republic in 1974, and how its Constitution has changed since. In five pictures.",
+    social: "history",
+    socialAlt: ERAS[3]?.picture ?? "",
+    crumbs,
+    markdown: "/history.md",
   });
-
-  // Reason: useVisibleTask$ is needed here to load content when component becomes visible
-  // and when the activeLevel changes. useTask$ would run too early before DOM is ready.
-  // This ensures content loads only when user can see the component.
-  // eslint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(async ({ track }) => {
-    const level = track(() => activeLevel.value);
-    await loadContent(level);
-  });
-
-  const pageConfig = {
-    hero: {
-      title: "Malta's Constitutional History",
-      description:
-        "Discover how Malta's Constitution evolved from British colonial rule to independence and republic. Learn about our constitutional journey at your level.",
-    },
-    dynamicNotePrefix: "Explain Malta's constitutional history to me like I'm",
-    exploreMoreTitle: "Explore More",
-    exploreMoreDescription:
-      "Deepen your understanding of Malta's Constitution with our comprehensive resources",
-    exploreLinks: [
-      {
-        href: "/overview",
-        title: "Constitution Overview",
-        description:
-          "Get a comprehensive understanding of Malta's Constitution and its key principles",
-        svgType: "document",
-      },
-      {
-        href: "/chapters",
-        title: "Browse Chapters",
-        description:
-          "Explore detailed explanations of each constitutional chapter at your reading level",
-        svgType: "book",
-      },
-    ],
-  };
-
-  return (
-    <ContentPage
-      config={pageConfig}
-      activeLevel={activeLevel}
-      onLevelChange={handleLevelChange}
-      content={content}
-    />
-  );
-});
-
-export const head: DocumentHead = {
-  title: "Malta's Constitutional History - Explained",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Learn about Malta's journey from British colonial rule to independence and republic with age-appropriate historical explanations. Discover how Malta's Constitution evolved over time.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Malta constitutional history, Malta independence 1964, Malta republic 1974, British colonial rule, Constitution of Malta timeline, constitutional evolution, Malta historical development, George Borg Olivier, Dom Mintoff, constitutional amendments, Malta democracy",
-    },
-    {
-      property: "og:title",
-      content:
-        "Malta's Constitutional History | Constitution of Malta Explained",
-    },
-    {
-      property: "og:description",
-      content:
-        "Learn about Malta's journey from British colonial rule to independence and republic with age-appropriate historical explanations.",
-    },
-    {
-      property: "og:type",
-      content: "website",
-    },
-    {
-      property: "og:image",
-      content: "https://constitutionofmalta.com/images/valletta-skyline.webp",
-    },
-    {
-      name: "article:section",
-      content: "Constitutional History",
-    },
-  ],
-};

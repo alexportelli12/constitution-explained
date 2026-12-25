@@ -1,31 +1,13 @@
-/**
- * WHAT IS THIS FILE?
- *
- * SSR entry point, in all cases the application is rendered outside the browser, this
- * entry point will be the common one.
- *
- * - Server (express, cloudflare...)
- * - npm run start
- * - npm run preview
- * - npm run build
- *
- */
-import {
-  renderToStream,
-  type RenderToStreamOptions,
-} from "@builder.io/qwik/server";
+import { createRenderer } from "@qwik.dev/router";
 import Root from "./root";
 
-export default function (opts: RenderToStreamOptions) {
-  return renderToStream(<Root />, {
+export default createRenderer((opts) => ({
+  jsx: <Root />,
+  options: {
     ...opts,
-    // Use container attributes to set attributes on the html tag.
-    containerAttributes: {
-      lang: "en-us",
-      ...opts.containerAttributes,
-    },
-    serverData: {
-      ...opts.serverData,
-    },
-  });
-}
+    // Reason: links here load whole pages, so the code of other parts of the
+    // page is never needed. Only the click handlers are fetched ahead.
+    preloader: { maxIdlePreloads: 0 },
+    containerAttributes: { ...opts.containerAttributes, lang: "en-MT" },
+  },
+}));

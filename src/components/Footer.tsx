@@ -1,23 +1,57 @@
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
+import { LEVELS, SECTIONS, SITE } from "~/content";
 
-export const Footer = component$(() => {
-  return (
-    <footer class="bg-gray-50 border-t border-gray-200 py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
-          <p class="text-gray-600 text-sm">
-            Built by{" "}
-            <a
-              href="https://alexportelli.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-primary-500 hover:text-primary-600 font-medium transition-colors"
-            >
-              Alex Portelli
-            </a>
-          </p>
-        </div>
+const Column = component$<{
+  title: string;
+  links: readonly { path: string; label: string }[];
+}>(({ title, links }) => (
+  <nav aria-label={title}>
+    <h2 class="text-[0.9375rem] tracking-normal">{title}</h2>
+    <ul class="mt-2">
+      {links.map(({ path, label }) => (
+        <li key={path}>
+          <a
+            href={path}
+            class="inline-block py-1 text-[0.9375rem] text-body no-underline hover:underline"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+));
+
+export const Footer = component$(() => (
+  <footer class="mt-24 border-t border-rule bg-wash">
+    <div class="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 lg:grid-cols-[2.2fr_1fr_1fr_1fr]">
+      <div class="col-span-2 max-w-md text-[0.9375rem] lg:col-span-1">
+        <p>
+          <strong>An independent educational project.</strong> This is not a
+          government website and nothing here is legal advice. The official text
+          is on <a href={SITE.official}>legislation.mt</a>, and it always comes
+          first.
+        </p>
+        <p class="mt-4">
+          Built by <a href={SITE.author.url}>{SITE.author.name}</a>.
+        </p>
       </div>
-    </footer>
-  );
-});
+      <Column title="Read" links={SECTIONS} />
+      <Column
+        title="Editions to print"
+        links={LEVELS.map(({ path, audience }) => ({
+          path,
+          label: `For ${audience}`,
+        }))}
+      />
+      <Column
+        title="This site"
+        links={[
+          { path: "/about/", label: "About and sources" },
+          { path: "/find/", label: "All articles" },
+          { path: SITE.repository, label: "Source code" },
+        ]}
+      />
+    </div>
+  </footer>
+));

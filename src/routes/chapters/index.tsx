@@ -1,76 +1,88 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import { ContentPage, ChapterBrowser } from "../../components";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import { Breadcrumbs, Picture } from "~/components";
+import { articleRange, CHAPTER_GROUPS, CHAPTERS } from "~/content";
+import { constitutionId, pageHead, type Crumb } from "~/lib";
 
-export default component$(() => {
-  const pageConfig = {
-    hero: {
-      title: "Browse Constitution Chapters",
-      description:
-        "Explore all chapters of Malta's Constitution. Each chapter is available with age-appropriate explanations to make constitutional learning accessible to everyone.",
-    },
-    dynamicNotePrefix: "",
-    exploreMoreTitle: "Learn More About Malta's Constitution",
-    exploreMoreDescription:
-      "Gain deeper insights into Malta's constitutional framework and history",
-    exploreLinks: [
-      {
-        href: "/overview",
-        title: "Constitution Overview",
-        description:
-          "Get a comprehensive understanding of Malta's Constitution and its key principles",
-        svgType: "document",
+const crumbs: readonly Crumb[] = [
+  { name: "Home", path: "/" },
+  { name: "Chapters", path: "/chapters/" },
+];
+
+export default component$(() => (
+  <div class="wrap pt-5 lg:pt-10">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3">Chapters</h1>
+    <p class="lead measure mt-4">
+      The Constitution has eleven numbered chapters, and chapter 10A, which was
+      added later. Open one to read its articles and what they mean.
+    </p>
+    {CHAPTER_GROUPS.map(({ title, chapters }, group) => (
+      <section
+        key={title}
+        class="mt-12 grid gap-x-12 gap-y-6 border-t border-rule pt-6 lg:mt-16 lg:grid-cols-[13rem_1fr]"
+      >
+        <h2 class="text-[1.375rem]">{title}</h2>
+        <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+          {CHAPTERS.filter(({ id }) => chapters.includes(id)).map(
+            (chapter, i, list) => (
+              <li
+                key={chapter.id}
+                class={list.length % 2 && i === 0 ? "sm:col-span-2" : ""}
+              >
+                <a
+                  href={`/chapters/${chapter.id}/`}
+                  class={[
+                    "plain-link grid gap-x-8 gap-y-4",
+                    list.length % 2 && i === 0
+                      ? "items-center sm:grid-cols-2"
+                      : "",
+                  ]}
+                >
+                  <Picture
+                    name={`chapter-${chapter.id}`}
+                    alt={chapter.picture}
+                    first={group === 0 && i === 0}
+                  />
+                  <span>
+                    <span class="label block">
+                      Chapter {chapter.id} · {articleRange(chapter.id)}
+                    </span>
+                    <strong class="plain-title mt-1 block text-[1.3125rem] leading-snug tracking-tight">
+                      {chapter.title}
+                    </strong>
+                    <span class="mt-1.5 block">{chapter.summary}</span>
+                  </span>
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      </section>
+    ))}
+  </div>
+));
+
+export const head: DocumentHead = () =>
+  pageHead({
+    path: "/chapters/",
+    title: "All 12 chapters of the Constitution of Malta",
+    description:
+      "The Constitution of Malta chapter by chapter: rights, Parliament, the President, the courts, public money and more, each explained at four reading levels.",
+    social: "chapters",
+    socialAlt: CHAPTERS.at(-1)?.picture ?? "",
+    crumbs,
+    page: {
+      "@type": "CollectionPage",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: CHAPTERS.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: `Chapter ${c.id}: ${c.title}`,
+          url: `https://constitutionofmalta.com/chapters/${c.id}/`,
+        })),
       },
-      {
-        href: "/history",
-        title: "Constitutional History",
-        description:
-          "Discover Malta's journey from British colonial rule to independence and republic",
-        svgType: "clock",
-      },
-    ],
-    showAgeLevelToggle: false,
-    showOfficialLink: false,
-    showReadingTip: false,
-    maxWidth: "7xl" as const,
-  };
-
-  return (
-    <ContentPage config={pageConfig}>
-      <ChapterBrowser />
-    </ContentPage>
-  );
-});
-
-export const head: DocumentHead = {
-  title: "Browse Constitution of Malta Chapters",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Explore all 12 chapters of Malta's Constitution with age-appropriate explanations. From fundamental rights and freedoms to government structure, judiciary, and public service. Constitutional education made accessible for all ages.",
+      about: { "@id": constitutionId },
     },
-    {
-      name: "keywords",
-      content:
-        "Constitution of Malta chapters, constitutional law, civic education, democracy, government structure, fundamental rights, freedoms, judiciary, parliament, president, executive power, public service, local councils, citizenship, Malta law, constitutional democracy, rule of law, civil liberties, human rights, legal framework, Malta government",
-    },
-    {
-      property: "og:title",
-      content: "Browse Constitution Chapters - Constitution of Malta Explained",
-    },
-    {
-      property: "og:description",
-      content:
-        "Explore all 12 chapters of Malta's Constitution with age-appropriate explanations for constitutional education.",
-    },
-    {
-      property: "og:type",
-      content: "website",
-    },
-    {
-      property: "og:image",
-      content: "https://constitutionofmalta.com/images/valletta-skyline.webp",
-    },
-  ],
-};
+  });

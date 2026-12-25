@@ -7,9 +7,10 @@
 
 ## ✅ Completed Tasks
 
-| Date | Task ID | Description | Owner |
-| ---- | ------- | ----------- | ----- |
-|      |         |             |       |
+| Date       | Task ID               | Description                                                                                       | Owner  |
+| ---------- | --------------------- | ------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-25 | `feat-refined-reader` | New interface: a reader with contents, search and law beside meaning; harbour pictures throughout | Claude |
+| 2026-12-24 | `feat-rebuild-opus`   | New design, pictures and codebase; page for every article; search, questions, words; static HTML  | Claude |
 
 ---
 
@@ -35,9 +36,12 @@
 
 > Log new bugs, improvement ideas, or tech debt here.
 
-| Date | Area | Description | Suggested Action |
-| ---- | ---- | ----------- | ---------------- |
-|      |      |             |                  |
+| Date       | Area         | Description                                                                                                                                                                            | Suggested Action                                       |
+| ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 2026-12-24 | Legal text   | 30 articles do not match the official Constitution (`content/official-check.json`)                                                                                                     | Replace them with the text from legislation.mt         |
+| 2026-12-24 | Legal text   | Article 5A and the four schedules are missing                                                                                                                                          | Add them                                               |
+| 2026-12-24 | History      | Three texts say neutrality entered the Constitution in 1974; the official text dates it to Act IV of 1987                                                                              | Correct the texts, then remove the note on `/history/` |
+| 2026-12-24 | Explanations | Chapter 5 says a President can be chosen twice; chapter 10 (age 15) gives the Public Service Commission the Prime Minister's decisions; the adult overview lists the schedules wrongly | Correct the texts, then remove `src/content/notes.ts`  |
 
 ---
 

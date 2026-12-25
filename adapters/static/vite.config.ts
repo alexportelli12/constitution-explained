@@ -1,19 +1,10 @@
-import { staticAdapter } from "@builder.io/qwik-city/adapters/static/vite";
-import { extendConfig } from "@builder.io/qwik-city/vite";
-import baseConfig from "../../vite.config";
+import { ssgAdapter } from "@qwik.dev/router/adapters/ssg/vite";
+import { extendConfig } from "@qwik.dev/router/vite";
+import baseConfig from "../../vite.config.ts";
 
-export default extendConfig(baseConfig, () => {
-  return {
-    build: {
-      ssr: true,
-      rollupOptions: {
-        input: ["@qwik-city-plan"],
-      },
-    },
-    plugins: [
-      staticAdapter({
-        origin: "https://constitutionofmalta.com",
-      }),
-    ],
-  };
-});
+export default extendConfig(baseConfig, () => ({
+  build: { ssr: true, rollupOptions: { input: ["@qwik-router-config"] } },
+  plugins: [
+    ssgAdapter({ origin: "https://constitutionofmalta.com", emitData: false }),
+  ],
+}));

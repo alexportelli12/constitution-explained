@@ -1,101 +1,87 @@
-import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import { ContentPage } from "../../components";
-import { fetchOverviewContent } from "../../lib";
-import type { OverviewContent } from "../../models";
-import type { AgeLevel } from "../../constants";
-import { useAgeLevel } from "../../contexts";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import {
+  Breadcrumbs,
+  ChapterToc,
+  LevelSwitch,
+  LevelText,
+  Listen,
+  Note,
+  Picture,
+  Sidebar,
+} from "~/components";
+import { CONTENT } from "~/content";
+import { pageHead, type Crumb } from "~/lib";
 
-export default component$(() => {
-  const { activeLevel, handleLevelChange } = useAgeLevel();
-  const content = useSignal<OverviewContent | null>(null);
+const crumbs: readonly Crumb[] = [
+  { name: "Home", path: "/" },
+  { name: "Overview", path: "/overview/" },
+];
 
-  const loadContent = $(async (level: AgeLevel) => {
-    content.value = null; // Clear content to show loading state
-    const result = await fetchOverviewContent(level);
-    content.value = result;
+const PICTURE =
+  "A large open book with a red ribbon on a limestone wall, with prickly pears on both sides and the sun behind it.";
+
+export default component$(() => (
+  <div class="wrap shell">
+    <Sidebar label="Chapters">
+      <ChapterToc />
+    </Sidebar>
+    <div>
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="mt-3 grid gap-x-10 gap-y-7 sm:grid-cols-[1fr_16rem] sm:items-center xl:grid-cols-[1fr_24rem]">
+        <div>
+          <h1>What is the Constitution?</h1>
+          <p class="lead mt-4">
+            It is Malta's highest law. It says who holds power, what they may do
+            with it, and which rights nobody can take from you.
+          </p>
+        </div>
+        <Picture name="overview" alt={PICTURE} first />
+      </div>
+
+      <section class="levels mt-12" aria-labelledby="explained">
+        <h2 id="explained" class="sr-only">
+          The Constitution explained
+        </h2>
+        <div class="flex flex-wrap items-end justify-between gap-4 border-y border-rule py-4">
+          <LevelSwitch />
+          <Listen target="explanation" />
+        </div>
+        <div id="explanation" class="mt-8">
+          <LevelText html={CONTENT.overview} />
+          <div data-level="citizen" class="mt-8">
+            <Note>
+              <strong>Two details above are not right.</strong> The first
+              schedule is a list of old codes of law, and the oaths are in the
+              second and third. The official text was also changed again in
+              2026.
+            </Note>
+          </div>
+        </div>
+      </section>
+
+      <p class="mt-12">
+        <a href="/chapters/1/" class="control control-main">
+          Start with chapter 1
+        </a>
+      </p>
+    </div>
+  </div>
+));
+
+export const head: DocumentHead = () =>
+  pageHead({
+    path: "/overview/",
+    title: "What is the Constitution of Malta? A short overview",
+    description:
+      "What the Constitution of Malta is, what it covers and why it matters, in a few minutes. Written for ages 5, 10 and 15, and for adults.",
+    social: "overview",
+    socialAlt: PICTURE,
+    crumbs,
+    markdown: "/overview.md",
+    page: {
+      "@type": ["WebPage", "LearningResource"],
+      learningResourceType: "Overview",
+      typicalAgeRange: "5-",
+    },
   });
-
-  // Reason: useVisibleTask$ is needed here to load content when component becomes visible
-  // and when the activeLevel changes. useTask$ would run too early before DOM is ready.
-  // This ensures content loads only when user can see the component.
-  // eslint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(async ({ track }) => {
-    const level = track(() => activeLevel.value);
-    await loadContent(level);
-  });
-
-  const pageConfig = {
-    hero: {
-      title: "Understanding Malta's Constitution",
-      description:
-        "Learn about Malta's Constitution at your level. Choose an explanation that works for you.",
-    },
-    dynamicNotePrefix: "Explain the Constitution of Malta to me like I'm",
-    exploreMoreTitle: "Explore More",
-    exploreMoreDescription:
-      "Continue your constitutional journey with our comprehensive resources",
-    exploreLinks: [
-      {
-        href: "/history",
-        title: "Constitutional History",
-        description:
-          "Discover Malta's journey from British colonial rule to independence and republic",
-        svgType: "clock",
-      },
-      {
-        href: "/chapters",
-        title: "Browse Chapters",
-        description:
-          "Explore detailed explanations of each constitutional chapter at your reading level",
-        svgType: "book",
-      },
-    ],
-  };
-
-  return (
-    <ContentPage
-      config={pageConfig}
-      activeLevel={activeLevel}
-      onLevelChange={handleLevelChange}
-      content={content}
-    />
-  );
-});
-
-export const head: DocumentHead = {
-  title: "Constitution Overview - Constitution of Malta Explained",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Comprehensive overview of Malta's Constitution with age-appropriate explanations for all ages. Learn about Malta's fundamental law, democratic principles, and constitutional foundations from 5 year old to citizen level.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Constitution of Malta overview, constitutional law, civic education, democracy, Malta government, constitutional principles, fundamental law, democratic governance, constitutional literacy, Malta legal framework, rule of law, constitutional democracy, civic learning",
-    },
-    {
-      property: "og:title",
-      content: "Constitution Overview - Constitution of Malta Explained",
-    },
-    {
-      property: "og:description",
-      content:
-        "Comprehensive overview of Malta's Constitution with age-appropriate explanations for all ages.",
-    },
-    {
-      property: "og:type",
-      content: "website",
-    },
-    {
-      property: "og:image",
-      content: "https://constitutionofmalta.com/images/valletta-skyline.webp",
-    },
-    {
-      name: "article:section",
-      content: "Constitutional Education",
-    },
-  ],
-};

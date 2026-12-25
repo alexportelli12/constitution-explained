@@ -1,131 +1,224 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import { LawAndMeaning, Picture, SearchTrigger } from "~/components";
 import {
-  HeroImage,
-  OpenSourceSection,
-  CivicEducationSection,
-  CitizenOwnershipSection,
-  AgeLevelPreview,
-  WhyConstitutionSection,
-  HistorySection,
-} from "../components";
+  articleRange,
+  ARTICLES,
+  CHAPTERS,
+  CONTENT,
+  eraYears,
+  ERAS,
+  HOME_PICTURE,
+  LEVELS,
+} from "~/content";
+import { pageHead } from "~/lib";
+
+const ASKED_FIRST = [
+  "can-the-police-search-my-home",
+  "can-i-join-a-protest",
+  "how-old-must-i-be-to-vote",
+  "can-i-criticise-the-government",
+  "what-can-i-do-if-my-rights-are-broken",
+  "does-the-constitution-protect-the-environment",
+];
+
+const EDITIONS: Record<(typeof LEVELS)[number]["id"], string> = {
+  "5-year-old": "Short sentences to read aloud together.",
+  "10-year-old": "The main ideas in everyday words.",
+  "15-year-old": "How each part works, with article numbers to look up.",
+  citizen: "The full explanation, chapter by chapter.",
+};
 
 export default component$(() => {
+  const questions = ASKED_FIRST.flatMap(
+    (slug) => CONTENT.questions.find((q) => q.slug === slug) ?? [],
+  );
   return (
-    <div class="min-h-screen bg-white">
-      {/* Enhanced Hero Section */}
-      <section class="relative bg-gradient-to-br from-primary-50 to-white flex items-center">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                🇲🇹 Constitution of Malta{" "}
-                <span class="text-primary-500">Explained</span>
-              </h1>
-              <p class="text-xl text-gray-600 mb-6 leading-relaxed">
-                Empowering every Maltese citizen with constitutional knowledge.
-                From 5 year olds to legal scholars—democracy belongs to
-                everyone.
-              </p>
-              <p class="text-lg text-gray-700 mb-8 leading-relaxed">
-                Transform complex legal language into clear, age-appropriate
-                explanations. Understand your rights, your government, and your
-                power as a citizen.
-              </p>
-              <div class="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="/overview"
-                  class="inline-block bg-primary-500 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-primary-600 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-center"
-                >
-                  Start Learning →
-                </a>
-                <a
-                  href="/chapters"
-                  class="inline-block border-2 border-primary-500 text-primary-500 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-primary-50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-center"
-                >
-                  Browse Chapters
-                </a>
-              </div>
+    <>
+      <div class="wrap pt-10 sm:pt-16">
+        <div class="grid grid-cols-1 items-end gap-x-16 gap-y-7 lg:grid-cols-[7fr_5fr]">
+          <h1 class="text-display leading-[1.03] tracking-[-0.035em]">
+            The Constitution of Malta, in plain language
+          </h1>
+          <div>
+            <p class="lead">
+              Read all {ARTICLES.length} articles word for word, with a clear
+              explanation beside each one.
+            </p>
+            <div class="mt-5">
+              <SearchTrigger large />
             </div>
-            <div class="relative">
-              <HeroImage
-                src="/images/valletta-skyline.webp"
-                alt="Valletta Skyline - Malta's Historic Capital"
-                fallbackText="Malta's Constitutional Heritage"
-                gradientColors="from-blue-100 to-blue-50"
-              />
+          </div>
+        </div>
+        <picture>
+          <source
+            media="(width < 40rem)"
+            srcset="/art/home-narrow.svg"
+            width={720}
+            height={620}
+          />
+          <img
+            src="/art/home.svg"
+            alt={HOME_PICTURE}
+            width={1640}
+            height={620}
+            fetchPriority="high"
+            class="frame mt-10 sm:mt-14"
+          />
+        </picture>
+      </div>
+
+      <section class="wrap mt-24 sm:mt-32" aria-labelledby="beside">
+        <div class="mb-8 grid items-end gap-x-16 gap-y-3 lg:grid-cols-[7fr_5fr]">
+          <h2 id="beside" class="text-title leading-[1.1] tracking-[-0.028em]">
+            The law on one side, its meaning on the other
+          </h2>
+          <p>
+            The Constitution is written in legal language, but it belongs to
+            everyone. You always see the real text next to the explanation, so
+            you can check one against the other.
+          </p>
+        </div>
+        <LawAndMeaning />
+      </section>
+
+      <section class="wrap mt-24 sm:mt-32" aria-labelledby="chapters">
+        <div class="chapter-index grid gap-x-16 lg:grid-cols-2">
+          <div>
+            <h2
+              id="chapters"
+              class="text-title leading-[1.1] tracking-[-0.028em]"
+            >
+              Twelve chapters
+            </h2>
+            <ol class="mt-8 border-b border-rule">
+              {CHAPTERS.map((chapter) => (
+                <li key={chapter.id} class="border-t border-rule">
+                  <a
+                    href={`/chapters/${chapter.id}/`}
+                    class="plain-link grid grid-cols-[2.75rem_1fr_auto] items-baseline py-3.5"
+                  >
+                    <span class="text-soft tabular-nums">{chapter.id}</span>
+                    <strong class="plain-title text-[1.1875rem] leading-snug tracking-tight">
+                      {chapter.title}
+                    </strong>
+                    <span class="label max-sm:hidden">
+                      {articleRange(chapter.id)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="max-lg:hidden" aria-hidden="true">
+            <div class="preview sticky top-24 grid">
+              {CHAPTERS.map(({ id, summary }) => (
+                <div key={id}>
+                  <Picture name={`chapter-${id}`} alt="" />
+                  <p class="lead mt-5">{summary}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* NEW: Add civic engagement section after hero */}
-      <WhyConstitutionSection />
+      <section class="mt-24 bg-wash py-20 sm:mt-32 sm:py-24">
+        <div class="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
+          <div>
+            <h2 class="text-title leading-[1.1] tracking-[-0.028em]">
+              Four reading levels
+            </h2>
+            <p class="mt-4 max-w-md">
+              Every chapter is explained four times. Change the level on any
+              page, or open a complete edition to read at home or print for
+              class.
+            </p>
+          </div>
+          <ul class="border-b border-rule">
+            {LEVELS.map(({ id, label, path }) => (
+              <li key={id} class="border-t border-rule">
+                <a
+                  href={path}
+                  class="plain-link grid items-baseline gap-x-6 py-4 sm:grid-cols-[7rem_1fr]"
+                >
+                  <strong class="plain-title text-[1.1875rem] tracking-tight">
+                    {label}
+                  </strong>
+                  <span>{EDITIONS[id]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* UNCHANGED: Keep existing sections in order */}
-      <CivicEducationSection />
-      <CitizenOwnershipSection />
-      <AgeLevelPreview />
-
-      {/* NEW: History Section */}
-      <HistorySection />
-
-      {/* Inspirational Quote Section */}
-      <section class="py-16 bg-gray-50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="bg-white rounded-xl shadow-lg p-8 sm:p-12">
-            <blockquote class="text-center">
-              <p class="text-2xl sm:text-3xl font-medium text-gray-800 mb-6 italic leading-relaxed">
-                "A man that knows what self-respect is will never ask in
-                pleading tones for what he is entitled to."
-              </p>
-              <cite class="text-lg text-primary-500 font-semibold not-italic">
-                — Manwel Dimech
-              </cite>
-            </blockquote>
+      <section class="wrap mt-24 sm:mt-32" aria-labelledby="history">
+        <div class="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+          <Picture name={ERAS[3]?.slug ?? ""} alt={ERAS[3]?.picture ?? ""} />
+          <div>
+            <h2
+              id="history"
+              class="text-title leading-[1.1] tracking-[-0.028em]"
+            >
+              From colony to republic
+            </h2>
+            <ol class="mt-6 border-b border-rule">
+              {ERAS.map((era, i) => (
+                <li key={era.slug} class="border-t border-rule">
+                  <a
+                    href={`/history/#${era.slug}`}
+                    class="plain-link grid items-baseline gap-x-6 py-3 sm:grid-cols-[7.5rem_1fr]"
+                  >
+                    <span class="label tabular-nums">{eraYears(i)}</span>
+                    <strong class="plain-title">{era.title}</strong>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* MOVED: Open Source section now above footer */}
-      <OpenSourceSection />
-    </div>
+      <section class="wrap mt-24 sm:mt-32" aria-labelledby="questions">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2
+            id="questions"
+            class="text-title leading-[1.1] tracking-[-0.028em]"
+          >
+            Questions people ask
+          </h2>
+          <a href="/questions/" class="py-1.5">
+            See all {CONTENT.questions.length} questions
+          </a>
+        </div>
+        <ul class="mt-8 grid gap-x-16 sm:grid-cols-2">
+          {questions.map((q) => (
+            <li key={q.slug} class="border-t border-rule">
+              <a
+                href={`/questions/#${q.slug}`}
+                class="plain-link block h-full py-5"
+              >
+                <strong class="plain-title text-[1.1875rem] tracking-tight">
+                  {q.question}
+                </strong>
+                <span class="mt-1 line-clamp-2">{q.answer}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 });
 
-export const head: DocumentHead = {
-  title: "Constitution of Malta Explained - For All Ages",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Learn Malta's Constitution through age-appropriate explanations. Open-source platform making constitutional education accessible to citizens of all ages.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Constitution of Malta, constitutional education, civic education, democracy, constitutional rights, open source",
-    },
-    {
-      property: "og:title",
-      content: "Constitution of Malta Explained",
-    },
-    {
-      property: "og:description",
-      content:
-        "Making the Constitution of Malta accessible through clear, age-appropriate explanations",
-    },
-    {
-      property: "og:type",
-      content: "website",
-    },
-    {
-      property: "og:image",
-      content: "https://constitutionofmalta.com/images/valletta-skyline.webp",
-    },
-    {
-      name: "viewport",
-      content: "width=device-width, initial-scale=1",
-    },
-  ],
-};
+export const head: DocumentHead = () =>
+  pageHead({
+    path: "/",
+    title: "Constitution of Malta, explained for everyone",
+    description:
+      "Read every article of the Constitution of Malta word for word, next to a plain explanation for children, teenagers and adults. Free and independent.",
+    social: "home",
+    socialAlt: HOME_PICTURE,
+    markdown: "/llms.txt",
+  });

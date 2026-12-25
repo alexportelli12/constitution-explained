@@ -1,0 +1,212 @@
+[
+  {
+    "slug": "can-the-police-search-my-home",
+    "topic": "Home and police",
+    "question": "Can the police search my home?",
+    "answer": "Not without your consent, unless the law allows it for one of the reasons in article 38, such as a court order, preventing or detecting crime, or public safety. Any such law must be reasonable in a democratic society.",
+    "articles": ["38"]
+  },
+  {
+    "slug": "how-long-can-i-be-held-after-an-arrest",
+    "topic": "Home and police",
+    "question": "How long can I be held after an arrest?",
+    "answer": "If you are held on suspicion of a crime and not released, you must be brought before a court within 48 hours. For the most serious crimes, the law may let a magistrate extend this by up to 48 hours more. You must be told why you were arrested, in a language you understand.",
+    "articles": ["34"]
+  },
+  {
+    "slug": "what-if-i-cannot-afford-a-lawyer",
+    "topic": "Home and police",
+    "question": "What if I am charged with a crime and cannot afford a lawyer?",
+    "answer": "You are entitled to a lawyer at public expense if you cannot afford one and your case reasonably needs it. You are also entitled to an interpreter if you do not understand the language of the trial.",
+    "articles": ["39"]
+  },
+  {
+    "slug": "am-i-innocent-until-proved-guilty",
+    "topic": "Home and police",
+    "question": "Am I innocent until proved guilty?",
+    "answer": "Yes. Everyone charged with a crime is presumed innocent until they are proved guilty or say that they are. You also cannot be punished for something that was not a crime when you did it.",
+    "articles": ["39"]
+  },
+  {
+    "slug": "can-the-government-take-my-property",
+    "topic": "Home and police",
+    "question": "Can the government take my land or house?",
+    "answer": "Only under a law that provides for fair compensation and lets you go to an independent court or tribunal about it. The article also lists exceptions, such as property taken to pay a tax.",
+    "articles": ["37"]
+  },
+  {
+    "slug": "can-i-criticise-the-government",
+    "topic": "Speaking and belonging",
+    "question": "Can I criticise the government?",
+    "answer": "Yes. You may hold opinions and share ideas and information without interference. The law can set limits, for example to protect another person's reputation, but only limits that are reasonable in a democratic society.",
+    "articles": ["41"]
+  },
+  {
+    "slug": "can-i-join-a-protest",
+    "topic": "Speaking and belonging",
+    "question": "Can I join a protest?",
+    "answer": "Yes, if it is peaceful. Article 42 protects your right to meet with others. The law can set reasonable limits, but it may not ban demonstrations in a whole town or village.",
+    "articles": ["42"]
+  },
+  {
+    "slug": "can-i-join-a-trade-union",
+    "topic": "Speaking and belonging",
+    "question": "Can I join a trade union?",
+    "answer": "Yes. The right to form or join a trade union is named in article 42. The law may put limits on public officers.",
+    "articles": ["42"]
+  },
+  {
+    "slug": "do-i-have-to-be-catholic",
+    "topic": "Speaking and belonging",
+    "question": "Do I have to be Catholic?",
+    "answer": "No. Article 2 says that the religion of Malta is Roman Catholicism, but article 40 gives everyone full freedom of conscience and the right to worship in their own way.",
+    "articles": ["2", "40"]
+  },
+  {
+    "slug": "can-my-child-skip-religion-lessons",
+    "topic": "Speaking and belonging",
+    "question": "Can my child skip religion lessons?",
+    "answer": "Yes. State schools must offer Catholic teaching, but nobody can be made to take it if they object. For someone under 16, the parent or guardian makes the objection. From 16, you can object yourself.",
+    "articles": ["2", "40"]
+  },
+  {
+    "slug": "what-counts-as-discrimination",
+    "topic": "Fairness",
+    "question": "What counts as discrimination?",
+    "answer": "Being treated worse, or giving someone else a privilege, mainly because of race, place of origin, political opinions, colour, creed, disability, sex, sexual orientation or gender identity. Article 45 applies to laws and to public authorities, and lists some exceptions.",
+    "articles": ["45"]
+  },
+  {
+    "slug": "what-can-i-do-if-my-rights-are-broken",
+    "topic": "Fairness",
+    "question": "What can I do if my rights are broken?",
+    "answer": "You can apply to the Civil Court, First Hall, and ask it to put things right. If you disagree with its decision, you can appeal to the Constitutional Court. A lawyer can tell you what applies to your case.",
+    "articles": ["46", "95"]
+  },
+  {
+    "slug": "who-can-i-complain-to-about-a-government-department",
+    "topic": "Fairness",
+    "question": "Who can I complain to about a government department?",
+    "answer": "The Ombudsman investigates how the government and other public bodies act. The office is set up by article 64A, and the choice of Ombudsman needs the support of two-thirds of the House.",
+    "articles": ["64A"]
+  },
+  {
+    "slug": "can-i-lose-a-job-for-my-politics",
+    "topic": "Fairness",
+    "question": "Can I lose a job because of my politics?",
+    "answer": "The Employment Commission exists to make sure that nobody is treated better or worse at work because of political opinions. If you think it happened to you, you can apply to it.",
+    "articles": ["120"]
+  },
+  {
+    "slug": "can-a-court-strike-down-a-law",
+    "topic": "Fairness",
+    "question": "Can a court strike down a law?",
+    "answer": "Yes. If a law clashes with the Constitution, the clashing part has no effect. Under article 116 anyone may ask a court to declare a law invalid, without showing that it affects them. Cases about the rights in articles 33 to 45 go through article 46.",
+    "articles": ["6", "116", "46"]
+  },
+  {
+    "slug": "how-old-must-i-be-to-vote",
+    "topic": "Voting and Parliament",
+    "question": "How old must I be to vote?",
+    "answer": "Sixteen for a general election. You must also be a citizen of Malta and have lived here for at least six of the last 18 months.",
+    "articles": ["57", "58"]
+  },
+  {
+    "slug": "how-old-must-i-be-to-stand-for-parliament",
+    "topic": "Voting and Parliament",
+    "question": "How old must I be to stand for Parliament?",
+    "answer": "Eighteen. You must also be a citizen of Malta and meet the residence rule for voters, and none of the bars in article 54 may apply to you.",
+    "articles": ["53", "54"]
+  },
+  {
+    "slug": "why-do-i-number-the-candidates",
+    "topic": "Voting and Parliament",
+    "question": "Why do I number the candidates when I vote?",
+    "answer": "Because Malta uses the single transferable vote. You number the candidates in the order you like them. If your first choice does not need your vote or cannot win, the vote can move on to your next choice.",
+    "articles": ["56"]
+  },
+  {
+    "slug": "how-often-is-there-a-general-election",
+    "topic": "Voting and Parliament",
+    "question": "How often is there a general election?",
+    "answer": "At least once every five years or so. A Parliament can last for five years from its first sitting, and an election must follow within three months of its end. The Prime Minister can advise an earlier one.",
+    "articles": ["76", "77"]
+  },
+  {
+    "slug": "how-is-the-prime-minister-chosen",
+    "topic": "Voting and Parliament",
+    "question": "How is the Prime Minister chosen?",
+    "answer": "Not directly by voters. The President appoints the member of the House who is best able to win the support of most of its members. In practice this depends on the result of the election.",
+    "articles": ["80", "81"]
+  },
+  {
+    "slug": "what-does-the-president-do",
+    "topic": "Voting and Parliament",
+    "question": "What does the President do?",
+    "answer": "The President is part of Parliament, assents to new laws and formally holds the executive authority of Malta. In most matters the President must follow the advice of the Cabinet. In a few, such as choosing the Prime Minister, the President decides alone.",
+    "articles": ["48", "72", "78", "85"]
+  },
+  {
+    "slug": "how-does-a-bill-become-law",
+    "topic": "Voting and Parliament",
+    "question": "How does a bill become law?",
+    "answer": "The House of Representatives passes it, the President assents to it without delay, and it is published in the Gazette. Only then can it take effect.",
+    "articles": ["72"]
+  },
+  {
+    "slug": "can-the-constitution-be-changed",
+    "topic": "Voting and Parliament",
+    "question": "Can the Constitution be changed?",
+    "answer": "Yes, by Parliament. The most protected articles need the votes of two-thirds of all members of the House. Changing the five-year limit on a Parliament needs that and a referendum. Other articles need more than half of all members.",
+    "articles": ["66"]
+  },
+  {
+    "slug": "which-languages-are-official",
+    "topic": "The country",
+    "question": "Which languages are official in Malta?",
+    "answer": "Maltese and English. Maltese is also the national language. You can write to the Administration in either one and get your answer in the same language. Laws are written in both, and if they disagree the Maltese text normally counts.",
+    "articles": ["5", "74"]
+  },
+  {
+    "slug": "what-does-it-mean-that-malta-is-neutral",
+    "topic": "The country",
+    "question": "What does it mean that Malta is neutral?",
+    "answer": "Malta may not join a military alliance, and no foreign military base is allowed here. Foreign forces can use facilities in Malta only in the few cases listed in article 1, such as self-defence.",
+    "articles": ["1"]
+  },
+  {
+    "slug": "can-i-have-two-citizenships",
+    "topic": "The country",
+    "question": "Can I have two citizenships?",
+    "answer": "Yes. The Constitution allows dual or multiple citizenship, as provided by law. The details are in ordinary citizenship laws.",
+    "articles": ["22"]
+  },
+  {
+    "slug": "does-the-constitution-protect-the-environment",
+    "topic": "The country",
+    "question": "Does the Constitution protect the environment?",
+    "answer": "Yes, as a principle. Article 9 says that the State must protect the environment for people today and in the future. Article 21 adds that you cannot go to court over the principles in that chapter, although they must guide new laws.",
+    "articles": ["9", "21"]
+  },
+  {
+    "slug": "is-school-free",
+    "topic": "The country",
+    "question": "Does the Constitution say that school is free?",
+    "answer": "It says that primary education is compulsory, and free in State schools. It also says that students with ability should be able to reach the highest levels even without money.",
+    "articles": ["10", "11"]
+  },
+  {
+    "slug": "who-checks-how-public-money-is-spent",
+    "topic": "The country",
+    "question": "Who checks how public money is spent?",
+    "answer": "Parliament must approve the spending first. Afterwards the Auditor General checks the accounts of every government department each year and reports to the House.",
+    "articles": ["103", "108"]
+  },
+  {
+    "slug": "who-chooses-the-judges",
+    "topic": "The country",
+    "question": "Who chooses the judges?",
+    "answer": "A committee made up mostly of judges and other independent office holders sends the President three names for each empty post, and the President must choose one of them. The Chief Justice is chosen with the support of two-thirds of the House.",
+    "articles": ["96", "96A"]
+  }
+]

@@ -20,17 +20,20 @@ This file governs how Claude and developers should operate within the Maltese Co
 
 ## 🔧 Development Commands
 
-| Task                  | Command               |
-| --------------------- | --------------------- |
-| Start dev server      | `npm start`           |
-| Build (dev)           | `npm run build`       |
-| Preview build locally | `npm run preview`     |
-| Type check            | `npm run build.types` |
-| Format with Prettier  | `npm run fmt`         |
-| Check format          | `npm run fmt.check`   |
-| Lint TypeScript files | `npm run lint`        |
-| Add integrations      | `npm run qwik add`    |
-| Deploy to Firebase    | `firebase deploy`     |
+| Task                                       | Command                             |
+| ------------------------------------------ | ----------------------------------- |
+| Start dev server                           | `npm start`                         |
+| Check everything (before any pull request) | `npm run verify`                    |
+| Build the site into `dist/`                | `npm run build`                     |
+| Preview the build on port 4400             | `npm run preview`                   |
+| Redraw pictures and reread content         | `npm run prepare.assets`            |
+| Draw the pictures for review               | `node art/sheet.ts <folder> [name]` |
+| Test the build                             | `npm test`                          |
+| Type check                                 | `npm run build.types`               |
+| Lint                                       | `npm run lint`                      |
+| Format / check format                      | `npm run fmt` / `npm run fmt.check` |
+
+Pushing to `main` deploys to Firebase Hosting through GitHub Actions.
 
 ---
 
@@ -41,7 +44,7 @@ These standards must be followed:
 ### 🔤 TypeScript & Code Style
 
 - **TypeScript**: strict mode enabled
-- **JSX**: configured for Qwik (`@builder.io/qwik`)
+- **JSX**: configured for Qwik (`@qwik.dev/core`)
 - **Format**: use Prettier + ESLint
 - **Utilities**: use `clsx` for conditional classes
 - File size: split components over 500 lines
@@ -58,8 +61,8 @@ These standards must be followed:
 
 - **Required**: All TypeScript directories must have an `index.ts` file for clean imports
 - **Pattern**: Use `export * from "./filename"` for re-exports
-- **Coverage**: Apply to `src/constants/`, `src/lib/`, `src/models/`, `src/utils/`, `src/hooks/`, etc.
-- **Import Style**: Always use index imports: `import { CHAPTERS } from "../constants"` not `import { CHAPTERS } from "../constants/chapters.constant"`
+- **Coverage**: Apply to `src/content/`, `src/lib/`, `src/models/`, `src/components/`, `art/`, etc.
+- **Import Style**: Always use index imports: `import { CHAPTERS } from "~/content"` not `import { CHAPTERS } from "~/content/chapters"`
 
 ### 🚫 Anti-Patterns & Best Practices
 
@@ -183,7 +186,7 @@ const inputValue = (event.target as HTMLInputElement).value; // DOM events need 
 
 ```typescript
 // ✅ GOOD: Create reusable SVG component with proper abstractions
-import { component$ } from "@builder.io/qwik";
+import { component$ } from "@qwik.dev/core";
 import { BaseSvg, type BaseSvgProps } from "./BaseSvg";
 
 export interface NewIconProps extends Omit<BaseSvgProps, "children"> {}
@@ -266,15 +269,16 @@ const BadComponent = component$(() => (
 
 ### 🧱 Architecture
 
-> See [`PLANNING.md`](./context/PLANNING.md#architecture-overview) for full rationale.
+> See [`PLANNING.md`](./context/PLANNING.md) for full rationale.
 
 - **Routing**: File-based via `src/routes/` (QwikCity)
 - **Components**: Use `component$()` for all Qwik components
 - **Component Organization**: Centralized exports via `src/components/index.ts` for clean imports
 - **SVG Icons**: Centralized SVG component system in `src/components/svgs/` with standardized props and interfaces
-- **Data Fetching**: Markdown content is served as static assets from the public folder and parsed client-side
-- **UI Logic**: Toggle components manage which age-level explanation is shown
-- **Markdown**: Each Maltese Constitution chapter stored in its own `.md` file with structured `##` sections (original, explain_5, explain_10, etc.)
+- **Content**: `content/` is read at build time and written into the HTML; nothing is fetched or parsed in the browser
+- **Reading levels**: all four texts are in the HTML; `LevelSwitch` (radio buttons and CSS) shows one
+- **Markdown**: legal text in `content/legal/`, explanations in one folder for each level under `content/explain/`
+- **Pictures**: drawn by code in `art/`; read "Visual language" in [`PLANNING.md`](./context/PLANNING.md) before changing one
 
 ---
 
@@ -288,7 +292,7 @@ Testing is encouraged for all utility functions and logic-heavy components.
 - ⚠️ Edge case
 - ❌ Failure scenario
 
-> Test strategy and patterns will be added to [`PLANNING.md`](./context/PLANNING.md#testing-strategy)
+> `tests/` reads the built site. See "Tests" in [`PLANNING.md`](./context/PLANNING.md).
 
 ---
 
@@ -317,7 +321,6 @@ For Claude, GPT, or other agents:
 ## 📌 Final Notes
 
 - All major plans and decisions are documented in [`PLANNING.md`](./context/PLANNING.md)
-- Static assets in the public folder house Maltese Constitution chapter Markdown files
-- Content is pulled client-side and rendered with age-level toggle
+- `content/legal/` holds the legal text. Never change a word of it except to match the official text
 - Mobile-first design is a priority
 - Open-source collaboration is encouraged
