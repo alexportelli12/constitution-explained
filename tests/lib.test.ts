@@ -8,6 +8,8 @@ import {
   search,
   type FindEntry,
 } from "../src/lib/index.ts";
+import { explanation } from "../scripts/explanation.ts";
+import { sayable } from "../scripts/spoken.ts";
 import { read } from "./site.ts";
 
 describe("links between articles", () => {
@@ -29,20 +31,49 @@ describe("links between articles", () => {
   });
 });
 
-describe("numbering of the law", () => {
-  const shape = (text: string) =>
-    parseLaw(text).map(({ level, marker }) => `${level}${marker ?? ""}`);
-
-  it("tells the letter (i) from the roman number (i)", () => {
-    expect(shape("(1) One\n(h) eight\n(i) nine\n(j) ten")).toEqual([
-      "0(1)",
-      "1(h)",
-      "1(i)",
-      "1(j)",
+describe("levels of the law", () => {
+  it("reads the depth of a line and keeps the letter (i) beside (h)", () => {
+    const body =
+      "(1) One\n- (h) eight\n- (i) nine\n  - (i) first below nine\n- Provided that";
+    expect(parseLaw(body)).toEqual([
+      { level: 0, marker: "(1)", text: "One" },
+      { level: 1, marker: "(h)", text: "eight" },
+      { level: 1, marker: "(i)", text: "nine" },
+      { level: 2, marker: "(i)", text: "first below nine" },
+      { level: 1, text: "Provided that" },
     ]);
-    expect(
-      shape("(1) One\n(a) first\n(i) below\n(ii) below\n(b) second"),
-    ).toEqual(["0(1)", "1(a)", "2(i)", "2(ii)", "1(b)"]);
+  });
+});
+
+describe("what the voice says", () => {
+  it("speaks headings, terms and list items as sentences of their own", () => {
+    const text = `Malta is neutral (article 1).
+
+## Rights
+
+1. **To life**
+   Nobody may take it
+2. **To speak**
+   - in 1964–2026
+   - in Chapter IV
+
+## Words
+
+- **Flag**: white and red
+- **Song**: L-Innu Malti
+`;
+    expect(sayable(explanation(text, 0)).split("\n\n")).toEqual([
+      "Malta is neutral.",
+      "Rights.",
+      "To life.",
+      "Nobody may take it.",
+      "To speak.",
+      "in 1964 to 2026.",
+      "in Chapter 4.",
+      "Words.",
+      "Flag: white and red.",
+      "Song: L-Innu Malti.",
+    ]);
   });
 });
 
@@ -54,14 +85,44 @@ describe("find", () => {
     expect(first("41")).toMatch(/^Article 41:/);
     expect(first("article 96a")).toMatch(/^Article 96A:/);
   });
-  it("understands everyday words and whole questions", () => {
-    expect(first("free speech")).toMatch(/^Article 41:/);
+  it("goes to the chapter first when only a number is typed", () => {
+    expect(
+      search(entries, "4")
+        .slice(0, 2)
+        .map(({ title }) => title),
+    ).toEqual([
+      "Chapter 4: Fundamental Rights and Freedoms",
+      expect.stringMatching(/^Article 4:/),
+    ]);
+  });
+  it.each([
+    ["free speech", "Chapter 4:"],
+    ["vote", "Chapter 6:"],
+    ["president", "Chapter 5:"],
+    ["judges", "Chapter 8:"],
+    ["court", "Chapter 8:"],
+    ["money", "Chapter 9:"],
+    ["television", "Chapter 11:"],
+    ["pensions", "Chapter 10:"],
+  ])("puts chapters before articles for %s", (query, best) => {
+    const found = search(entries, query);
+    const kinds = found.map(({ path }) => path.split("/")[1]);
+    expect(found[0]?.title.startsWith(best), found[0]?.title).toBe(true);
+    expect(kinds).toContain("articles");
+    expect(kinds.lastIndexOf("chapters")).toBeLessThan(
+      kinds.indexOf("articles"),
+    );
+  });
+  it("answers a whole question with the question that comes closest", () => {
     expect(first("can the police come into my house?")).toBe(
       "Can the police search my home?",
     );
   });
   it("puts an everyday answer before the article it comes from", () => {
-    expect(first("vote")).toBe("How old must I be to vote?");
+    const titles = search(entries, "vote").map(({ title }) => title);
+    const article = titles.findIndex((title) => title.startsWith("Article"));
+    expect(titles.indexOf("How old must I be to vote?")).toBeLessThan(article);
+    expect(titles).toContain("How old must I be to vote?");
   });
   it("finds Maltese words typed without Maltese letters", () => {
     const entry = {

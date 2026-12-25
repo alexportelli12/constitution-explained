@@ -26,12 +26,10 @@ export type LawLineLevel = 0 | 1 | 2 | 3;
 
 export interface LawLine {
   level: LawLineLevel;
-  /** "(1)", "(a)", "•", or nothing. */
+  /** "(1)", "(a)", or nothing. */
   marker?: string;
   text: string;
 }
-
-export type ArticleStatus = "same" | "differs" | "outdated";
 
 export interface Article {
   id: string;
@@ -43,11 +41,20 @@ export interface Article {
   lines: LawLine[];
   html: string;
   plain: string;
-  status: ArticleStatus;
-  note?: string;
   words: string[];
   /** Articles whose text refers to this one. */
   mentionedIn: string[];
+}
+
+export interface Schedule {
+  slug: string;
+  /** "First Schedule" */
+  title: string;
+  /** The articles that use it. */
+  about: string;
+  plain: string;
+  lines: LawLine[];
+  html: string;
 }
 
 export interface Era {
@@ -79,6 +86,13 @@ export interface TimelineEntry {
   text: string;
 }
 
+/** Somebody can listen to a text: the recording, and its length. */
+export interface Voice {
+  level?: LevelId;
+  src: string;
+  seconds: number;
+}
+
 export interface OfficialCheck {
   checkedOn: string;
   source: string;
@@ -88,6 +102,7 @@ export interface OfficialCheck {
 /** Everything `scripts/build-content.ts` reads out of `content/`. */
 export interface SiteContent {
   articles: Article[];
+  schedules: Schedule[];
   explain: Record<string, Record<LevelId, string>>;
   overview: Record<LevelId, string>;
   eras: Era[];
@@ -95,4 +110,6 @@ export interface SiteContent {
   words: Word[];
   timeline: TimelineEntry[];
   check: OfficialCheck;
+  /** By the name of the text, such as "chapter-4-citizen" or "article-41". */
+  voices: Record<string, Voice>;
 }

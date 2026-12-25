@@ -8,11 +8,12 @@ import {
   Breadcrumbs,
   ChapterText,
   ChapterToc,
+  Listen,
   Picture,
   PrinterIcon,
   Sidebar,
 } from "~/components";
-import { CHAPTERS, HOME_PICTURE, LEVELS } from "~/content";
+import { CHAPTERS, HOME_PICTURE, LEVELS, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 import type { Level } from "~/models";
 
@@ -73,6 +74,13 @@ export default component$(() => {
                 <h2 id={`chapter-${chapter.id}-title`} class="mt-1 mb-6">
                   {chapter.title}
                 </h2>
+                <div class="no-print mb-9">
+                  <Listen
+                    title={chapter.title}
+                    voices={voicesOf(`chapter-${chapter.id}-${level.id}`)}
+                    picture={`chapter-${chapter.id}`}
+                  />
+                </div>
                 <ChapterText chapter={chapter.id} only={level.id} />
                 <p class="no-print mt-5">
                   <a href={`/chapters/${chapter.id}/#articles`}>

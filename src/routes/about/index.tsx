@@ -9,8 +9,6 @@ const crumbs: readonly Crumb[] = [
   { name: "About this site", path: "/about/" },
 ];
 
-const differing = ARTICLES.filter((a) => a.status !== "same");
-
 export default component$(() => (
   <div class="wrap pt-6 lg:pt-12">
     <Breadcrumbs crumbs={crumbs} />
@@ -30,8 +28,8 @@ export default component$(() => (
 
       <h2>Where the text comes from</h2>
       <p>
-        The legal text is a copy of the Constitution in English. The official
-        version is on <a href={SITE.official}>legislation.mt</a>. If the two
+        The legal text is the Constitution in English, copied from the official
+        version on <a href={SITE.official}>legislation.mt</a>. If the two
         disagree, the official one is right. The Constitution also exists in
         Maltese, and the Maltese text normally counts if the two languages
         differ (<a href="/articles/74/">article 74</a>).
@@ -41,35 +39,27 @@ export default component$(() => (
         things out. The short summary of each article follows the official text.
       </p>
 
-      <h2 id="check">How our copy compares</h2>
+      <h2 id="check">How up to date it is</h2>
       <p>
-        On {CHECKED_ON} we compared every article here with the official text,
-        which then included {CONTENT.check.amendedUpTo}.{" "}
-        {ARTICLES.length - differing.length} articles say the same thing.{" "}
-        {differing.length} do not match, and one official article is missing
-        here: article 5A, added in 2025, which says that Valletta is the capital
-        city of Malta.
-      </p>
-      <p>Each of these pages says what is different:</p>
-      <ul>
-        {differing.map((a) => (
-          <li key={a.id}>
-            <a href={`/articles/${a.id}/`}>
-              Article {a.id}: {a.heading}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>
-        The four schedules at the end of the Constitution, with the oaths and
-        the list of Commonwealth countries, are not on this site. You can read
-        them in the official text.
+        On {CHECKED_ON} we took all {ARTICLES.length} articles and the four{" "}
+        <a href="/schedules/">schedules</a> from the official text, which then
+        included {CONTENT.check.amendedUpTo}, and compared the two letter by
+        letter. A few printing mistakes were put right, and nothing else was
+        changed. Parliament can change the Constitution at any time, so look at
+        the official text for anything that matters.
       </p>
 
       <h2>The pictures</h2>
       <p>
         The pictures were drawn for this site and share one harbour, one sun and
         one set of colours. They are ideas and not records of real events.
+      </p>
+
+      <h2>The voice</h2>
+      <p>
+        The recordings behind the “Listen” buttons are made by a computer voice,
+        from the same words that you see on the page. It can get a Maltese name
+        wrong. If it does, please tell us.
       </p>
 
       <h2>Your privacy</h2>
@@ -92,7 +82,7 @@ export const head: DocumentHead = () =>
     path: "/about/",
     title: "About this site | Constitution of Malta, explained",
     description:
-      "Who made this site, where the text comes from, and which articles do not match the official Constitution of Malta. Independent, and not legal advice.",
+      "Who made this site, where the text comes from, and when it was last compared with the official Constitution of Malta. Independent, and not legal advice.",
     social: "home",
     socialAlt: HOME_PICTURE,
     crumbs,

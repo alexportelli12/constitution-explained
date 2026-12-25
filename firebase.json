@@ -107,7 +107,7 @@
         ]
       },
       {
-        "source": "/fonts/**",
+        "source": "/@(fonts|voice)/**",
         "headers": [
           {
             "key": "Cache-Control",

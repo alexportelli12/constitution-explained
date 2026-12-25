@@ -15,6 +15,7 @@
     "build.static": "vite build -c adapters/static/vite.config.ts",
     "build.types": "node node_modules/typescript-7/bin/tsc --noEmit",
     "preview": "node scripts/preview.ts",
+    "voice": "node scripts/build-content.ts && node scripts/record-voice.ts",
     "fmt": "prettier --write .",
     "fmt.check": "prettier --check .",
     "lint": "eslint .",

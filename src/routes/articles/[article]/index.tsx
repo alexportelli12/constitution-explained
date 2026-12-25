@@ -6,7 +6,6 @@ import {
 } from "@qwik.dev/router";
 import {
   Breadcrumbs,
-  CheckNotice,
   Crop,
   LawText,
   Listen,
@@ -21,6 +20,7 @@ import {
   findChapter,
   neighbours,
   SITE,
+  voicesOf,
 } from "~/content";
 import {
   CONTENTS_SCRIPT,
@@ -120,7 +120,11 @@ export default component$(() => {
             >
               {article.plain}
             </p>
-            <Listen target="plain" />
+            <Listen
+              title={`Article ${article.id}: ${article.heading}`}
+              voices={voicesOf(`article-${article.id}`)}
+              picture={`chapter-${article.chapter}`}
+            />
           </section>
 
           <div class="mt-12 grid gap-x-16 gap-y-12 xl:grid-cols-[minmax(0,1fr)_17rem]">
@@ -128,11 +132,9 @@ export default component$(() => {
               <h2 id="law-title" class="text-minor">
                 The exact words of the law
               </h2>
-              {article.status !== "same" && <CheckNotice article={article} />}
               <LawText article={article} />
               <p class="border-t border-rule pt-4 text-[0.9375rem] text-soft">
-                {article.status === "same" &&
-                  `Compared with the official text on ${CHECKED_ON}: no difference in meaning. `}
+                Copied from the official text on {CHECKED_ON}.{" "}
                 <a href={SITE.official}>
                   Read the official text on legislation.mt
                 </a>

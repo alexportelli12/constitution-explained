@@ -1,6 +1,7 @@
 import data from "../generated/content.json";
-import type { Article, SiteContent } from "../models/index.ts";
+import type { Article, SiteContent, Voice } from "../models/index.ts";
 import { CHAPTERS } from "./chapters.ts";
+import { LEVELS } from "./levels.ts";
 
 // Reason: the file is written by scripts/build-content.ts from this same type.
 export const CONTENT = data as unknown as SiteContent;
@@ -29,6 +30,20 @@ export const CHECKED_ON = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(new Date(CONTENT.check.checkedOn));
+
+/**
+ * The recording of one text, or of the same text at every level. If one level
+ * is missing there are none, or the button would read another level's words.
+ */
+export const voicesOf = (name: string): Voice[] => {
+  const one = CONTENT.voices[name];
+  if (one) return [one];
+  const voices = LEVELS.flatMap(({ id }) => {
+    const voice = CONTENT.voices[`${name}-${id}`];
+    return voice ? [{ ...voice, level: id }] : [];
+  });
+  return voices.length === LEVELS.length ? voices : [];
+};
 
 export const findChapter = (id: string) => CHAPTERS.find((c) => c.id === id);
 

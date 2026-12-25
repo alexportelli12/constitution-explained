@@ -47,33 +47,54 @@ const ALSO: Readonly<Record<string, readonly string[]>> = {
 
 /** At the start of a word: "act" finds "acts" but not "fact". */
 const starts = (word: string): RegExp =>
-  new RegExp(`(^|[^\\p{L}\\p{N}])${word}`, "u");
+  new RegExp(`(^|[^\\p{L}\\p{N}])${word}`, "gu");
 
-const points = (entry: FindEntry, number: string, forms: RegExp[]): number => {
-  const appears = (text: string) => forms.some((form) => form.test(fold(text)));
-  if (fold(entry.title).startsWith(number)) return 100;
-  if (appears(entry.title)) return 10;
-  if (appears(entry.summary)) return 4;
-  return appears(entry.text) ? 1 : 0;
+const isChapter = ({ kind }: FindEntry): boolean => kind === "Chapter";
+
+const points = (entry: FindEntry, forms: RegExp[]): number => {
+  const count = (text: string) =>
+    forms.reduce((sum, form) => sum + (text.match(form)?.length ?? 0), 0);
+  const often = count(fold(entry.text));
+  const place = count(fold(entry.title))
+    ? 10
+    : count(fold(entry.summary))
+      ? 4
+      : Math.min(often, 1);
+  // Reason: many chapters use a word like "court" somewhere. The one that is
+  // about it uses it often.
+  return isChapter(entry) ? place + Math.min(often, 20) / 10 : place;
 };
 
+/** Enough chapters to choose from, and still room for the answers below them. */
+const MAX_CHAPTERS = 3;
+
 /**
- * If some entries have every word, only those are shown. If none has, as with a
- * long question, the entries that fit best are.
+ * Chapters come first, because they explain things and are the place to start.
+ * Questions, words and articles follow. Only a number goes straight to what it
+ * names: "4" to chapter 4 and then article 4, and "article 4" to the article.
+ *
+ * If some entries have every word, only those are shown. If none has, somebody
+ * has probably asked a whole question. Then the question here that comes closest
+ * goes first, and one chapter.
  */
 export const search = (
   entries: readonly FindEntry[],
   query: string,
 ): FindEntry[] => {
   const all = fold(query).match(/[\p{L}\p{N}]+/gu) ?? [];
-  const meaningful = all.filter((word) => !SMALL_WORDS.has(word));
-  const words = (meaningful.length ? meaningful : all).map((word) => ({
-    number: `article ${word}:`,
-    forms: [stem(word), ...(ALSO[word] ?? [])].map(starts),
-  }));
+  const [, kind = "chapter|article", number] =
+    /^(?:(chapter|article) )?(\d+[a-z]*)$/.exec(all.join(" ")) ?? [];
+  const exact = new RegExp(`^(${kind}) ${number}:`);
+  const named = number
+    ? entries.filter(({ title }) => exact.test(fold(title)))
+    : [];
 
+  const meaningful = all.filter((word) => !SMALL_WORDS.has(word));
+  const words = (meaningful.length ? meaningful : all).map((word) =>
+    [stem(word), ...(ALSO[word] ?? [])].map(starts),
+  );
   const scored = entries.map((entry) => {
-    const each = words.map((word) => points(entry, word.number, word.forms));
+    const each = words.map((forms) => points(entry, forms));
     // Reason: an answer in everyday words helps more people than the article
     // it comes from, so it goes first when both fit about equally well.
     const everyday = entry.kind === "Question" ? 1.2 : 1;
@@ -84,9 +105,23 @@ export const search = (
     };
   });
   const complete = scored.filter(({ found }) => found === words.length);
-  return (complete.length ? complete : scored)
-    .filter(({ found }) => found > 0)
+  const fitting = (complete.length ? complete : scored)
+    .filter(({ found, entry }) => found > 0 && !named.includes(entry))
     .sort((a, b) => b.score - a.score)
-    .slice(0, complete.length ? 30 : 8)
     .map(({ entry }) => entry);
+  const chapters = fitting.filter(isChapter);
+  const others = fitting.filter((entry) => !isChapter(entry));
+  if (complete.length) {
+    return [...named, ...chapters.slice(0, MAX_CHAPTERS), ...others].slice(
+      0,
+      30,
+    );
+  }
+  const closest = others.filter(({ kind }) => kind === "Question").slice(0, 1);
+  return [
+    ...named,
+    ...closest,
+    ...chapters.slice(0, 1),
+    ...others.filter((entry) => !closest.includes(entry)).slice(0, 6),
+  ];
 };

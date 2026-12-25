@@ -10,24 +10,25 @@ The site is a reader, not a poster. It behaves like a good reference work: the c
 
 ## Pages
 
-| Route               | Content comes from                                                          |
-| ------------------- | --------------------------------------------------------------------------- |
-| `/`                 | A bit of everything                                                         |
-| `/overview/`        | `content/overview/`                                                         |
-| `/chapters/`        | `src/content/chapters.ts`                                                   |
-| `/chapters/[id]/`   | `content/explain/` and `content/plain-words.json`                           |
-| `/articles/[n]/`    | `content/legal/`, `content/plain-words.json`, `content/official-check.json` |
-| `/questions/`       | `content/questions.json`                                                    |
-| `/words/`           | `content/words.json`                                                        |
-| `/history/`         | `content/history/`, `content/timeline.json`                                 |
-| `/for/[level]/`     | `content/explain/`                                                          |
-| `/find/`, `/about/` | The pages themselves                                                        |
+| Route               | Content comes from                                       |
+| ------------------- | -------------------------------------------------------- |
+| `/`                 | A bit of everything                                      |
+| `/overview/`        | `content/overview/`                                      |
+| `/chapters/`        | `src/content/chapters.ts`                                |
+| `/chapters/[id]/`   | `content/explain/` and `content/plain-words.json`        |
+| `/articles/[n]/`    | `content/legal/`, `content/plain-words.json`             |
+| `/schedules/`       | `content/legal/schedules.md`, `content/plain-words.json` |
+| `/questions/`       | `content/questions.json`                                 |
+| `/words/`           | `content/words.json`                                     |
+| `/history/`         | `content/history/`, `content/timeline.json`              |
+| `/for/[level]/`     | `content/explain/`                                       |
+| `/find/`, `/about/` | The pages themselves                                     |
 
 Addresses of the old site still work, including `?level=5-year-old`, `10-year-old`, `15-year-old` and `citizen`. Repealed articles (25 to 28, 30 and 31) have one line each, so they stay on the page of chapter 3 and their addresses redirect there.
 
 ## How a build works
 
-1. `scripts/build-content.ts` reads `content/` and writes `src/generated/content.json`. `src/lib/law.ts` turns three numbering styles in the legal files into one list of lines, without adding or dropping a character.
+1. `scripts/build-content.ts` reads `content/` and writes `src/generated/content.json`. `src/lib/law.ts` turns the legal files into lines with their level, without adding or dropping a character. `scripts/explanation.ts` gives every explanation its shape (parts with a drawing, tables of terms, dates, steps, boxes), and it is the only place where Markdown becomes HTML.
 2. `scripts/build-assets.ts` draws `art/` into `public/art/` and copies the fonts.
 3. Vite builds the client, and Qwik writes each page as HTML.
 4. `scripts/finish-build.ts` adds what is not a page: Markdown copies, `llms.txt`, the search list, the sitemap, `robots.txt`, the web manifest, the social cards and `404.html`.
@@ -82,13 +83,19 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 **Layout.** Reading pages use `.shell`: contents on the left, text on the right. On narrow screens the same contents open from a button. Lists are rows with a hairline between them. Boxes are kept for things that are not part of the running text.
 
+## The voice
+
+One storyteller's voice (Gemini 3.8 Flash TTS, "Algieba") reads the overview, the chapters and the history at four levels, and the meaning of each article. It was chosen from six recordings of the same text by three blind comparisons with an audio model. The recordings are in Git because a build must not need a paid key. `content/voice/voices.json` holds a hash of the words of each one, and a text whose words have changed loses its Listen button until it is recorded again.
+
 ## Tests
 
 `npm test` reads `dist/`, so build first. The tests check that:
 
 - every letter and digit of the legal text is on the pages and in the Markdown copies;
 - every line of every explanation is there at its level;
-- the articles that differ from the official text all say so;
+- the four schedules are complete;
+- chapters come before articles in the search;
+- the voice speaks headings and list items as sentences, and leaves out article references;
 - no link, picture or anchor leads nowhere, and every page can be reached from the home page;
 - the sitemap lists exactly the pages, each with its own title, description, address and card;
 - structured data says the same as the page;
@@ -97,6 +104,4 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 
 ## Next
 
-- Replace the legal text with the current official one, then clear `content/official-check.json`.
-- Add article 5A (Valletta, 2025) and the four schedules.
 - A Maltese version. The official Maltese text is the one that normally counts.

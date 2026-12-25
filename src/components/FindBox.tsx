@@ -16,6 +16,18 @@ interface FindBoxProps {
 
 const START: readonly Omit<FindEntry, "text">[] = [
   {
+    path: "/chapters/4/",
+    title: "Chapter 4: Fundamental Rights and Freedoms",
+    kind: "Chapter",
+    summary: "",
+  },
+  {
+    path: "/chapters/6/",
+    title: "Chapter 6: Parliament",
+    kind: "Chapter",
+    summary: "",
+  },
+  {
     path: "/questions/#can-the-police-search-my-home",
     title: "Can the police search my home?",
     kind: "Question",
@@ -27,19 +39,13 @@ const START: readonly Omit<FindEntry, "text">[] = [
     kind: "Question",
     summary: "",
   },
-  {
-    path: "/chapters/4/",
-    title: "Your rights",
-    kind: "Chapter 4",
-    summary: "",
-  },
-  {
-    path: "/articles/41/",
-    title: "Freedom of expression",
-    kind: "Article 41",
-    summary: "",
-  },
 ];
+
+/** A chapter is found faster by its picture than by its number. */
+const pictureOf = (path: string): string | undefined => {
+  const id = /^\/chapters\/(\w+)\/$/.exec(path)?.[1];
+  return id && `/art/chapter-${id}.svg`;
+};
 
 export const FindBox = component$<FindBoxProps>(({ id, window: inWindow }) => {
   const query = useSignal("");
@@ -139,17 +145,30 @@ export const FindBox = component$<FindBoxProps>(({ id, window: inWindow }) => {
               <a
                 href={entry.path}
                 data-result
-                class="plain-link block rounded-xl px-3 py-2.5 hover:bg-wash focus-visible:bg-wash"
+                class="plain-link flex items-center gap-4 rounded-xl px-3 py-2.5 hover:bg-wash focus-visible:bg-wash"
               >
-                <span class="flex items-baseline justify-between gap-4">
-                  <strong class="plain-title">{entry.title}</strong>
-                  <span class="label shrink-0">{entry.kind}</span>
-                </span>
-                {entry.summary && (
-                  <span class="line-clamp-2 text-[0.9375rem] leading-normal">
-                    {entry.summary}
-                  </span>
+                {pictureOf(entry.path) && (
+                  <img
+                    src={pictureOf(entry.path)}
+                    alt=""
+                    width={78}
+                    height={52}
+                    class="shrink-0 rounded-lg"
+                  />
                 )}
+                <span class="min-w-0 grow">
+                  <span class="flex items-baseline justify-between gap-4">
+                    <strong class="plain-title">{entry.title}</strong>
+                    {entry.kind !== "Chapter" && (
+                      <span class="label shrink-0">{entry.kind}</span>
+                    )}
+                  </span>
+                  {entry.summary && (
+                    <span class="line-clamp-2 text-[0.9375rem] leading-normal">
+                      {entry.summary}
+                    </span>
+                  )}
+                </span>
               </a>
             </li>
           ))}

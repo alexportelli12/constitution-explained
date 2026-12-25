@@ -36,12 +36,12 @@ const print = (
   c: string = blue,
 ): string =>
   repeat(n, (i) => rect(x, y + 13 * i, i === n - 1 ? w * 0.7 : w, 4, c));
-const book = (c: string, w = 225): string =>
+export const book = (c: string, w = 225): string =>
   path(`M${w} 0H19Q-2 0 0 21Q0 41 19 41H${w}Z`, c) +
   path(`M${w - 3} 7H25Q7 7 9 21Q9 34 25 34H${w - 3}Z`, light) +
   rect(29, 15, w - 32, 3, stone) +
   rect(18, 23, w - 21, 3, stone);
-const spread =
+export const spread =
   path(
     "M0 39Q68 23 173 60Q277 18 347 39V190Q250 165 174 207Q62 166 0 190Z",
     ink,
@@ -94,7 +94,7 @@ const globe =
     gold,
     5,
   );
-const passport =
+export const passport =
   path(
     "M0 19Q0 0 20 0H156Q171 0 171 18V218Q171 233 153 233H18Q0 233 0 215Z",
     ink,
@@ -107,7 +107,7 @@ const passport =
   rect(10, 2, 6, 214, "#ad2c2d") +
   group(87, 98, 1, globe) +
   rect(48, 175, 79, 7, gold);
-const speaker =
+export const speaker =
   path("M-12 33H32L21 130L-13 128Z", ink) +
   path("M-48 -31H11V31H-48Q-70 3 -48 -31Z", sea) +
   path("M-32 -44H45Q155 -81 195 -115V115Q132 72 45 44H-32Z", red) +
@@ -116,14 +116,14 @@ const speaker =
   path("M195 -117C243 -117 243 117 195 117C146 117 146 -117 195 -117", gold) +
   path("M199 -94C231 -94 231 94 199 94C168 94 168 -94 199 -94", ink) +
   line("M260 -59l40 -24M266 0h52M260 59l40 24", red, 10);
-const pen =
+export const pen =
   path(
     "M0 0L-27 -57L-19 -100L-29 -121L-18 -117Q-23 -228 0 -270Q33 -218 21 -163L10 -142L22 -148Q29 -67 0 0Z",
     sea,
   ) +
   path("M0 0L-27 -57L-19 -100L-29 -121L-18 -117Q-23 -228 0 -270Z", jade) +
   line("M0 -220V22", ink, 5);
-const paper =
+export const paper =
   path("M0 0H208Q191 101 211 214H9Q-14 145 0 0", stone) +
   path("M11 0H222Q202 101 221 209H18Q-3 145 11 0", light) +
   rect(40, 22, 106, 10, ink) +
@@ -132,7 +132,7 @@ const paper =
   path("M155 174L142 237L166 219L182 235L194 170Z", red) +
   dot(175, 168, 31, shade) +
   dot(175, 168, 23, gold);
-const ballot =
+export const ballot =
   rect(0, 106, 243, 156, blue) +
   rect(188, 106, 55, 156, ink) +
   rect(-7, 100, 258, 23, sea) +
@@ -147,11 +147,11 @@ const ballot =
     (i) =>
       rect(70, 160 + 21 * i, 10, 10, red) + rect(87, 162 + 21 * i, 32, 5, blue),
   );
-const chair =
+export const chair =
   path("M0 152V28Q0 0 26 0H82Q108 0 108 28V152Z", ink) +
   rect(10, 30, 87, 104, blue) +
   rect(45, 133, 18, 65, ink);
-const table =
+export const table =
   path("M0 0H315L394 79V102H-79V79Z", shade) +
   path("M0 0H315L394 79H-79Z", stone) +
   rect(-65, 102, 445, 55, ink) +
@@ -162,7 +162,7 @@ const table =
       line(`M${i * 122 + 25} 45v-56l-13 -16`, ink, 5) +
       dot(i * 122 + 12, -27, 7, red),
   );
-const court =
+export const court =
   rect(0, 0, 324, 155, shade) +
   rect(16, 25, 292, 127, ink) +
   repeat(6, (i) =>
@@ -186,7 +186,7 @@ const court =
   repeat(3, (i) =>
     rect(-14 - i * 12, 147 + i * 14, 352 + i * 24, 14, i === 1 ? shade : stone),
   );
-const coins = (n: number): string =>
+export const coins = (n: number): string =>
   repeat(n, (i) =>
     group(
       0,
@@ -198,14 +198,14 @@ const coins = (n: number): string =>
         rect(0, -3, 113, 5, stone),
     ),
   );
-const folder = (c: string): string =>
+export const folder = (c: string): string =>
   path("M-6 175V0H92L123 25H249V175Z", c) +
   rect(3, 34, 237, 135, light) +
   print(15, 48, 3, 166) +
   path("M-7 176L-36 60H66L92 78H223L249 176", c) +
   rect(18, 100, 87, 39, stone) +
   rect(29, 114, 64, 8, ink);
-const radio =
+export const radio =
   line("M60 7L258 -121", ink, 6) +
   dot(258, -121, 8, red) +
   line("M53 8V-24H219V8", sea, 13) +
@@ -218,14 +218,14 @@ const radio =
   dot(220, 111, 46, ink) +
   dot(220, 111, 34, stone) +
   line("M220 111l18 -24", ink, 6);
-const fort =
+export const fort =
   path("M0 238L29 37H194L236 238Z", shade) +
   path("M0 238L29 37H137L128 238Z", stone) +
   rect(19, 24, 186, 22, light) +
   repeat(5, (i) => rect(20 + i * 40, 0, 24, 32, stone)) +
   repeat(3, (i) => rect(46 + i * 31, 80, 10, 34, ink)) +
   path("M56 238V170A21 21 0 0 1 98 170V238", ink);
-const ship =
+export const ship =
   path("M0 0H295L250 48H57Z", ink) +
   path("M15 12H275L264 24H30Z", red) +
   line("M152 0V-238M60 0V-162M230 0V-162", ink, 6) +
@@ -250,7 +250,7 @@ const firework = (c: string): string =>
       (i * 360) / 14,
     ),
   );
-const hourglass =
+export const hourglass =
   path(
     "M0 0H130Q129 69 77 103Q130 153 130 210H0Q0 151 54 103Q0 65 0 0",
     light,

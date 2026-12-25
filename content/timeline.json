@@ -1,6 +1,14 @@
 [
-  { "year": "1530", "era": 0, "text": "The Knights of St John arrive." },
-  { "year": "1800", "era": 0, "text": "Malta comes under British protection." },
+  {
+    "year": "1530",
+    "era": 0,
+    "text": "The Knights of St John arrive."
+  },
+  {
+    "year": "1800",
+    "era": 0,
+    "text": "Malta comes under British protection."
+  },
   {
     "year": "1814",
     "era": 0,
@@ -31,8 +39,16 @@
     "era": 1,
     "text": "A new constitution gives Malta its own parliament for local affairs. Joseph Howard is the first Prime Minister."
   },
-  { "year": "1933", "era": 1, "text": "Britain withdraws the constitution." },
-  { "year": "1942", "era": 1, "text": "Malta is awarded the George Cross." },
+  {
+    "year": "1933",
+    "era": 1,
+    "text": "Britain withdraws the constitution."
+  },
+  {
+    "year": "1942",
+    "era": 1,
+    "text": "Malta is awarded the George Cross."
+  },
   {
     "year": "1947",
     "era": 1,
@@ -56,15 +72,23 @@
   {
     "year": "1987",
     "era": 4,
-    "text": "Extra seats can now go to a party that wins most votes but not most seats."
+    "text": "Neutrality is written into article 1. Extra seats can now go to a party that wins most votes but not most seats."
   },
   {
     "year": "1991",
     "era": 4,
     "text": "Equal rights for men and women are strengthened in articles 14 and 45."
   },
-  { "year": "2001", "era": 4, "text": "Local Councils get their own chapter." },
-  { "year": "2004", "era": 4, "text": "Malta joins the European Union." },
+  {
+    "year": "2001",
+    "era": 4,
+    "text": "Local Councils get their own chapter."
+  },
+  {
+    "year": "2004",
+    "era": 4,
+    "text": "Malta joins the European Union."
+  },
   {
     "year": "2014",
     "era": 4,
@@ -89,5 +113,10 @@
     "year": "2025",
     "era": 4,
     "text": "Valletta is named as the capital city in a new article 5A, and the anthem gets its own day."
+  },
+  {
+    "year": "2026",
+    "era": 4,
+    "text": "Disability is added to the protection against discrimination."
   }
 ]

@@ -10,7 +10,7 @@ export const LevelText = component$<{ html: Record<LevelId, string> }>(
         <div
           key={level.id}
           data-level={level.id}
-          class="prose measure"
+          class="prose"
           dangerouslySetInnerHTML={html[level.id]}
         />
       ))}

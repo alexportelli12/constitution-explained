@@ -33,5 +33,6 @@ export const VOICES: Readonly<Record<LevelId, string>> = {
   "10-year-old": "Right to speak freely and believe in your religion",
   "15-year-old":
     "Freedom of expression — you can speak, write, and share ideas",
-  citizen: "Freedom of expression and the press",
+  citizen:
+    "you may hold opinions and share ideas and information without interference",
 };

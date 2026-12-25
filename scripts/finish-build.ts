@@ -1,6 +1,7 @@
 /** Everything in `dist/` that is not a page: run after the pages are built. */
 import fs from "node:fs";
 import path from "node:path";
+import { chapterLines } from "../src/content/by-level.ts";
 import { CHAPTERS } from "../src/content/chapters.ts";
 import { ERAS } from "../src/content/eras.ts";
 import { LEVELS } from "../src/content/levels.ts";
@@ -14,6 +15,7 @@ import {
   llmsTxt,
   overviewMarkdown,
   questionsMarkdown,
+  schedulesMarkdown,
   wordsMarkdown,
 } from "./markdown.ts";
 import { cardPainter, unpackFont } from "./social.ts";
@@ -49,6 +51,7 @@ const guides = {
   "history.md": historyMarkdown(content),
   "questions.md": questionsMarkdown(content),
   "words.md": wordsMarkdown(content),
+  "schedules.md": schedulesMarkdown(content),
 };
 for (const [file, text] of Object.entries(guides)) write(file, text);
 write("llms.txt", llmsTxt(content));
@@ -58,6 +61,7 @@ write(
     llmsTxt(content).split("\n## Guides")[0],
     guides["overview.md"],
     ...CHAPTERS.map((c) => chapterMarkdown(c, content)),
+    guides["schedules.md"],
     guides["questions.md"],
     guides["words.md"],
     guides["history.md"],
@@ -65,7 +69,21 @@ write(
 );
 
 // Search index.
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[#\w]+;/g, " ")
+    .replace(/\s+/g, " ");
 const entries: FindEntry[] = [
+  ...CHAPTERS.map((c) => ({
+    kind: "Chapter",
+    title: `Chapter ${c.id}: ${c.title}`,
+    path: `/chapters/${c.id}/`,
+    summary: c.summary,
+    text: LEVELS.map(({ id }) =>
+      plainText(`${chapterLines(c)[id]} ${content.explain[c.id]?.[id] ?? ""}`),
+    ).join(" "),
+  })),
   ...articles.map((a) => ({
     kind: `Chapter ${a.chapter}`,
     title: `Article ${a.id}: ${a.heading}`,
@@ -87,12 +105,12 @@ const entries: FindEntry[] = [
     summary: w.meaning,
     text: "",
   })),
-  ...CHAPTERS.map((c) => ({
-    kind: "Chapter",
-    title: `Chapter ${c.id}: ${c.title}`,
-    path: `/chapters/${c.id}/`,
-    summary: c.summary,
-    text: "",
+  ...content.schedules.map((schedule) => ({
+    kind: "Schedule",
+    title: schedule.title,
+    path: `/schedules/#${schedule.slug}`,
+    summary: schedule.plain,
+    text: schedule.lines.map((l) => l.text).join(" "),
   })),
 ];
 write("find.json", JSON.stringify(entries));
@@ -107,6 +125,7 @@ const pages: { path: string; pictures?: string[] }[] = [
     pictures: [`chapter-${c.id}`],
   })),
   ...articles.map((a) => ({ path: `/articles/${a.id}/` })),
+  { path: "/schedules/" },
   { path: "/questions/" },
   { path: "/words/" },
   { path: "/history/", pictures: content.eras.map((era) => era.slug) },

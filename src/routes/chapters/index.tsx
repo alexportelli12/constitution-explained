@@ -70,7 +70,8 @@ export default component$(() => (
     ))}
     <p class="mt-20 border-t border-rule pt-5 text-[0.9375rem]">
       Looking for the exact words of the law? They are in the{" "}
-      <a href="/find/">list of all articles</a>.
+      <a href="/find/">list of all articles</a>. The oaths and lists at the end
+      of the Constitution are in its <a href="/schedules/">four schedules</a>.
     </p>
   </div>
 ));

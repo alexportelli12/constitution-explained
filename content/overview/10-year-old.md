@@ -11,11 +11,11 @@ The Constitution is Malta’s super important instruction manual. It tells us ho
 
 ## What makes Malta special?
 
-- Malta has its own **voting system** where people rank their favorite candidates
-- Malta is a **neutral country** — we don’t join wars
+- Malta has its own **voting system** where people rank their favourite candidates
+- Malta is a **neutral country** — we don’t join military alliances
 - **Catholicism** is our official religion, but everyone can believe what they want
 
-## Why it matters:
+## Why it matters
 
 - It helps protect everyone’s rights
 - It makes sure leaders don’t break the rules

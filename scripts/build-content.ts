@@ -4,7 +4,6 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { marked } from "marked";
 import { CHAPTERS } from "../src/content/chapters.ts";
 import { ERAS } from "../src/content/eras.ts";
 import { LEVELS } from "../src/content/levels.ts";
@@ -12,16 +11,19 @@ import { escapeHtml, linkArticles } from "../src/lib/links.ts";
 import { parseLaw, splitArticles } from "../src/lib/law.ts";
 import type {
   Article,
-  ArticleStatus,
   LawLine,
   LevelId,
   OfficialCheck,
   Question,
+  Schedule,
   SiteContent,
   TimelineEntry,
   Word,
 } from "../src/models/index.ts";
 import { slugify } from "../src/lib/slug.ts";
+import { explanation as explain } from "./explanation.ts";
+import { readings } from "./spoken.ts";
+import { hashOf, readVoices } from "./voices.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file: string) =>
@@ -29,11 +31,6 @@ const read = (file: string) =>
 const readJson = <T>(file: string): T => JSON.parse(read(file)) as T;
 
 const plainWords = readJson<Record<string, string>>("plain-words.json");
-const check = readJson<
-  OfficialCheck & {
-    articles: Record<string, { status: ArticleStatus; note: string }>;
-  }
->("official-check.json");
 const sourceWords =
   readJson<(Omit<Word, "slug"> & { match: string[] })[]>("words.json");
 const words = sourceWords.map((w) => ({ ...w, slug: slugify(w.word) }));
@@ -61,24 +58,13 @@ const lawHtml = (lines: LawLine[], id: string): string =>
   lines
     .map(({ level, marker, text }) => {
       const body = linkArticles(escapeHtml(text), articlePath(id));
-      const lead = marker
-        ? `<span class="law-mark${marker === "•" ? " law-bullet" : ""}">${marker}</span> `
-        : "";
+      const lead = marker ? `<span class="law-mark">${marker}</span> ` : "";
       return `<p class="law-${level}">${lead}${body}</p>`;
     })
     .join("");
 
-/** The page has its own heading, so the first one in the file is left out. */
-const explanation = (markdown: string, shift: number): string => {
-  const body = markdown.replace(/^#\s+.*\n/, "").replace(/^---$/gm, "");
-  const html = marked.parse(body, { async: false });
-  const shifted = html.replace(
-    /<(\/?)h([1-6])>/g,
-    (_match: string, slash: string, level: string) =>
-      `<${slash}h${Math.min(6, Number(level) + shift)}>`,
-  );
-  return linkArticles(shifted, articlePath());
-};
+const explanation = (...args: Parameters<typeof explain>): string =>
+  linkArticles(explain(...args), articlePath());
 
 const byLevel = (
   render: (level: LevelId) => string,
@@ -91,7 +77,6 @@ const byLevel = (
 
 const articles = rawArticles.map(({ body, ...article }): Article => {
   const lines = parseLaw(body);
-  const verdict = check.articles[article.id];
   const plain = plainWords[article.id];
   if (!plain && !article.repealed) {
     throw new Error(`Article ${article.id} has no plain-words summary.`);
@@ -101,8 +86,6 @@ const articles = rawArticles.map(({ body, ...article }): Article => {
     lines,
     html: lawHtml(lines, article.id),
     plain: plain ?? body,
-    status: verdict?.status ?? "same",
-    ...(verdict ? { note: verdict.note } : {}),
     words: words
       .filter((w) => w.match.some((m) => new RegExp(`\\b${m}\\b`).test(body)))
       .map((w) => w.slug),
@@ -128,13 +111,34 @@ const historySections = (level: LevelId): Map<string, string> => {
 };
 const history = new Map(LEVELS.map((l) => [l.id, historySections(l.id)]));
 
+/** "### First Schedule - Article 47(7)" and the lines below it. */
+const schedules = read("legal/schedules.md")
+  .split(/^### /m)
+  .slice(1)
+  .map((section, i): Schedule => {
+    const [heading = "", ...body] = section.split("\n");
+    const [title = "", about = ""] = heading.split(" - ");
+    const plain = plainWords[`schedule-${i + 1}`];
+    if (!plain) throw new Error(`${title} has no plain-words summary.`);
+    const lines = parseLaw(body.join("\n"));
+    return {
+      slug: slugify(title),
+      title,
+      about,
+      plain,
+      lines,
+      html: lawHtml(lines, ""),
+    };
+  });
+
 const content: SiteContent = {
   articles,
+  schedules,
   explain: Object.fromEntries(
     CHAPTERS.map((chapter) => [
       chapter.id,
       byLevel((level) =>
-        explanation(read(`explain/${level}/${chapter.id}.md`), 1),
+        explanation(read(`explain/${level}/${chapter.id}.md`), 1, chapter.id),
       ),
     ]),
   ),
@@ -155,12 +159,27 @@ const content: SiteContent = {
     articles: where,
   })),
   timeline: readJson<TimelineEntry[]>("timeline.json"),
-  check: {
-    checkedOn: check.checkedOn,
-    source: check.source,
-    amendedUpTo: check.amendedUpTo,
-  },
+  check: readJson<OfficialCheck>("official-check.json"),
+  voices: {},
 };
+
+// A recording is only offered while it says what the page says.
+const recorded = readVoices();
+const silent: string[] = [];
+for (const { id, text } of readings(content)) {
+  const voice = recorded[id];
+  if (voice?.hash === hashOf(text)) {
+    content.voices[id] = {
+      src: `/voice/${id}.mp3?v=${voice.hash}`,
+      seconds: voice.seconds,
+    };
+  } else silent.push(id);
+}
+if (silent.length) {
+  console.warn(
+    `content: ${silent.length} new or changed texts cannot be heard until you run "npm run voice": ${silent.join(", ")}`,
+  );
+}
 
 const out = path.join(root, "src/generated");
 fs.mkdirSync(out, { recursive: true });

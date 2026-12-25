@@ -76,7 +76,6 @@
   --color-link: light-dark(#0a696e, #72d0cb);
   --color-mark: light-dark(#df4033, #ff7a6b);
   --color-note: light-dark(#fff7e3, #2b2715);
-  --color-note-rule: light-dark(#f0c869, #8a6a1e);
   --color-sky: light-dark(#dbf5f4, #0f2a42);
   --color-sea: light-dark(#0da6aa, #10495f);
   --color-deep: #082238;
@@ -863,7 +862,8 @@
     margin-inline-start: -2.15rem;
   }
   /* A one-paragraph article has no numbers to hang. */
-  .law-plain p {
+  .law-plain p,
+  .law-plain:not(:has(.law-0)) p {
     padding-inline-start: 0;
   }
   @media (width < 40rem) {
@@ -892,59 +892,267 @@
     }
   }
 
-  /* Text that comes from Markdown. */
-  .prose > * + * {
+  /* The player: at the bottom of the screen, wherever the reader scrolls. */
+  .player:popover-open {
+    position: fixed;
+    inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: min(34rem, 100vw - 1.5rem);
+    margin-inline: auto;
+    padding: 0.75rem 0.5rem 0.75rem 0.875rem;
+    color: var(--color-body);
+    background: color-mix(in srgb, var(--color-ground) 94%, transparent);
+    backdrop-filter: blur(1rem);
+    border: 1px solid var(--color-rule);
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 3rem rgb(8 34 56 / 0.22);
+  }
+  .player-button {
+    flex: none;
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  /* Text that comes from Markdown: see scripts/explanation.ts for what gives
+     each part its shape. */
+  .prose {
+    max-width: 45rem;
+    /* Reason: the same text also stands in narrow columns on wide screens. */
+    container-type: inline-size;
+  }
+  .prose > * + *,
+  .prose section > * + * {
     margin-top: 1em;
   }
-  .prose h2 {
-    font-size: 1.4375rem;
+  .prose > h2 {
     margin-top: 2em;
-  }
-  .prose h3 {
-    font-size: 1.25rem;
-    margin-top: 1.9em;
-  }
-  .prose h4,
-  .prose h5,
-  .prose h6 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    margin-top: 1.6em;
-  }
-  .prose :is(h2, h3, h4) + * {
-    margin-top: 0.6em;
   }
   .prose > :first-child {
     margin-top: 0;
   }
-  .prose ul,
-  .prose ol {
-    padding-inline-start: 1.25rem;
-    list-style: disc;
+  .opening {
+    font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+    text-wrap: pretty;
   }
-  .prose ol {
-    list-style: decimal;
+  .prose .part {
+    --spot: 3.5rem;
+    position: relative;
+    margin-top: 3rem;
   }
-  .prose li {
-    padding-inline-start: 0.25rem;
+  .prose .part:first-child {
+    margin-top: 0;
   }
-  .prose li + li,
-  .prose li > :is(ul, ol) {
-    margin-top: 0.4em;
+  .spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--spot);
+    height: var(--spot);
   }
-  .prose li::marker {
+  .prose :is(h2, h3) {
+    font-size: 1.4375rem;
+  }
+  .prose :is(h4, h5) {
+    margin-top: 1.6em;
+    font-size: 1.125rem;
+  }
+  .spot + * {
+    display: grid;
+    align-content: center;
+    min-height: var(--spot);
+    padding-inline-start: calc(var(--spot) + 1rem);
+    margin-top: 0 !important;
+  }
+  .part > :is(h2, h3, h4) + * {
+    margin-top: 0.5em;
+  }
+  .part > .spot + * + * {
+    margin-top: 0.9em;
+  }
+  @container (width >= 34rem) {
+    .prose .part {
+      --spot: 5.5rem;
+      padding-inline-start: 7.25rem;
+      min-height: var(--spot);
+      margin-top: 3.75rem;
+    }
+    .spot + * {
+      display: block;
+      min-height: 0;
+      padding: 0.15em 0 0;
+    }
+    .part > .spot + * + * {
+      margin-top: 0.5em;
+    }
+  }
+  .cite {
+    font-size: 0.875em;
     color: var(--color-soft);
   }
-  /* Reason: the explanations put most list items in bold, and a page of bold
-     stresses nothing. In lists and headings the words speak for themselves. */
-  .prose li strong,
-  .prose :is(h2, h3, h4) strong {
-    font-weight: inherit;
+  .cite a {
+    color: inherit;
   }
-  .prose blockquote {
+
+  .prose li > :is(ul, ol) {
+    margin-top: 0.6em;
+  }
+  .points {
+    display: grid;
+    gap: 0.6em 2rem;
+  }
+  .points > li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  .points > li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0.125rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-sun);
+    box-shadow: 0 0 0 0.2rem
+      color-mix(in srgb, var(--color-sun) 28%, transparent);
+  }
+  @container (width >= 43rem) {
+    .points-short {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* A word and what it means, side by side so the words can be scanned. */
+  .terms > li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .terms > li:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .terms > li > span::first-letter {
+    text-transform: uppercase;
+  }
+  .terms > li > strong {
+    line-height: 1.4;
+  }
+  @container (width >= 34rem) {
+    .terms > li {
+      grid-template-columns: 9.5rem 1fr;
+      align-items: baseline;
+    }
+  }
+  .dates > li {
+    position: relative;
+    grid-template-columns: 4.25rem 1fr;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 0 1.1rem;
+    border: 0 !important;
+  }
+  .dates > li:last-child {
+    padding-bottom: 0;
+  }
+  .dates > li > strong {
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+  }
+  .dates > li > span {
+    position: relative;
     padding-inline-start: 1.25rem;
-    border-inline-start: 2px solid var(--color-rule);
+  }
+  .dates > li::before {
+    content: "";
+    position: absolute;
+    top: 0.75em;
+    bottom: -0.75em;
+    left: 5.45rem;
+    width: 2px;
+    background: var(--color-rule);
+  }
+  .dates > li:last-child::before {
+    display: none;
+  }
+  .dates > li::after {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 5.2rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--color-mark);
+    outline: 3px solid var(--color-ground);
+  }
+
+  .steps {
+    counter-reset: step;
+    display: grid;
+    gap: 1rem;
+  }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    min-height: 2rem;
+    padding: 0.15rem 0 0 3rem;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ground);
+    background: var(--color-ink);
+    border-radius: 50%;
+  }
+  .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.35rem;
+    bottom: -0.65rem;
+    left: calc(1rem - 1px);
+    width: 2px;
+    background: var(--color-rule);
+  }
+
+  .prose blockquote {
+    margin-top: 1.5em;
+    padding: 1.1rem 1.4rem;
+    border-radius: var(--radius-frame);
+    background: var(--color-sky);
+  }
+  .prose blockquote strong:first-child {
+    letter-spacing: -0.01em;
+  }
+  .prose .part-special {
+    padding: 1.4rem;
+    border-radius: 1.5rem;
+    background: var(--color-sky);
+    @container (width >= 34rem) {
+      padding: 1.75rem 2rem 1.9rem 8.75rem;
+    }
+  }
+  .part-special .spot {
+    top: 1.4rem;
+    left: 1.4rem;
+    @container (width >= 34rem) {
+      top: 1.75rem;
+      left: 1.75rem;
+    }
   }
 
   /* Reading levels: all four texts are in the page, and the chosen one shows.
@@ -1133,6 +1341,9 @@
   #search li {
     animation: settle 0.5s var(--ease-settle) backwards;
     animation-delay: calc(min(sibling-index(), 10) * 25ms);
+  }
+  .player {
+    animation: near 0.6s var(--ease-settle);
   }
   .speaking {
     animation: speak 1.6s ease-out infinite;

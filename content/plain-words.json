@@ -2,7 +2,7 @@
   "1": "Malta is a democratic republic, built on work and on respect for people's basic rights. It is also neutral: it stays out of military alliances, and no foreign army may keep a base here.",
   "2": "The religion of Malta is Roman Catholicism. The Church has the right and the duty to teach which principles are right and wrong, and State schools must offer Catholic teaching. Article 40 lets you object to religious lessons.",
   "3": "The flag has two equal stripes, white next to the pole and red on the other side. In the corner of the white stripe is the George Cross, edged in red, which King George VI awarded to Malta on 15 April 1942.",
-  "4": "Malta's national anthem is L-Innu Malti.",
+  "4": "Malta's national anthem is L-Innu Malti, and 27 December is its own day.",
   "5": "Maltese is the national language. Maltese and English are both official, so you can write to the Administration in either one and get your answer in that language. The courts work in Maltese, though Parliament can allow English in some cases.",
   "6": "The Constitution comes first. If another law clashes with it, the Constitution wins and the clashing part of the other law has no effect.",
   "7": "The State recognises that every citizen has a right to work, and must encourage the conditions that make this possible.",
@@ -112,7 +112,7 @@
   "105": "Parliament can set up a fund for urgent needs that nobody could foresee. Anything spent from it must be put before Parliament as soon as possible.",
   "106": "What the State owes, and the interest on it, is paid from the Consolidated Fund and Malta's other public funds.",
   "107": "The pay of the President, judges, magistrates and some others comes straight from the Consolidated Fund. It cannot be cut while they are in office, which helps them to act without fear.",
-  "108": "The Auditor General checks the accounts of every government department each year and reports to the House. Two-thirds of the House must support the appointment, and nobody may tell the Auditor General what to do.",
+  "108": "The Auditor General checks the accounts of every government department each year and reports to the House. Two-thirds of the House must support the appointment, and nobody may tell the Auditor General what to do. If the House cannot agree on a new one in time, the one in office stays.",
   "109": "The Public Service Commission watches over jobs in the public service. Its members are appointed after the Leader of the Opposition has been consulted. Politicians and public officers cannot be members.",
   "110": "Public officers are appointed, disciplined and removed by the Prime Minister, who must act on the recommendation of the Public Service Commission. People recruited from outside must be chosen by public exam, or through an employment service that does not look at political opinion.",
   "111": "Ambassadors and High Commissioners are appointed by the President on the Prime Minister's advice. If the person comes from the public service, the Public Service Commission is consulted first.",
@@ -129,5 +129,10 @@
   "121": "The commissions set up by the Constitution can make rules for how they work. They decide by majority vote, and the person in the chair breaks a tie.",
   "122": "Anyone holding an office set up by the Constitution can resign in writing. The resignation counts from the moment it is received.",
   "123": "Someone who has left an office set up by the Constitution can usually be chosen for it again, if they still qualify. This rule does not apply to the office of President.",
-  "124": "This article explains the words used throughout the Constitution. For example, 'Malta' means the islands of Malta and Gozo, the smaller islands and the sea around them, and 'the appointed day' is 21 September 1964."
+  "124": "This article explains the words used throughout the Constitution. For example, 'Malta' means the islands of Malta and Gozo, the smaller islands and the sea around them, and 'the appointed day' is 21 September 1964.",
+  "5A": "The capital city of Malta is Valletta. The article gives its full name in Maltese, Il-Belt Valletta, and its title, Città Umilissima, which means the most humble city.",
+  "schedule-1": "A list of five old codes of law. Until July 1993, nobody could challenge these codes for clashing with the rights in chapter 4. That protection has ended, so today the list is mostly history.",
+  "schedule-2": "The words that a new President, Prime Minister, minister or parliamentary secretary says out loud before starting work. A person can swear, or affirm if they prefer not to swear, and the last sentence about God is in brackets.",
+  "schedule-3": "A short promise to be loyal to the people and the Republic of Malta and to its Constitution. Other parts of the Constitution say who has to make it.",
+  "schedule-4": "The Commonwealth is a group of countries, most of which were once ruled by Britain. This is the Constitution's own list, and some names on it are out of date: Western Samoa, for example, is now called Samoa."
 }

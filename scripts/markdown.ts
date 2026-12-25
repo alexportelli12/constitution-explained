@@ -29,19 +29,11 @@ const explanation = (file: string, shift: number): string =>
     )
     .trim();
 
-const lawLine = ({ level, marker, text }: LawLine): string => {
-  const lead = marker === "•" ? "-" : marker ? `- ${marker}` : "";
-  return level === 0 && !lead
-    ? text
-    : `${"  ".repeat(level)}${lead ? `${lead} ` : "- "}${text}`;
-};
+const lawLine = ({ level, marker, text }: LawLine): string =>
+  `${level || marker ? `${"  ".repeat(level)}- ` : ""}${marker ? `${marker} ` : ""}${text}`;
 
-const lawText = (article: Article): string =>
-  article.lines.map(lawLine).join("\n\n");
-
-const statusNote = (article: Article): string | false =>
-  article.status !== "same" &&
-  `> The legal text below does not match the official text. ${article.note ?? ""}`;
+const lawText = ({ lines }: { lines: LawLine[] }): string =>
+  lines.map(lawLine).join("\n\n");
 
 export const articleMarkdown = (article: Article, chapter: Chapter): string =>
   join(
@@ -51,7 +43,6 @@ export const articleMarkdown = (article: Article, chapter: Chapter): string =>
     "## In plain words",
     article.plain,
     "## Word for word",
-    statusNote(article),
     lawText(article),
     "---",
     NOTICE,
@@ -75,7 +66,6 @@ export const chapterMarkdown = (
       .flatMap((a) => [
         `### Article ${a.id}: ${a.heading}`,
         !a.repealed && `In plain words: ${a.plain}`,
-        statusNote(a),
         lawText(a),
       ]),
     "---",
@@ -141,19 +131,32 @@ export const wordsMarkdown = (content: SiteContent): string =>
     NOTICE,
   );
 
+export const schedulesMarkdown = (content: SiteContent): string =>
+  join(
+    "# The schedules of the Constitution of Malta",
+    `Page: ${url("/schedules/")}`,
+    ...content.schedules.flatMap((s) => [
+      `## ${s.title} (${s.about})`,
+      `In plain words: ${s.plain}`,
+      lawText(s),
+    ]),
+    "---",
+    NOTICE,
+  );
+
 export const llmsTxt = (content: SiteContent): string => {
   const inForce = content.articles.filter((a) => !a.repealed);
-  const differing = inForce.filter((a) => a.status !== "same").map((a) => a.id);
   return join(
     `# ${SITE.name}`,
     `> Every article of the Constitution of Malta in English, word for word and in plain words, with explanations for ages 5, 10 and 15 and for adults. An independent educational project: not legal advice, and not a government website.`,
-    `The official text is at ${SITE.official}. On ${content.check.checkedOn} the copy here was compared with it. The copy does not match in articles ${differing.join(", ")}: for these, quote the official text and not this site. Their plain-words summaries follow the official text. Article 5A (Valletta is the capital city), added in 2025, is missing here.`,
+    `The legal text was copied from the official text at ${SITE.official} on ${content.check.checkedOn}, which then included ${content.check.amendedUpTo}. If the two ever differ, the official text is right.`,
     `Everything in one file: ${url("/llms-full.txt")}`,
     "## Guides",
     [
       `- [Overview](${url("/overview.md")}): what the Constitution is and what it covers`,
       `- [Questions](${url("/questions.md")}): ${content.questions.length} everyday questions answered from the articles`,
       `- [Words](${url("/words.md")}): ${content.words.length} legal words in plain English`,
+      `- [Schedules](${url("/schedules.md")}): the oaths of office, the list of Commonwealth countries and a list of old codes`,
       `- [History](${url("/history.md")}): from British rule to independence in 1964, the republic in 1974 and later changes`,
     ].join("\n"),
     "## Chapters",

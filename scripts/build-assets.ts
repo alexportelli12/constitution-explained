@@ -16,11 +16,14 @@ import {
   panorama,
   phoneMarkSvg,
   plate,
+  spot,
+  SPOTS,
   svg,
 } from "../art/index.ts";
 import { CHAPTERS } from "../src/content/chapters.ts";
 import { ERAS } from "../src/content/eras.ts";
 import "./build-content.ts";
+import { VOICE_DIR } from "./voices.ts";
 
 const pub = path.resolve(import.meta.dirname, "../public");
 const art = path.join(pub, "art");
@@ -59,6 +62,8 @@ for (const [name = "", key = ""] of plates) {
   picture(`${name}-wide`, BANNER.width, BANNER.height, banner(key));
 }
 
+for (const name of SPOTS) picture(`spot-${name}`, 200, 200, spot(name));
+
 write("favicon.svg", markSvg());
 write("apple-touch-icon.png", png(phoneMarkSvg(), 180));
 write("icon-192.png", png(markSvg(), 192));
@@ -79,4 +84,8 @@ for (const family of ["mona-sans", "source-serif-4"]) {
     );
   }
 }
+fs.cpSync(VOICE_DIR, path.join(pub, "voice"), {
+  recursive: true,
+  filter: (file) => !file.endsWith(".json"),
+});
 console.log(`assets: ${fs.readdirSync(art).length} pictures, 4 fonts`);

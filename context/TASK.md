@@ -9,6 +9,9 @@
 
 | Date       | Task ID               | Description                                                                                                                                       | Owner  |
 | ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-25 | `feat-official-text`  | Legal text, article titles, article 5A and the schedules taken from the official text of 2026; explanations and histories corrected or rewritten  | Claude |
+| 2026-12-25 | `feat-lively-text`    | Every text from Markdown gets parts with drawings, tables of terms, dates, steps and boxes; chapters first in the search                          | Claude |
+| 2026-12-25 | `feat-voice`          | 204 recordings by a storyteller's voice, with a player                                                                                            | Claude |
 | 2026-12-25 | `feat-refined-reader` | New interface: a reader with contents, search and law beside meaning; harbour pictures throughout                                                 | Claude |
 | 2026-12-24 | `feat-rebuild-opus`   | New design, pictures and codebase; page for every article; search, questions, words; static HTML                                                  | Claude |
 | 2026-12-25 | `feat-reader-first`   | The home page asks who is reading; chapter lines for each level; questions first; the law one step away; one set of small movements on every page | Claude |
@@ -38,12 +41,9 @@
 
 > Log new bugs, improvement ideas, or tech debt here.
 
-| Date       | Area         | Description                                                                                                                                                                            | Suggested Action                                       |
-| ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 2026-12-24 | Legal text   | 30 articles do not match the official Constitution (`content/official-check.json`)                                                                                                     | Replace them with the text from legislation.mt         |
-| 2026-12-24 | Legal text   | Article 5A and the four schedules are missing                                                                                                                                          | Add them                                               |
-| 2026-12-24 | History      | Three texts say neutrality entered the Constitution in 1974; the official text dates it to Act IV of 1987                                                                              | Correct the texts, then remove the note on `/history/` |
-| 2026-12-24 | Explanations | Chapter 5 says a President can be chosen twice; chapter 10 (age 15) gives the Public Service Commission the Prime Minister's decisions; the adult overview lists the schedules wrongly | Correct the texts, then remove `src/content/notes.ts`  |
+| Date       | Area         | Description                                                                                       | Suggested Action                                 |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-25 | Explanations | The texts were rewritten (adults, history) or corrected (children) from the official text of 2026 | A person who knows the law should read them once |
 
 ---
 

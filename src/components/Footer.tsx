@@ -50,6 +50,7 @@ export const Footer = component$(() => (
         links={[
           { path: "/about/", label: "About and sources" },
           { path: "/find/", label: "All articles" },
+          { path: "/schedules/", label: "Oaths and lists" },
           { path: SITE.repository, label: "Source code" },
         ]}
       />

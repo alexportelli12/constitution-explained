@@ -1,0 +1,818 @@
+{
+  "a-new-constitution-5-year-old": {
+    "hash": "cd3e04d01b",
+    "seconds": 65
+  },
+  "a-new-constitution-10-year-old": {
+    "hash": "f72ead2a51",
+    "seconds": 79
+  },
+  "a-new-constitution-15-year-old": {
+    "hash": "b5f4d903cc",
+    "seconds": 51
+  },
+  "a-new-constitution-citizen": {
+    "hash": "55c9879a20",
+    "seconds": 78
+  },
+  "article-1": {
+    "hash": "cce3256e69",
+    "seconds": 20
+  },
+  "article-2": {
+    "hash": "1b4e0b4ce0",
+    "seconds": 20
+  },
+  "article-3": {
+    "hash": "ed85797820",
+    "seconds": 23
+  },
+  "article-4": {
+    "hash": "95102a3608",
+    "seconds": 12
+  },
+  "article-5": {
+    "hash": "ed6f653882",
+    "seconds": 23
+  },
+  "article-5A": {
+    "hash": "2c0d146950",
+    "seconds": 20
+  },
+  "article-6": {
+    "hash": "058ff31e4d",
+    "seconds": 16
+  },
+  "article-7": {
+    "hash": "72dfd0edcd",
+    "seconds": 13
+  },
+  "article-8": {
+    "hash": "9b3719ac75",
+    "seconds": 11
+  },
+  "article-9": {
+    "hash": "a40aca7129",
+    "seconds": 25
+  },
+  "article-10": {
+    "hash": "7006813dbd",
+    "seconds": 13
+  },
+  "article-11": {
+    "hash": "e27fb11577",
+    "seconds": 17
+  },
+  "article-12": {
+    "hash": "69a0f2478d",
+    "seconds": 12
+  },
+  "article-13": {
+    "hash": "91c2c9d7cf",
+    "seconds": 17
+  },
+  "article-14": {
+    "hash": "1d2d449c31",
+    "seconds": 20
+  },
+  "article-15": {
+    "hash": "f9d0d87208",
+    "seconds": 12
+  },
+  "article-16": {
+    "hash": "8e79982dfc",
+    "seconds": 13
+  },
+  "article-17": {
+    "hash": "42d32ae5db",
+    "seconds": 25
+  },
+  "article-18": {
+    "hash": "29f250129d",
+    "seconds": 9
+  },
+  "article-19": {
+    "hash": "484a58f2c6",
+    "seconds": 11
+  },
+  "article-20": {
+    "hash": "4feaf22d05",
+    "seconds": 12
+  },
+  "article-20A": {
+    "hash": "65ec80c2b5",
+    "seconds": 19
+  },
+  "article-21": {
+    "hash": "6da0a0c0f3",
+    "seconds": 19
+  },
+  "article-22": {
+    "hash": "15e4543a4d",
+    "seconds": 19
+  },
+  "article-23": {
+    "hash": "3037801b0c",
+    "seconds": 20
+  },
+  "article-24": {
+    "hash": "a1804a0f45",
+    "seconds": 22
+  },
+  "article-32": {
+    "hash": "8354939fc7",
+    "seconds": 38
+  },
+  "article-33": {
+    "hash": "1f45e374c6",
+    "seconds": 22
+  },
+  "article-34": {
+    "hash": "14dfa19c95",
+    "seconds": 26
+  },
+  "article-35": {
+    "hash": "c5d1181aae",
+    "seconds": 16
+  },
+  "article-36": {
+    "hash": "ab6d14611d",
+    "seconds": 17
+  },
+  "article-37": {
+    "hash": "3ea31c8727",
+    "seconds": 25
+  },
+  "article-38": {
+    "hash": "37dcc651ed",
+    "seconds": 24
+  },
+  "article-39": {
+    "hash": "fbfdf5daf2",
+    "seconds": 28
+  },
+  "article-40": {
+    "hash": "24238d6ab8",
+    "seconds": 22
+  },
+  "article-41": {
+    "hash": "fb1a3e0e9b",
+    "seconds": 27
+  },
+  "article-42": {
+    "hash": "0c722e8064",
+    "seconds": 21
+  },
+  "article-43": {
+    "hash": "17e7cbaee0",
+    "seconds": 22
+  },
+  "article-44": {
+    "hash": "e281a44922",
+    "seconds": 20
+  },
+  "article-45": {
+    "hash": "c619c3c2c1",
+    "seconds": 31
+  },
+  "article-46": {
+    "hash": "969c6f49b3",
+    "seconds": 21
+  },
+  "article-47": {
+    "hash": "c83b314f43",
+    "seconds": 19
+  },
+  "article-48": {
+    "hash": "56399600dc",
+    "seconds": 24
+  },
+  "article-49": {
+    "hash": "fb531733b3",
+    "seconds": 24
+  },
+  "article-50": {
+    "hash": "5bd625ae32",
+    "seconds": 12
+  },
+  "article-51": {
+    "hash": "063999353a",
+    "seconds": 12
+  },
+  "article-52": {
+    "hash": "6ba07c3a69",
+    "seconds": 24
+  },
+  "article-52A": {
+    "hash": "f167d51ee0",
+    "seconds": 24
+  },
+  "article-53": {
+    "hash": "f914e52b63",
+    "seconds": 16
+  },
+  "article-54": {
+    "hash": "48b3852933",
+    "seconds": 22
+  },
+  "article-55": {
+    "hash": "f781aa1219",
+    "seconds": 20
+  },
+  "article-56": {
+    "hash": "0e98596e86",
+    "seconds": 22
+  },
+  "article-57": {
+    "hash": "5f24a8edc0",
+    "seconds": 23
+  },
+  "article-58": {
+    "hash": "1f04b6ce02",
+    "seconds": 17
+  },
+  "article-59": {
+    "hash": "78cc3ec607",
+    "seconds": 15
+  },
+  "article-60": {
+    "hash": "da896a8d30",
+    "seconds": 20
+  },
+  "article-61": {
+    "hash": "5a5f05ad58",
+    "seconds": 16
+  },
+  "article-61A": {
+    "hash": "410dc4cdcc",
+    "seconds": 23
+  },
+  "article-62": {
+    "hash": "7f9e61e75c",
+    "seconds": 11
+  },
+  "article-63": {
+    "hash": "9c44f6cebf",
+    "seconds": 16
+  },
+  "article-64": {
+    "hash": "fff36d5ff4",
+    "seconds": 13
+  },
+  "article-64A": {
+    "hash": "8306307dd9",
+    "seconds": 15
+  },
+  "article-65": {
+    "hash": "7bbd7e4f6f",
+    "seconds": 23
+  },
+  "article-66": {
+    "hash": "3db730828e",
+    "seconds": 24
+  },
+  "article-67": {
+    "hash": "a27d56cc72",
+    "seconds": 17
+  },
+  "article-68": {
+    "hash": "5894acdfa8",
+    "seconds": 13
+  },
+  "article-69": {
+    "hash": "cd621b0eb9",
+    "seconds": 17
+  },
+  "article-70": {
+    "hash": "de5d1a9485",
+    "seconds": 20
+  },
+  "article-71": {
+    "hash": "b692257272",
+    "seconds": 13
+  },
+  "article-72": {
+    "hash": "bfb975624e",
+    "seconds": 20
+  },
+  "article-73": {
+    "hash": "0adfb9a42a",
+    "seconds": 21
+  },
+  "article-74": {
+    "hash": "1a165182d1",
+    "seconds": 16
+  },
+  "article-75": {
+    "hash": "4e3c4d49e9",
+    "seconds": 14
+  },
+  "article-76": {
+    "hash": "f6f9d81b73",
+    "seconds": 21
+  },
+  "article-77": {
+    "hash": "704cbea88f",
+    "seconds": 10
+  },
+  "article-78": {
+    "hash": "03398b2299",
+    "seconds": 17
+  },
+  "article-79": {
+    "hash": "044d754f89",
+    "seconds": 13
+  },
+  "article-80": {
+    "hash": "6878261afa",
+    "seconds": 20
+  },
+  "article-81": {
+    "hash": "d0b6a0a511",
+    "seconds": 20
+  },
+  "article-82": {
+    "hash": "532f686c56",
+    "seconds": 15
+  },
+  "article-83": {
+    "hash": "1a0c4a3d8b",
+    "seconds": 13
+  },
+  "article-84": {
+    "hash": "87e1ab9e25",
+    "seconds": 14
+  },
+  "article-85": {
+    "hash": "93b0aaf9df",
+    "seconds": 18
+  },
+  "article-86": {
+    "hash": "3995b0c2be",
+    "seconds": 26
+  },
+  "article-87": {
+    "hash": "6796809d6f",
+    "seconds": 17
+  },
+  "article-88": {
+    "hash": "67a73e2984",
+    "seconds": 12
+  },
+  "article-89": {
+    "hash": "d2ba53aeb5",
+    "seconds": 14
+  },
+  "article-90": {
+    "hash": "f9de51e733",
+    "seconds": 13
+  },
+  "article-91": {
+    "hash": "521fcdf384",
+    "seconds": 17
+  },
+  "article-91A": {
+    "hash": "aa4364eebd",
+    "seconds": 18
+  },
+  "article-92": {
+    "hash": "be1563df79",
+    "seconds": 17
+  },
+  "article-93": {
+    "hash": "749f730f9e",
+    "seconds": 12
+  },
+  "article-94": {
+    "hash": "4127e57117",
+    "seconds": 18
+  },
+  "article-95": {
+    "hash": "fe73a9d3ef",
+    "seconds": 22
+  },
+  "article-96": {
+    "hash": "49cc760ffb",
+    "seconds": 22
+  },
+  "article-96A": {
+    "hash": "226bc3c9a9",
+    "seconds": 19
+  },
+  "article-96B": {
+    "hash": "96a5e24846",
+    "seconds": 24
+  },
+  "article-97": {
+    "hash": "45e6f5407e",
+    "seconds": 19
+  },
+  "article-98": {
+    "hash": "a568da8a94",
+    "seconds": 18
+  },
+  "article-99": {
+    "hash": "15757bd0ed",
+    "seconds": 13
+  },
+  "article-100": {
+    "hash": "de2d61fb05",
+    "seconds": 14
+  },
+  "article-101": {
+    "hash": "117b86b148",
+    "seconds": 14
+  },
+  "article-101A": {
+    "hash": "b41c94b30d",
+    "seconds": 23
+  },
+  "article-101AA": {
+    "hash": "713db221ba",
+    "seconds": 21
+  },
+  "article-101AB": {
+    "hash": "aabab09a79",
+    "seconds": 16
+  },
+  "article-101B": {
+    "hash": "3e113bcbcb",
+    "seconds": 22
+  },
+  "article-101BA": {
+    "hash": "439997bb7c",
+    "seconds": 16
+  },
+  "article-101C": {
+    "hash": "b043d4ce3a",
+    "seconds": 21
+  },
+  "article-102": {
+    "hash": "90266ca029",
+    "seconds": 16
+  },
+  "article-103": {
+    "hash": "babd85e51e",
+    "seconds": 19
+  },
+  "article-104": {
+    "hash": "b4964c182b",
+    "seconds": 21
+  },
+  "article-105": {
+    "hash": "e73484409c",
+    "seconds": 16
+  },
+  "article-106": {
+    "hash": "31893ba72f",
+    "seconds": 12
+  },
+  "article-107": {
+    "hash": "d420abe81d",
+    "seconds": 20
+  },
+  "article-108": {
+    "hash": "85c22f8eee",
+    "seconds": 25
+  },
+  "article-109": {
+    "hash": "03c850547c",
+    "seconds": 21
+  },
+  "article-110": {
+    "hash": "0d23d1a632",
+    "seconds": 27
+  },
+  "article-111": {
+    "hash": "ad19b1307d",
+    "seconds": 20
+  },
+  "article-112": {
+    "hash": "0d05987c55",
+    "seconds": 19
+  },
+  "article-113": {
+    "hash": "679fc2a4c5",
+    "seconds": 16
+  },
+  "article-114": {
+    "hash": "0c4de8e6fa",
+    "seconds": 20
+  },
+  "article-115": {
+    "hash": "453f3b214b",
+    "seconds": 15
+  },
+  "article-115A": {
+    "hash": "c750515111",
+    "seconds": 14
+  },
+  "article-116": {
+    "hash": "0fe4d4a4e3",
+    "seconds": 24
+  },
+  "article-117": {
+    "hash": "9bf635ac98",
+    "seconds": 16
+  },
+  "article-118": {
+    "hash": "dc9d917a94",
+    "seconds": 20
+  },
+  "article-119": {
+    "hash": "0ff745a34c",
+    "seconds": 23
+  },
+  "article-120": {
+    "hash": "92f0ca3e73",
+    "seconds": 17
+  },
+  "article-121": {
+    "hash": "8fdd61ae8e",
+    "seconds": 18
+  },
+  "article-122": {
+    "hash": "42c8c9f2e9",
+    "seconds": 17
+  },
+  "article-123": {
+    "hash": "f311da8730",
+    "seconds": 19
+  },
+  "article-124": {
+    "hash": "40fa0b5d72",
+    "seconds": 22
+  },
+  "chapter-1-5-year-old": {
+    "hash": "3161838246",
+    "seconds": 92
+  },
+  "chapter-1-10-year-old": {
+    "hash": "322cf68d13",
+    "seconds": 74
+  },
+  "chapter-1-15-year-old": {
+    "hash": "4f3ef82f9e",
+    "seconds": 109
+  },
+  "chapter-1-citizen": {
+    "hash": "299a52d464",
+    "seconds": 123
+  },
+  "chapter-2-5-year-old": {
+    "hash": "abf9f9445a",
+    "seconds": 77
+  },
+  "chapter-2-10-year-old": {
+    "hash": "1ceb4107d6",
+    "seconds": 66
+  },
+  "chapter-2-15-year-old": {
+    "hash": "3221ece92a",
+    "seconds": 134
+  },
+  "chapter-2-citizen": {
+    "hash": "867f0b3ae3",
+    "seconds": 124
+  },
+  "chapter-3-5-year-old": {
+    "hash": "719bd9922d",
+    "seconds": 55
+  },
+  "chapter-3-10-year-old": {
+    "hash": "224e242d78",
+    "seconds": 55
+  },
+  "chapter-3-15-year-old": {
+    "hash": "908130b1b1",
+    "seconds": 97
+  },
+  "chapter-3-citizen": {
+    "hash": "df42b180ba",
+    "seconds": 92
+  },
+  "chapter-4-5-year-old": {
+    "hash": "6391ce73df",
+    "seconds": 63
+  },
+  "chapter-4-10-year-old": {
+    "hash": "e9568a50b8",
+    "seconds": 70
+  },
+  "chapter-4-15-year-old": {
+    "hash": "1337ea1a78",
+    "seconds": 148
+  },
+  "chapter-4-citizen": {
+    "hash": "08beab177e",
+    "seconds": 169
+  },
+  "chapter-5-5-year-old": {
+    "hash": "8841f3d9e0",
+    "seconds": 47
+  },
+  "chapter-5-10-year-old": {
+    "hash": "ae0f6775fc",
+    "seconds": 62
+  },
+  "chapter-5-15-year-old": {
+    "hash": "b60d9b4b04",
+    "seconds": 81
+  },
+  "chapter-5-citizen": {
+    "hash": "6c5b991dde",
+    "seconds": 114
+  },
+  "chapter-6-5-year-old": {
+    "hash": "91ad50f370",
+    "seconds": 56
+  },
+  "chapter-6-10-year-old": {
+    "hash": "7db6b7b105",
+    "seconds": 70
+  },
+  "chapter-6-15-year-old": {
+    "hash": "16bc3fbace",
+    "seconds": 107
+  },
+  "chapter-6-citizen": {
+    "hash": "047b72c3f1",
+    "seconds": 135
+  },
+  "chapter-7-5-year-old": {
+    "hash": "6c27a6b457",
+    "seconds": 112
+  },
+  "chapter-7-10-year-old": {
+    "hash": "0238247b3a",
+    "seconds": 87
+  },
+  "chapter-7-15-year-old": {
+    "hash": "7c1ad0afeb",
+    "seconds": 119
+  },
+  "chapter-7-citizen": {
+    "hash": "e0bf7da4ce",
+    "seconds": 112
+  },
+  "chapter-8-5-year-old": {
+    "hash": "b151c76ffa",
+    "seconds": 60
+  },
+  "chapter-8-10-year-old": {
+    "hash": "933d31c0eb",
+    "seconds": 61
+  },
+  "chapter-8-15-year-old": {
+    "hash": "d4db3091e9",
+    "seconds": 82
+  },
+  "chapter-8-citizen": {
+    "hash": "dc5ec97480",
+    "seconds": 122
+  },
+  "chapter-9-5-year-old": {
+    "hash": "088c9a6818",
+    "seconds": 53
+  },
+  "chapter-9-10-year-old": {
+    "hash": "5928b704de",
+    "seconds": 56
+  },
+  "chapter-9-15-year-old": {
+    "hash": "bffbf6205b",
+    "seconds": 79
+  },
+  "chapter-9-citizen": {
+    "hash": "c2a20ef452",
+    "seconds": 100
+  },
+  "chapter-10-5-year-old": {
+    "hash": "c80e8fdfea",
+    "seconds": 55
+  },
+  "chapter-10-10-year-old": {
+    "hash": "f5f469001c",
+    "seconds": 65
+  },
+  "chapter-10-15-year-old": {
+    "hash": "25be6ee1cc",
+    "seconds": 88
+  },
+  "chapter-10-citizen": {
+    "hash": "e54b78371c",
+    "seconds": 113
+  },
+  "chapter-10A-5-year-old": {
+    "hash": "d9d4089599",
+    "seconds": 33
+  },
+  "chapter-10A-10-year-old": {
+    "hash": "7c89869e89",
+    "seconds": 35
+  },
+  "chapter-10A-15-year-old": {
+    "hash": "c92fc8c5fc",
+    "seconds": 36
+  },
+  "chapter-10A-citizen": {
+    "hash": "dd6e38851e",
+    "seconds": 44
+  },
+  "chapter-11-5-year-old": {
+    "hash": "ce9017e7db",
+    "seconds": 49
+  },
+  "chapter-11-10-year-old": {
+    "hash": "0779d2c525",
+    "seconds": 52
+  },
+  "chapter-11-15-year-old": {
+    "hash": "7628509af9",
+    "seconds": 89
+  },
+  "chapter-11-citizen": {
+    "hash": "1559d4f6ae",
+    "seconds": 98
+  },
+  "how-the-constitution-changed-over-time-5-year-old": {
+    "hash": "264bb6e9cd",
+    "seconds": 78
+  },
+  "how-the-constitution-changed-over-time-10-year-old": {
+    "hash": "d0d0b1e244",
+    "seconds": 135
+  },
+  "how-the-constitution-changed-over-time-15-year-old": {
+    "hash": "08a04deff5",
+    "seconds": 95
+  },
+  "how-the-constitution-changed-over-time-citizen": {
+    "hash": "9e2e5c4990",
+    "seconds": 145
+  },
+  "how-we-became-a-republic-5-year-old": {
+    "hash": "3e70f82094",
+    "seconds": 58
+  },
+  "how-we-became-a-republic-10-year-old": {
+    "hash": "f4beb0cc0d",
+    "seconds": 71
+  },
+  "how-we-became-a-republic-15-year-old": {
+    "hash": "efc9fa0905",
+    "seconds": 58
+  },
+  "how-we-became-a-republic-citizen": {
+    "hash": "374122a8e0",
+    "seconds": 88
+  },
+  "overview-5-year-old": {
+    "hash": "c40d020487",
+    "seconds": 65
+  },
+  "overview-10-year-old": {
+    "hash": "54bce55269",
+    "seconds": 73
+  },
+  "overview-15-year-old": {
+    "hash": "d9ed9dc993",
+    "seconds": 153
+  },
+  "overview-citizen": {
+    "hash": "14af96f8d5",
+    "seconds": 176
+  },
+  "the-fight-for-independence-5-year-old": {
+    "hash": "e2055e31ca",
+    "seconds": 78
+  },
+  "the-fight-for-independence-10-year-old": {
+    "hash": "a7c990db1c",
+    "seconds": 117
+  },
+  "the-fight-for-independence-15-year-old": {
+    "hash": "6df3677ec2",
+    "seconds": 103
+  },
+  "the-fight-for-independence-citizen": {
+    "hash": "2d496bd82f",
+    "seconds": 132
+  },
+  "when-malta-was-ruled-by-others-5-year-old": {
+    "hash": "f87d644d54",
+    "seconds": 68
+  },
+  "when-malta-was-ruled-by-others-10-year-old": {
+    "hash": "6aac1b6cc7",
+    "seconds": 100
+  },
+  "when-malta-was-ruled-by-others-15-year-old": {
+    "hash": "a289f64c8f",
+    "seconds": 94
+  },
+  "when-malta-was-ruled-by-others-citizen": {
+    "hash": "cb34b02079",
+    "seconds": 112
+  }
+}

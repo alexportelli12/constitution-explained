@@ -26,6 +26,7 @@ import {
   CONTENT,
   findChapter,
   neighbours,
+  voicesOf,
 } from "~/content";
 import { constitutionId, pageHead, type Crumb } from "~/lib";
 import type { Chapter } from "~/models";
@@ -43,7 +44,6 @@ export default component$(() => {
 
   const articles = articlesOf(chapter.id);
   const inForce = articles.filter((a) => !a.repealed);
-  const differing = inForce.filter((a) => a.status !== "same");
   const near = neighbours(CHAPTERS, CHAPTERS.indexOf(chapter));
 
   const questions = CONTENT.questions
@@ -70,7 +70,12 @@ export default component$(() => {
             </h2>
             <LevelBar>
               <ReadingTime html={CONTENT.explain[chapter.id]} />
-              <Listen target="explanation" compact />
+              <Listen
+                title={chapter.title}
+                voices={voicesOf(`chapter-${chapter.id}`)}
+                picture={`chapter-${chapter.id}`}
+                compact
+              />
             </LevelBar>
             <div id="explanation" class="mt-8">
               <ChapterText chapter={chapter.id} />
@@ -118,12 +123,6 @@ export default component$(() => {
               <PlusIcon />
             </summary>
             <div id="articles" class="scroll-mt-60 pt-2 pb-4">
-              {differing.length > 0 && (
-                <p class="measure mb-5 text-[0.9375rem]">
-                  Our copy of {differing.length} of these does not match the
-                  official text, and their pages say how.
-                </p>
-              )}
               <ArticleList articles={articles} />
             </div>
           </details>

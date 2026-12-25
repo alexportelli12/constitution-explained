@@ -8,11 +8,10 @@ import {
   LevelText,
   Lines,
   Listen,
-  Note,
   ReadingTime,
   Sidebar,
 } from "~/components";
-import { CONTENT, OVERVIEW_LEAD } from "~/content";
+import { CONTENT, OVERVIEW_LEAD, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -43,18 +42,15 @@ export default component$(() => (
           </h2>
           <LevelBar>
             <ReadingTime html={CONTENT.overview} />
-            <Listen target="explanation" compact />
+            <Listen
+              title="What is the Constitution?"
+              voices={voicesOf("overview")}
+              picture="overview"
+              compact
+            />
           </LevelBar>
           <div id="explanation" class="mt-8">
             <LevelText html={CONTENT.overview} />
-            <div data-level="citizen" class="mt-8">
-              <Note>
-                <strong>Two details above are not right.</strong> The first
-                schedule is a list of old codes of law, and the oaths are in the
-                second and third. The official text was also changed again in
-                2026.
-              </Note>
-            </div>
           </div>
         </section>
 

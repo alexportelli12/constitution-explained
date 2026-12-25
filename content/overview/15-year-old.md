@@ -2,10 +2,10 @@
 
 The Constitution is the **supreme law** of Malta — it’s like the foundation for how the country is governed. It tells us who has power, how they should use it, and what rights all people have. It keeps everything balanced and fair.
 
-## Structure and Key Parts:
+## Structure and Key Parts
 
 - **12 Chapters**, including one special one (Chapter XA) about local councils
-- **124 Articles** covering rights, laws, and institutions
+- **More than 130 articles** covering rights, laws, and institutions
 - **4 Schedules** with official oaths and lists
 
 ## What does it cover?
@@ -32,7 +32,7 @@ The Constitution is the **supreme law** of Malta — it’s like the foundation 
    Uses the **Single Transferable Vote (STV)** so everyone’s vote counts fairly.
 
 5. **Independent Judiciary**  
-   Judges can’t be removed easily. Courts make sure laws are fair and followed.
+   Judges can’t be removed easily. Courts make sure laws are followed, and can cancel one that breaks the Constitution.
 
 6. **Money & Oversight**  
    **Auditor General** checks how public money is used. Parliament must approve spending.
@@ -40,13 +40,13 @@ The Constitution is the **supreme law** of Malta — it’s like the foundation 
 7. **Local Councils**  
    Towns and villages have councils that take care of local things like parks, bins, and events.
 
-## How Malta Compares in the EU:
+## How Malta Compares in the EU
 
 - Similar to others: Rights, democracy, fair courts
 - Unique: Official religion, neutrality, STV system
-- Others have: Environmental rights, referendums, stronger social rights
+- Others have: Environmental rights that you can enforce in court, referendums for every change, stronger social rights
 
-## Why it matters:
+## Why it matters
 
 - Protects freedom and justice
 - Limits power to avoid abuse

@@ -56,7 +56,7 @@ it("quotes each reading level on the home page from its real text", () => {
 
 describe("legal text", () => {
   it("finds the whole Constitution", () => {
-    expect(CHAPTERS.flatMap(articlesIn)).toHaveLength(137);
+    expect(CHAPTERS.flatMap(articlesIn)).toHaveLength(138);
   });
 
   it.each(CHAPTERS)("shows every letter and digit of chapter %s", (chapter) => {
@@ -91,17 +91,15 @@ describe("legal text", () => {
     },
   );
 
-  it("warns on exactly the articles that do not match the official text", () => {
-    const { articles } = JSON.parse(read("content/official-check.json")) as {
-      articles: Record<string, { note: string }>;
-    };
-    const warned = CHAPTERS.flatMap(articlesIn)
-      .filter(({ id }) => !REPEALED.includes(id))
-      .filter(({ id }) => /id="check-title"/.test(page(`/articles/${id}/`)))
-      .map(({ id }) => id);
-    expect(warned.sort()).toEqual(Object.keys(articles).sort());
-    for (const [id, { note }] of Object.entries(articles)) {
-      expect(textOf(page(`/articles/${id}/`))).toContain(note);
+  it("shows every letter and digit of the schedules", () => {
+    const [, ...sections] = read("content/legal/schedules.md").split(/^### /m);
+    expect(sections).toHaveLength(4);
+    const shown = characters(textOf(page("/schedules/")));
+    const copy = characters(read("dist/schedules.md"));
+    for (const section of sections) {
+      const body = characters(section.split("\n").slice(1).join("\n"));
+      expect(shown).toContain(body);
+      expect(copy).toContain(body);
     }
   });
 });

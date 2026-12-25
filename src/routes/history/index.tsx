@@ -5,9 +5,9 @@ import {
   Breadcrumbs,
   LevelSwitch,
   LevelText,
-  Note,
+  Listen,
 } from "~/components";
-import { CONTENT, ERAS, eraYears } from "~/content";
+import { CONTENT, ERAS, eraYears, voicesOf } from "~/content";
 import { pageHead, type Crumb } from "~/lib";
 
 const crumbs: readonly Crumb[] = [
@@ -61,6 +61,13 @@ export default component$(() => (
             {era.title}
           </h2>
           <p class="lead mt-4">{era.summary}</p>
+          <div class="mt-6">
+            <Listen
+              title={era.title}
+              voices={voicesOf(era.slug)}
+              picture={era.slug}
+            />
+          </div>
         </Banner>
         <div class="wrap grid items-start gap-x-20 gap-y-12 pt-10 lg:grid-cols-[1fr_21rem] lg:pt-14">
           <LevelText html={era.html} />
@@ -79,16 +86,6 @@ export default component$(() => (
                   </li>
                 ))}
             </ol>
-            {i === 3 && (
-              <div class="mt-5">
-                <Note>
-                  Some of these texts say that neutrality was written into the
-                  Constitution in 1974. The official text dates that rule, in{" "}
-                  <a href="/articles/1/">article 1</a>, to a change made in
-                  1987.
-                </Note>
-              </div>
-            )}
           </div>
         </div>
       </section>
