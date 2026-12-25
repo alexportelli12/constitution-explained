@@ -52,7 +52,7 @@ Addresses of the old site still work, including `?level=5-year-old`, `10-year-ol
 | `typescript` (for lint)        | 6.0    | 7.1    | `typescript-eslint` accepts below 6.1. The type check itself uses 7.1 (`typescript-7`)                                   |
 | `@qwik.dev/core` and `/router` | 2.0 RC | same   | The newest release. Qwik 1 cannot run on Vite 8. Pages are static HTML, so the risk is in the build and not for visitors |
 
-`npm audit` lists 10 findings. All are in packages that Qwik's router installs for other hosts and for image imports. None of them reaches the built site.
+`npm audit` finds nothing. Qwik's router still asks for older versions of six packages with known vulnerabilities, so `overrides` in `package.json` gives it the repaired ones. They are only used in the build. Remove an override once the router asks for a safe version itself.
 
 ## Visual language
 
